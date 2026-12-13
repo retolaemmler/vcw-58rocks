@@ -46,7 +46,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             type="button"
             aria-pressed={activeTab === "you"}
             onClick={() => setActiveTab("you")}
-            className={`min-w-0 whitespace-nowrap px-1.5 sm:px-6 py-2.5 rounded-xl text-[10px] sm:text-sm font-semibold transition-all text-center ${
+            className={`min-w-0 whitespace-nowrap px-1.5 sm:px-6 py-2.5 rounded-xl text-[clamp(11px,3.32vw,13px)] max-[359px]:text-[10px] sm:text-sm font-semibold transition-all text-center ${
               activeTab === "you"
                 ? "bg-card text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
@@ -58,7 +58,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             type="button"
             aria-pressed={activeTab === "company"}
             onClick={() => setActiveTab("company")}
-            className={`min-w-0 whitespace-nowrap px-1.5 sm:px-6 py-2.5 rounded-xl text-[10px] sm:text-sm font-semibold transition-all text-center ${
+            className={`min-w-0 whitespace-nowrap px-1.5 sm:px-6 py-2.5 rounded-xl text-[clamp(11px,3.32vw,13px)] max-[359px]:text-[10px] sm:text-sm font-semibold transition-all text-center ${
               activeTab === "company"
                 ? "bg-card text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
@@ -70,7 +70,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             type="button"
             aria-pressed={activeTab === "host"}
             onClick={() => setActiveTab("host")}
-            className={`flex min-w-0 whitespace-nowrap items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-6 py-2.5 rounded-xl text-[10px] sm:text-sm font-semibold transition-all ${
+            className={`flex min-w-0 whitespace-nowrap items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-6 py-2.5 rounded-xl text-[clamp(11px,3.32vw,13px)] max-[359px]:text-[10px] sm:text-sm font-semibold transition-all ${
               activeTab === "host"
                 ? "bg-card text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
