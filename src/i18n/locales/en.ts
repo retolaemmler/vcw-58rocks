@@ -63,6 +63,7 @@ const en = {
       material: "Latest training material",
       slides: "Workshop slides ready to present",
       playbook: "Facilitator playbook with step-by-step guidance on conducting the workshop",
+      trainerCall: "45-minute train-the-trainer call",
       cta: "Ask about licensing",
     },
     notifyTitle: "Get Notified About Upcoming Workshops",

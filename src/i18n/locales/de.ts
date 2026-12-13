@@ -63,6 +63,7 @@ const de = {
       material: "Aktuelle Schulungsunterlagen",
       slides: "Workshop-Folien, bereit zum Präsentieren",
       playbook: "Moderations-Playbook mit Schritt-für-Schritt-Anleitung zur Durchführung des Workshops",
+      trainerCall: "45-minütiger Train-the-Trainer-Call",
       cta: "Lizenz anfragen",
     },
     notifyTitle: "Werde über kommende Workshops informiert",

@@ -177,7 +177,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
                 <p className="text-muted-foreground text-sm leading-relaxed">{t("hero.host.description")}</p>
               </div>
               <div className="grow space-y-3 mb-8">
-                {["material", "slides", "playbook"].map((key) => (
+                {["material", "slides", "playbook", "trainerCall"].map((key) => (
                   <div key={key} className="flex items-start gap-3 text-muted-foreground">
                     <Check className="w-4 h-4 text-accent shrink-0 mt-0.5" strokeWidth={2.5} />
                     <span className="text-sm font-medium">{t(`hero.host.${key}`)}</span>
