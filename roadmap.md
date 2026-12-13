@@ -1,3 +1,7 @@
+# Workshop licensing
+- [x] Add the Host yourself tab with English/German licensing details and inquiry link.
+- [x] Verify tab switching and mobile layout in the running site.
+
 # Workshop slides
 - [x] Recreate all 29 slides using the website’s typography, teal accents, and original presentation images.
 - [x] Add public /slides with navigation, overview, fullscreen, notes, and PDF printing.

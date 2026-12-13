@@ -32,6 +32,7 @@ const de = {
     tabs: {
       you: "Für dich",
       company: "Für dein Team",
+      host: "Selbst durchführen",
     },
     trustedBy: {
       title: "ERLEBT VON TEAMS BEI",
@@ -55,6 +56,14 @@ const de = {
       topic4: "An deinem Wunschtermin, Startzeit und Dauer",
       cta: "Kontakt aufnehmen",
       flyer: "Flyer herunterladen",
+    },
+    host: {
+      title: "Workshop-Lizenz",
+      description: "Lizenziere den Vibe Code Workshop für dein Unternehmen und führe ihn selbst durch.",
+      material: "Aktuelle Schulungsunterlagen",
+      slides: "Workshop-Folien, bereit zum Präsentieren",
+      playbook: "Moderations-Playbook mit Schritt-für-Schritt-Anleitung zur Durchführung des Workshops",
+      cta: "Lizenz anfragen",
     },
     notifyTitle: "Werde über kommende Workshops informiert",
     notifyDesc: "Hinterlasse deine Daten und wir informieren dich über kommende Workshop-Termine.",

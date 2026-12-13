@@ -13,21 +13,22 @@ import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import FooterSection from "@/components/sections/FooterSection";
 
 interface IndexProps {
-  initialTab?: "you" | "company";
+  initialTab?: "you" | "company" | "host";
 }
 
 const Index = ({ initialTab = "you" }: IndexProps) => {
-  const [activeTab, setActiveTab] = useState<"you" | "company">(initialTab);
+  const [activeTab, setActiveTab] = useState<"you" | "company" | "host">(initialTab);
+  const audienceTab = activeTab === "you" ? "you" : "company";
 
   return (
     <main className="min-h-screen">
-      <Navbar activeTab={activeTab} />
+      <Navbar activeTab={audienceTab} />
       <HeroSection activeTab={activeTab} setActiveTab={setActiveTab} />
-      <TrustedBySection isVisible={activeTab === "company"} />
+      <TrustedBySection isVisible={activeTab !== "you"} />
       <WhySection />
-      <AgendaSection activeTab={activeTab} />
+      <AgendaSection activeTab={audienceTab} />
       <HostsSection />
-      <AudienceSection activeTab={activeTab} />
+      <AudienceSection activeTab={audienceTab} />
       <TestimonialsSection />
       <RequirementsSection />
       {activeTab === "you" && <PricingSection />}

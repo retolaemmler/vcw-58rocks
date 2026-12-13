@@ -15,8 +15,8 @@ import {
 } from "@/components/ui/dialog";
 
 interface HeroSectionProps {
-  activeTab: "you" | "company";
-  setActiveTab: (tab: "you" | "company") => void;
+  activeTab: "you" | "company" | "host";
+  setActiveTab: (tab: "you" | "company" | "host") => void;
 }
 
 const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
@@ -41,11 +41,12 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
         </p>
 
         {/* Tabs */}
-        <div className="inline-flex p-1 rounded-2xl bg-muted border border-border mb-6">
+        <div className="inline-flex max-w-full flex-wrap justify-center p-1 rounded-2xl bg-muted border border-border mb-6">
           <button
             type="button"
+            aria-pressed={activeTab === "you"}
             onClick={() => setActiveTab("you")}
-            className={`px-6 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+            className={`px-3 sm:px-6 py-2.5 rounded-xl text-sm font-semibold transition-all ${
               activeTab === "you"
                 ? "bg-card text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
@@ -55,8 +56,9 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
           </button>
           <button
             type="button"
+            aria-pressed={activeTab === "company"}
             onClick={() => setActiveTab("company")}
-            className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+            className={`flex items-center gap-2 px-3 sm:px-6 py-2.5 rounded-xl text-sm font-semibold transition-all ${
               activeTab === "company"
                 ? "bg-card text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
@@ -66,6 +68,18 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             <span className="inline-flex items-center px-1.5 py-0.5 rounded-sm text-[10px] font-bold bg-destructive text-destructive-foreground leading-none">
               New
             </span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={activeTab === "host"}
+            onClick={() => setActiveTab("host")}
+            className={`px-3 sm:px-6 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+              activeTab === "host"
+                ? "bg-card text-foreground shadow-xs"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {t("hero.tabs.host")}
           </button>
         </div>
 
@@ -116,7 +130,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
                 {t("hero.masterclass.cta")}
               </Button>
             </div>
-          ) : (
+          ) : activeTab === "company" ? (
             <div className="relative flex flex-col p-6 rounded-3xl border-2 border-purple/20 bg-card shadow-xl shadow-purple/5 transition-transform hover:-translate-y-1">
               <div className="mb-6">
                 <h3 className="font-display text-2xl font-bold mb-2 text-foreground">{t("hero.company.title")}</h3>
@@ -155,6 +169,31 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
                   <Download className="w-4 h-4" />
                   {t("hero.company.flyer")}
               </a>
+            </div>
+          ) : (
+            <div className="relative flex flex-col p-6 rounded-3xl border-2 border-purple/20 bg-card shadow-xl shadow-purple/5 transition-transform hover:-translate-y-1">
+              <div className="mb-6">
+                <h3 className="font-display text-2xl font-bold mb-2 text-foreground">{t("hero.host.title")}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">{t("hero.host.description")}</p>
+              </div>
+              <div className="grow space-y-3 mb-8">
+                {["material", "slides", "playbook"].map((key) => (
+                  <div key={key} className="flex items-start gap-3 text-muted-foreground">
+                    <Check className="w-4 h-4 text-accent shrink-0 mt-0.5" strokeWidth={2.5} />
+                    <span className="text-sm font-medium">{t(`hero.host.${key}`)}</span>
+                  </div>
+                ))}
+              </div>
+              <Button
+                size="lg"
+                asChild
+                className="w-full gradient-bg text-white font-semibold text-lg py-6 rounded-xl shadow-lg hover:shadow-xl transition-all hover:scale-105"
+              >
+                <a href="mailto:reto@58rocks.com?subject=Workshop%20Licensing%20Inquiry">
+                  <Mail className="w-5 h-5 mr-2" />
+                  {t("hero.host.cta")}
+                </a>
+              </Button>
             </div>
           )}
         </div>

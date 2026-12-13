@@ -32,6 +32,7 @@ const en = {
     tabs: {
       you: "For you",
       company: "For your Team",
+      host: "Host yourself",
     },
     trustedBy: {
       title: "TRUSTED BY TEAMS FROM",
@@ -55,6 +56,14 @@ const en = {
       topic4: "On your preferred date, start time and duration",
       cta: "Get in touch",
       flyer: "Download flyer",
+    },
+    host: {
+      title: "Workshop License",
+      description: "License the Vibe Code Workshop for your company and host it yourself.",
+      material: "Latest training material",
+      slides: "Workshop slides ready to present",
+      playbook: "Facilitator playbook with step-by-step guidance on conducting the workshop",
+      cta: "Ask about licensing",
     },
     notifyTitle: "Get Notified About Upcoming Workshops",
     notifyDesc: "Leave your details and we'll inform you about upcoming workshop dates.",
