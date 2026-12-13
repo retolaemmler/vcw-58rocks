@@ -20,3 +20,6 @@
 - [x] Check every page for the cause of the "This page didn't load" screen; none reproduced.
 - [x] Give the failure screen a full page reload option so it is never a dead end.
 - [x] Restore checkout links opening in the same browser window.
+# Mobile tab alignment
+- [x] Put the three hero tabs on one line at phone widths.
+- [x] Verify English/German tabs at 320-393 px and desktop in the running site.

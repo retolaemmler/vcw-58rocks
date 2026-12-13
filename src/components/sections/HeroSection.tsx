@@ -41,12 +41,12 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
         </p>
 
         {/* Tabs */}
-        <div className="inline-flex max-w-full flex-wrap justify-center p-1 rounded-2xl bg-muted border border-border mb-6">
+        <div className="grid w-full max-w-full grid-cols-[auto_auto_auto] justify-center gap-1 p-1 rounded-2xl bg-muted border border-border mb-6 sm:inline-flex sm:w-auto sm:gap-0">
           <button
             type="button"
             aria-pressed={activeTab === "you"}
             onClick={() => setActiveTab("you")}
-            className={`px-3 sm:px-6 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+            className={`min-w-0 whitespace-nowrap px-1.5 sm:px-6 py-2.5 rounded-xl text-[10px] sm:text-sm font-semibold transition-all text-center ${
               activeTab === "you"
                 ? "bg-card text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
@@ -58,7 +58,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             type="button"
             aria-pressed={activeTab === "company"}
             onClick={() => setActiveTab("company")}
-            className={`px-3 sm:px-6 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+            className={`min-w-0 whitespace-nowrap px-1.5 sm:px-6 py-2.5 rounded-xl text-[10px] sm:text-sm font-semibold transition-all text-center ${
               activeTab === "company"
                 ? "bg-card text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
@@ -70,14 +70,14 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             type="button"
             aria-pressed={activeTab === "host"}
             onClick={() => setActiveTab("host")}
-            className={`flex items-center gap-2 px-3 sm:px-6 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+            className={`flex min-w-0 whitespace-nowrap items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-6 py-2.5 rounded-xl text-[10px] sm:text-sm font-semibold transition-all ${
               activeTab === "host"
                 ? "bg-card text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
             {t("hero.tabs.host")}
-            <span className="inline-flex items-center px-1.5 py-0.5 rounded-sm text-[10px] font-bold bg-destructive text-destructive-foreground leading-none">
+            <span className="inline-flex shrink-0 items-center px-1 sm:px-1.5 py-0.5 rounded-sm text-[8px] sm:text-[10px] font-bold bg-destructive text-destructive-foreground leading-none">
               New
             </span>
           </button>
