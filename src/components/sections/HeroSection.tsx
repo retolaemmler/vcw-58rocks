@@ -41,7 +41,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
         </p>
 
         {/* Tabs */}
-        <div className="grid w-full max-w-full grid-cols-[auto_auto_auto] justify-center gap-1 p-1 rounded-2xl bg-muted border border-border mb-6 sm:inline-flex sm:w-auto sm:gap-0">
+        <div className="grid w-full max-w-full grid-cols-[1fr_1.6fr_2.6fr] gap-1 p-1 rounded-2xl bg-muted border border-border mb-6 sm:inline-flex sm:w-auto sm:gap-0">
           <button
             type="button"
             aria-pressed={activeTab === "you"}
