@@ -119,21 +119,21 @@ const MasterclassEveningFeedback = () => {
   const { toast } = useToast();
 
   const handleGenerateTestimonial = async () => {
-    const email = form.getValues("email")?.trim();
+    const appBuilt = form.getValues("app_built_description")?.trim();
     setGeneratingTestimonial(true);
     try {
       const { data, error } = await invokeServerFn(generateTestimonial, {
-        body: { email: email || null, token },
+        body: { appBuilt: appBuilt || null, token },
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
       const testimonial = data?.testimonial as string | undefined;
       if (!testimonial) throw new Error("No testimonial returned");
       form.setValue("testimonial", testimonial, { shouldDirty: true, shouldValidate: true });
-      if (!email) {
+      if (!appBuilt) {
         toast({
           title: "Generic testimonial generated",
-          description: "Add your email above to personalize it based on your project.",
+          description: "Describe what you built above to personalize it.",
         });
       }
     } catch (err) {

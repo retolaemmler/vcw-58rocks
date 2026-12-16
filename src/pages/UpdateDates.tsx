@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { updateWaitlistDates } from "@/lib/update-waitlist-dates.functions";
 import { invokeServerFn } from "@/lib/legacy-handler";
 import { Link } from "@/lib/router-compat";
@@ -16,35 +16,7 @@ const UpdateDates = () => {
   const [company, setCompany] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [prefilled, setPrefilled] = useState(false);
-  const lastLookupRef = useRef<string>("");
   const { toast } = useToast();
-
-  // Look up existing signup by email and prefill the form
-  useEffect(() => {
-    const trimmed = email.trim().toLowerCase();
-    if (!trimmed || !trimmed.includes("@") || !trimmed.includes(".")) {
-      setPrefilled(false);
-      lastLookupRef.current = "";
-      return;
-    }
-    if (trimmed === lastLookupRef.current) return;
-
-    const handle = setTimeout(async () => {
-      lastLookupRef.current = trimmed;
-       const { data, error } = await invokeServerFn(updateWaitlistDates, {
-         body: { action: "lookup", email: trimmed },
-       });
-      if (error || !data?.found) {
-        setPrefilled(false);
-        return;
-      }
-      setPrefilled(true);
-    }, 500);
-
-    return () => clearTimeout(handle);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [email]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -72,10 +44,8 @@ const UpdateDates = () => {
 
     setSuccess(true);
     toast({
-      title: "Updated! 🎉",
-      description: data?.found
-        ? "Your preferred dates have been updated."
-        : "We've added you to the list with your preferred dates.",
+      title: "Thank you! 🎉",
+      description: "Your interest has been recorded.",
     });
   };
 
@@ -101,7 +71,7 @@ const UpdateDates = () => {
           {success ? (
             <div className="rounded-xl border bg-card p-8 text-center">
               <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4" />
-              <h2 className="text-xl font-semibold mb-2">Thanks — you're updated!</h2>
+              <h2 className="text-xl font-semibold mb-2">Thanks — we've received your details!</h2>
               <p className="text-muted-foreground mb-6">
                 We'll get in touch as soon as a date matching your preferences is
                 confirmed.
@@ -124,11 +94,6 @@ const UpdateDates = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
-                {prefilled && (
-                  <p className="text-xs text-primary">
-                    We found your previous selection — feel free to update it below.
-                  </p>
-                )}
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4">

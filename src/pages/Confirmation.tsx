@@ -75,7 +75,7 @@ const Confirmation = () => {
               Your spot at the Vibe Code Workshop is reserved.
               {order?.customer_email && (
             emailDelivery === "pending" ?
-            <> Your payment is confirmed, but email delivery is delayed.</> :
+            <> Your payment is confirmed. Your confirmation email will arrive shortly.</> :
             <> A confirmation email has been sent to <span className="font-medium text-foreground">{order.customer_email}</span>.</>
             )}
             </p>

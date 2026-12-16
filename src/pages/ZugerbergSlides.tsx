@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { zugerbergSlidesData } from "@/lib/zugerberg-slides-data.functions";
 import { invokeServerFn } from "@/lib/legacy-handler";
 import { supabase } from "@/integrations/supabase/client";
@@ -6,105 +6,34 @@ import zugerbergLogo from "@/assets/zugerberg_logo.svg.asset.json";
 import coachesPhoto from "@/assets/coaches-team.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { Loader2, ChevronLeft, ChevronRight, Maximize } from "lucide-react";
-interface SurveyResponse {
-  id: string;
-  ai_coding_experience: string | null;
-  lovable_experience: string | null;
-  attendance_day: string | null;
-  workshop_goals: string | null;
-  success_criteria: string | null;
-  has_app_idea: boolean;
-  app_idea_description: string | null;
-  building_blocks: string | null;
+interface CountItem {
+  name: string;
+  value: number;
 }
 
-const KIND = "zugerberg_prep";
-const DAY_1 = "Donnerstag, 20. August";
-const DAY_2 = "Dienstag, 8. September";
+interface SlideSummary {
+  total: number;
+  beginners: number;
+  ai: CountItem[];
+  lovable: CountItem[];
+  goals: CountItem[];
+  success: CountItem[];
+  blocks: CountItem[];
+}
+
+const EMPTY_SUMMARY: SlideSummary = {
+  total: 0,
+  beginners: 0,
+  ai: [],
+  lovable: [],
+  goals: [],
+  success: [],
+  blocks: [],
+};
 
 const TEAL = "hsl(var(--primary))";
 const VIOLET = "#8b5cf6";
 const CYAN = "#06b6d4";
-
-const AI_OPTIONS = [
-  "Noch nie ausprobiert",
-  "Ein bisschen herumgespielt, nichts Ernsthaftes",
-  "Schon eine App gebaut und veröffentlicht",
-];
-const LOVABLE_OPTIONS = [
-  "Davon gehört",
-  "Eine Demo gesehen",
-  "Ein wenig damit experimentiert",
-  "Etwas Echtes damit gebaut",
-];
-const GOAL_CHIPS = [
-  "Meine erste App bauen",
-  "Eine Idee schnell prototypisieren",
-  "Verstehen, was möglich ist",
-  "Mit anderen Builders vernetzen",
-  "Spass haben 🎉",
-];
-const SUCCESS_CHIPS = [
-  "Mit einer funktionierenden App nach Hause gehen",
-  "Lovable selbständig nutzen können",
-  "Klare Roadmap für mein Projekt",
-  "Neue Kontakte geknüpft",
-  "Neues Mindset zum Coden",
-];
-const BLOCK_CHIPS = [
-  "E-Mail",
-  "Zahlungen (z.B. Stripe)",
-  "Benutzer-Login",
-  "CRM (z.B. HubSpot)",
-  "Buchhaltung (z.B. Bexio)",
-  "Datenbank / Speicher",
-  "Datei-Uploads",
-  "Karten / Standort",
-  "Kalender",
-  "API-Integrationen",
-  "KI-Funktionen (z.B. OpenAI)",
-];
-
-const sortDesc = (map: Map<string, number>) =>
-  Array.from(map.entries())
-    .map(([name, value]) => ({ name, value }))
-    .sort((a, b) => b.value - a.value);
-
-/** Counts multi-select answers by matching known chip options first,
- *  so option labels containing commas stay intact. */
-const splitCount = (rows: SurveyResponse[], key: keyof SurveyResponse, chips: string[]) => {
-  const map = new Map<string, number>();
-  rows.forEach((r) => {
-    let raw = ((r[key] as string | null) ?? "").trim();
-    if (!raw) return;
-    chips.forEach((chip) => {
-      if (raw.includes(chip)) {
-        map.set(chip, (map.get(chip) ?? 0) + 1);
-        raw = raw.split(chip).join(" | ");
-      }
-    });
-    raw
-      .split(/[|,;\n]/)
-      .map((s) => s.trim().replace(/^[-–•]\s*/, ""))
-      .filter((s) => s.length > 3)
-      .forEach((v) => map.set(v, (map.get(v) ?? 0) + 1));
-  });
-  return sortDesc(map);
-};
-
-/** Single-choice answers may carry free-text details after the chip; group by chip. */
-const simpleCount = (rows: SurveyResponse[], key: keyof SurveyResponse, options: string[]) => {
-  const map = new Map<string, number>();
-  rows.forEach((r) => {
-    const v = ((r[key] as string | null) ?? "").trim();
-    if (!v) return;
-    const chip = options.find((o) => v.startsWith(o)) ?? v;
-    map.set(chip, (map.get(chip) ?? 0) + 1);
-  });
-  return sortDesc(map);
-};
-
-const shorten = (s: string, n = 260) => (s.length > n ? `${s.slice(0, n).trimEnd()}…` : s);
 
 /* ---------- layout primitives ---------- */
 
@@ -159,7 +88,7 @@ const Stat = ({ value, label, color }: { value: string; label: string; color: st
 /* ---------- page ---------- */
 
 const ZugerbergSlides = () => {
-  const [rows, setRows] = useState<SurveyResponse[]>([]);
+  const [summary, setSummary] = useState<SlideSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [index, setIndex] = useState(0);
   const [scale, setScale] = useState(1);
@@ -168,7 +97,7 @@ const ZugerbergSlides = () => {
   useEffect(() => {
     (async () => {
       const { data } = await invokeServerFn(zugerbergSlidesData);
-      if (data?.rows) setRows(data.rows as unknown as SurveyResponse[]);
+      if (data?.summary) setSummary(data.summary as SlideSummary);
       setLoading(false);
     })();
   }, []);
@@ -184,45 +113,14 @@ const ZugerbergSlides = () => {
     return () => window.removeEventListener("resize", fit);
   }, [loading]);
 
-  const data = rows;
-
-  const total = data.length;
-  const day1 = rows.filter((r) => r.attendance_day === DAY_1).length;
-  const day2 = rows.filter((r) => r.attendance_day === DAY_2).length;
-  const withIdea = data.filter((r) => r.has_app_idea).length;
-
-  const aiData = useMemo(
-    () => simpleCount(data, "ai_coding_experience", AI_OPTIONS).slice(0, 5).map((d) => ({ ...d, name: shorten(d.name, 42) })),
-    [data],
-  );
-  const lovableData = useMemo(
-    () => simpleCount(data, "lovable_experience", LOVABLE_OPTIONS).slice(0, 5).map((d) => ({ ...d, name: shorten(d.name, 42) })),
-    [data],
-  );
-  const goals = useMemo(() => splitCount(data, "workshop_goals", GOAL_CHIPS).slice(0, 6), [data]);
-  const success = useMemo(() => splitCount(data, "success_criteria", SUCCESS_CHIPS).slice(0, 6), [data]);
-  const blocks = useMemo(() => splitCount(data, "building_blocks", BLOCK_CHIPS).slice(0, 8), [data]);
-  // All submitted ideas, shown with equal weight across several slides.
-  const EXCLUDE_IDEAS = ["drei unterschiedliche ideen"];
-  const ideas = useMemo(
-    () =>
-      data
-        .filter((r) => r.has_app_idea && r.app_idea_description?.trim())
-        .map((r) => r.app_idea_description!.replace(/\s+/g, " ").trim())
-        .filter((s) => !EXCLUDE_IDEAS.some((e) => s.toLowerCase().startsWith(e)))
-        .map((s) => shorten(s, 220)),
-    [data],
-  );
-
-  const ideaPages = useMemo(() => {
-    const pages: string[][] = [];
-    for (let i = 0; i < ideas.length; i += 4) pages.push(ideas.slice(i, i + 4));
-    return pages;
-  }, [ideas]);
-
-  const beginners = data.filter((r) =>
-    (r.ai_coding_experience ?? "").toLowerCase().startsWith("noch nie"),
-  ).length;
+  const data = summary ?? EMPTY_SUMMARY;
+  const total = data.total;
+  const beginners = data.beginners;
+  const aiData = data.ai;
+  const lovableData = data.lovable;
+  const goals = data.goals;
+  const success = data.success;
+  const blocks = data.blocks;
 
   const slides: React.ReactNode[] = [
     /* 1 — Titel */
@@ -284,27 +182,6 @@ const ZugerbergSlides = () => {
         </div>
       </div>
     </Slide>,
-
-    /* 6 — Ideen (mehrere Folien) */
-    ...ideaPages.map((page, p) => (
-      <Slide key={`ideas-${p}`}>
-        <SlideTitle kicker="Anonymisierte Auszüge">
-          Eingereichte App-Ideen{ideaPages.length > 1 ? ` (${p + 1}/${ideaPages.length})` : ""}
-        </SlideTitle>
-        <div className="grid grid-cols-2 gap-8 flex-1 min-h-0 content-start">
-          {page.map((t, i) => (
-            <div key={i} className="rounded-3xl border-2 border-border bg-muted/40 p-8 flex flex-col justify-center overflow-hidden">
-              <p className="text-[28px] leading-snug">„{t}“</p>
-            </div>
-          ))}
-        </div>
-        {p === ideaPages.length - 1 && (
-          <p className="text-[30px] text-muted-foreground mt-6 shrink-0">
-            {total - withIdea} von {total} kommen noch ohne fixe Idee — dafür ist ein geführter Ideation-Block eingeplant.
-          </p>
-        )}
-      </Slide>
-    )),
 
     /* 7 — Building Blocks */
     <Slide key="blocks">
@@ -388,7 +265,7 @@ const ZugerbergSlides = () => {
     );
   }
 
-  if (rows.length === 0) {
+  if (!summary || summary.total === 0) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background px-6 text-center">
         <p className="text-lg text-muted-foreground max-w-md">

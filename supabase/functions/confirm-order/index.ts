@@ -1,5 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { sendTicketEmails, CALENDAR_BUCKET, CALENDAR_PATH } from "../_shared/ticket-emails.ts";
+import { CALENDAR_BUCKET, CALENDAR_PATH } from "../_shared/ticket-emails.ts";
 import { sendTemplateEmail } from "../_shared/transactional-email-templates/send-email.ts";
 
 const corsHeaders = {
@@ -102,75 +102,31 @@ Deno.serve(async (req) => {
         { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
-    // Edition 5 (27.1.27) is the default for any order without edition metadata
-    const edition: string | null = metadata.edition ?? "2027-01-27";
-
-    // Save order to database (upsert to handle page refreshes)
+    // Only the signed Stripe webhook may persist orders or deliver tickets.
+    // This browser-called endpoint verifies payment and reads back the webhook's
+    // order when available, but never performs fulfillment itself.
     const supabase = createClient(backendUrl, backendKey);
-
-    const customerEmail = session.customer_details?.email ?? session.customer_email;
-    const customerCompanyName = session.customer_details?.business_name ?? session.customer_details?.name ?? null;
-    const contactName = session.customer_details?.individual_name ?? null;
-    const contactFirstName = contactName ? contactName.split(" ")[0] : null;
-
-    const { data: existingOrder } = await supabase
+    const { data: existingOrder, error: orderError } = await supabase
       .from("orders")
-      .select("id")
+      .select("customer_email, customer_name, contact_name, amount_total, currency")
       .eq("stripe_session_id", session.id)
       .maybeSingle();
 
-
-    if (!existingOrder) {
-      const { error: dbError } = await supabase.from("orders").insert({
-        stripe_session_id: session.id,
-        customer_email: customerEmail,
-        customer_name: customerCompanyName,
-        contact_name: contactName,
-        amount_total: session.amount_total,
-        currency: session.currency ?? "chf",
-        status: "completed",
-        edition,
-      });
-
-      if (dbError) {
-        // Unique violation: the Stripe webhook inserted this order concurrently.
-        // The order exists and its email was sent there — treat as already handled.
-        if ((dbError as { code?: string }).code === "23505") {
-          console.log("Order already inserted by webhook, skipping:", session.id);
-          // The managed sender deduplicates this event across both triggers.
-        } else {
-          console.error("Database insert error:", dbError);
-          throw new Error(`Failed to save order: ${dbError.message}`);
-        }
-      }
+    if (orderError) {
+      console.error("Order read error:", orderError);
+      throw new Error("Failed to read order");
     }
 
-    // Managed idempotency prevents duplicate sends on refresh or webhook races.
-    // Retry existing orders as well, so an earlier send failure can recover.
-    // Delivery must never invalidate a paid order that has already been saved.
-    let emailDelivery: "sent" | "pending" | "not_requested" = "not_requested";
-    if (customerEmail) {
-      try {
-        const { data: calendar, error: calendarError } = await supabase.storage
-          .from(CALENDAR_BUCKET).createSignedUrl(CALENDAR_PATH, 365 * 24 * 60 * 60, { download: "vibe-code-workshop.ics" });
-        if (calendarError || !calendar?.signedUrl) throw new Error("Could not create calendar download link");
-        await sendTicketEmails({
-          sessionId: session.id, email: customerEmail, name: contactFirstName ?? "there",
-          company: customerCompanyName ?? undefined, amount: (session.amount_total / 100).toFixed(2),
-          edition: edition ?? "2027-01-27", calendarUrl: calendar.signedUrl,
-        });
-        emailDelivery = "sent";
-      } catch (deliveryError: unknown) {
-        emailDelivery = "pending";
-        console.error("Ticket email delivery failed after order confirmation:", session.id, deliveryError);
-      }
-    }
+    const customerEmail = session.customer_details?.email ?? session.customer_email;
+    const customerCompanyName = session.customer_details?.business_name ?? session.customer_details?.name ?? null;
+    const contactName = session.customer_details?.individual_name ?? session.customer_details?.name ?? null;
 
     return new Response(
       JSON.stringify({
         success: true,
-        email_delivery: emailDelivery,
-        order: {
+        email_delivery: "pending",
+        fulfillment: existingOrder ? "recorded" : "webhook_pending",
+        order: existingOrder ?? {
           customer_email: customerEmail,
           customer_name: customerCompanyName,
           contact_name: contactName,

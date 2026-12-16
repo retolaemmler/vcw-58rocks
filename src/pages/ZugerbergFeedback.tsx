@@ -125,21 +125,21 @@ const ZugerbergFeedback = () => {
   const { toast } = useToast();
 
   const handleGenerateTestimonial = async () => {
-    const email = form.getValues("email")?.trim();
+    const appBuilt = form.getValues("app_built_description")?.trim();
     setGeneratingTestimonial(true);
     try {
       const { data, error } = await invokeServerFn(generateTestimonial, {
-        body: { email: email || null, token, language: "de" },
+        body: { appBuilt: appBuilt || null, token, language: "de" },
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
       const testimonial = data?.testimonial as string | undefined;
       if (!testimonial) throw new Error("Kein Testimonial erhalten");
       form.setValue("testimonial", testimonial, { shouldDirty: true, shouldValidate: true });
-      if (!email) {
+      if (!appBuilt) {
         toast({
           title: "Generisches Testimonial erstellt",
-          description: "Trage oben deine E-Mail ein, um es auf dein Projekt zuzuschneiden.",
+          description: "Beschreibe oben dein Projekt, um es zu personalisieren.",
         });
       }
     } catch (err) {

@@ -23,3 +23,11 @@
 # Mobile tab alignment
 - [x] Put the three hero tabs on one line at phone widths.
 - [x] Verify English/German tabs at 320-393 px and desktop in the running site.
+
+# Selected security fixes
+- [x] Return only aggregated Zugerberg slide statistics, never raw survey answers.
+- [x] Generate testimonials without looking up stored participant details by email.
+- [x] Make waitlist signup insert-only and remove email-existence lookups.
+- [x] Require a private June survey link and rotate its exposed token.
+- [x] Restrict ticket creation and delivery to the signed payment webhook.
+- [x] Run focused regression tests and browser checks; update only the nine selected findings.

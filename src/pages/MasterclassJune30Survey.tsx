@@ -79,11 +79,9 @@ const GOAL_CHIPS = ["Meine erste App bauen", "Eine Idee schnell prototypen", "Ve
 const SUCCESS_CHIPS = ["Mit einer funktionierenden App nach Hause gehen", "Lovable eigenständig nutzen können", "Eine klare Roadmap für mein Projekt", "Neue Kontakte knüpfen", "Mindset-Shift rund ums Coden"];
 const BUILDING_BLOCK_CHIPS = ["E-Mail", "Zahlungen (z.B. Stripe)", "User-Login", "CRM (z.B. HubSpot)", "Buchhaltung (z.B. Bexio)", "Datenbank / Speicher", "Datei-Uploads", "Karten / Standort", "Kalender", "API-Integrationen", "KI-Features (z.B. OpenAI)"];
 
-const DEFAULT_TOKEN = "june30-masterclass-prep";
-
 const MasterclassJune30Survey = () => {
   const [searchParams] = useSearchParams();
-  const token = searchParams.get("token") || DEFAULT_TOKEN;
+  const token = searchParams.get("token") || "";
   const [tokenId, setTokenId] = useState<string | null>(null);
   const [pageState, setPageState] = useState<"loading" | "invalid" | "form" | "submitted">("loading");
   const [showForm, setShowForm] = useState(false);
