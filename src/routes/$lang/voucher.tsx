@@ -32,6 +32,7 @@ export const Route = createFileRoute("/$lang/voucher")({
   head: ({ params }) => {
     const locale = params.lang === "de" ? "de" : "en";
     const { title, description } = HEAD_META[locale];
+    const image = `https://vibecodeworkshop.ch/voucher-share-${locale}.jpg`;
     return {
       meta: [
         { title },
@@ -39,7 +40,15 @@ export const Route = createFileRoute("/$lang/voucher")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
+        { property: "og:url", content: `https://vibecodeworkshop.ch/${locale}/voucher` },
+        { property: "og:image", content: image },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:image:alt", content: title },
         { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image },
       ],
       links: [{ rel: "canonical", href: `https://vibecodeworkshop.ch/${locale}/voucher` }],
     };
