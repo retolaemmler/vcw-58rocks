@@ -162,7 +162,7 @@ function ChristmasVoucher() {
       <div className="voucher-layout mx-auto max-w-6xl">
         <div className="min-w-0">
           <div className="voucher-screen-only mb-4">
-            <div className="flex flex-wrap items-center justify-end gap-3">
+            <div className="flex flex-wrap items-center justify-start gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 {!code && purchase !== "confirming" && purchase !== "delayed" && (
                   <Button disabled={!hydrated || purchase === "starting"} onClick={() => void startPurchase()}>
