@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
+import { useTranslation } from "react-i18next";
 import QRCode from "qrcode";
 import { Gift, TreePine, Snowflake, ArrowLeft, Check, CalendarDays, Ticket, Loader2, PencilLine, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,37 +9,51 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { buyGiftVoucher, getGiftVoucher } from "@/lib/gift-voucher.functions";
 
-const title = "Christmas Gift Voucher — Vibe Code Workshop";
-const description = "Give an evening of creativity: a CHF 250 Christmas gift voucher for any upcoming Vibe Code Workshop evening, by 58rocks GmbH. Personalize it, print it, and let the recipient choose the date.";
+const HEAD_META = {
+  en: {
+    title: "Christmas Gift Voucher — Vibe Code Workshop",
+    description: "Give an evening of creativity: a CHF 250 Christmas gift voucher for any upcoming Vibe Code Workshop evening, by 58rocks GmbH. Personalize it, print it, and let the recipient choose the date.",
+  },
+  de: {
+    title: "Weihnachtsgutschein — Vibe Code Workshop",
+    description: "Verschenke einen Abend voller Kreativität: Ein Weihnachtsgutschein für CHF 250 für einen kommenden Vibe Code Workshop Abend von 58rocks GmbH. Personalisieren, ausdrucken und den Termin frei wählen lassen.",
+  },
+} as const;
 
 const DRAFT_KEY = "vcw-gift-card-draft";
-const DEFAULT_MESSAGE = "Merry Christmas! Here’s an evening to bring your ideas to life.";
 
 export const Route = createFileRoute("/$lang/voucher")({
   validateSearch: (search: Record<string, unknown>): { session_id?: string } => {
     const sessionId = search["session_id"];
     return typeof sessionId === "string" && /^cs_[a-zA-Z0-9_]+$/.test(sessionId) ? { session_id: sessionId } : {};
   },
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://vibecodeworkshop.ch/en/voucher" }],
-  }),
+  head: ({ params }) => {
+    const locale = params.lang === "de" ? "de" : "en";
+    const { title, description } = HEAD_META[locale];
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: `https://vibecodeworkshop.ch/${locale}/voucher` }],
+    };
+  },
   component: ChristmasVoucher,
 });
 
 function ChristmasVoucher() {
   const { lang } = Route.useParams();
+  const { t } = useTranslation();
   const hydrated = useHydrated();
+  const defaultMessage = t("voucher.defaultMessage");
   const [recipient, setRecipient] = useState("");
   const [sender, setSender] = useState("");
-  const [message, setMessage] = useState(DEFAULT_MESSAGE);
+  const [message, setMessage] = useState(defaultMessage);
+  const [messageEdited, setMessageEdited] = useState(false);
   const { session_id: sessionId } = Route.useSearch();
   const buy = useServerFn(buyGiftVoucher);
   const load = useServerFn(getGiftVoucher);
@@ -47,6 +62,11 @@ function ChristmasVoucher() {
   const [buyError, setBuyError] = useState<string | null>(null);
   const [qrDataUrl, setQrDataUrl] = useState("");
   const redemptionUrl = `https://vibecodeworkshop.ch/${lang}/redeem${code ? `?code=${encodeURIComponent(code)}` : ""}`;
+  const includes = t("voucher.includes", { returnObjects: true }) as string[];
+
+  useEffect(() => {
+    if (!messageEdited) setMessage(defaultMessage);
+  }, [defaultMessage, messageEdited]);
 
   useEffect(() => {
     let cancelled = false;
@@ -62,7 +82,10 @@ function ChristmasVoucher() {
       const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null") as Record<string, unknown> | null;
       if (typeof draft?.["recipient"] === "string") setRecipient(draft["recipient"]);
       if (typeof draft?.["sender"] === "string") setSender(draft["sender"]);
-      if (typeof draft?.["message"] === "string") setMessage(draft["message"]);
+      if (typeof draft?.["message"] === "string") {
+        setMessage(draft["message"]);
+        setMessageEdited(true);
+      }
     } catch { /* nothing saved */ }
   }, []);
 
@@ -95,7 +118,7 @@ function ChristmasVoucher() {
       window.location.assign(url);
     } catch {
       setPurchase("idle");
-      setBuyError("We couldn’t open the payment page. Please try again.");
+      setBuyError(t("voucher.paymentError"));
     }
   };
 
@@ -103,12 +126,12 @@ function ChristmasVoucher() {
     <main className="voucher-page min-h-screen px-4 py-8 sm:px-8 sm:py-12">
       <div className="voucher-screen-only mx-auto max-w-6xl">
         <Link to="/$lang" params={{ lang }} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary">
-          <ArrowLeft className="size-4" /> Back to the workshop
+          <ArrowLeft className="size-4" /> {t("voucher.back")}
         </Link>
         <header className="mb-10 mt-10 max-w-2xl">
-          <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary"><Snowflake className="size-4" /> A gift with a future</p>
-          <h1 className="font-display text-4xl font-bold tracking-tight text-festive-brown sm:text-5xl">A gift made for curious minds.</h1>
-          <p className="mt-4 text-lg text-muted-foreground">A hands-on evening to turn an idea into a real app. Valid for any upcoming vibe code workshop. Let the recipient choose the date. Personalize the gift card, buy the voucher for CHF 250 (regular price CHF 349), then print it or save it as a PDF.</p>
+          <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary"><Snowflake className="size-4" /> {t("voucher.eyebrow")}</p>
+          <h1 className="font-display text-4xl font-bold tracking-tight text-festive-brown sm:text-5xl">{t("voucher.headline")}</h1>
+          <p className="mt-4 text-lg text-muted-foreground">{t("voucher.intro")}</p>
         </header>
       </div>
 
@@ -116,26 +139,26 @@ function ChristmasVoucher() {
         <div className="min-w-0">
           <div className="voucher-screen-only mb-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm text-muted-foreground">Click any dashed field on the voucher to personalize.</p>
+              <p className="text-sm text-muted-foreground">{t("voucher.personalizeHint")}</p>
               <div className="flex flex-wrap items-center gap-2">
                 {!code && purchase !== "confirming" && purchase !== "delayed" && (
                   <Button disabled={!hydrated || purchase === "starting"} onClick={() => void startPurchase()}>
-                    {purchase === "starting" ? <Loader2 className="animate-spin" /> : <Gift />} Buy voucher · CHF 250 {"\n"}
+                    {purchase === "starting" ? <Loader2 className="animate-spin" /> : <Gift />} {t("voucher.buyButton")}
                   </Button>
                 )}
                 <Button type="button" variant="outline" disabled={!hydrated} onClick={() => window.print()}>
-                  <Eye /> Preview PDF
+                  <Eye /> {t("voucher.previewPdf")}
                 </Button>
               </div>
             </div>
             {!code && purchase !== "confirming" && purchase !== "delayed" && (
               <div className="mt-2 text-right">
-                {purchase === "invalid" && <p role="alert" className="mb-2 text-sm text-destructive">We couldn’t find a paid voucher for this link.</p>}
+                {purchase === "invalid" && <p role="alert" className="mb-2 text-sm text-destructive">{t("voucher.invalidLink")}</p>}
                 {buyError && <p role="alert" className="mb-2 text-sm text-destructive">{buyError}</p>}
               </div>
             )}
           </div>
-        <article aria-label="Christmas gift voucher preview" className="gift-voucher relative isolate overflow-hidden rounded-3xl border border-festive-gold/50 p-7 shadow-lg sm:p-12">
+        <article aria-label={t("voucher.previewAriaLabel")} className="gift-voucher relative isolate overflow-hidden rounded-3xl border border-festive-gold/50 p-7 shadow-lg sm:p-12">
           <div aria-hidden="true" className="voucher-ribbon absolute inset-x-0 top-0 h-2" />
           <svg aria-hidden="true" viewBox="0 0 150 150" className="voucher-ornaments pointer-events-none absolute right-5 top-0 -z-10 w-28 sm:right-10 sm:w-36" fill="none">
             <path d="M35 0v62M105 0v34" stroke="var(--festive-gold)" strokeWidth="1.5" />
@@ -147,48 +170,48 @@ function ChristmasVoucher() {
             <path d="m105 47 3 9 9 4-9 3-3 10-3-10-9-3 9-4Z" fill="var(--festive-gold)" />
           </svg>
           <div aria-hidden="true" className="pointer-events-none absolute bottom-16 right-4 -z-10 flex items-end text-festive-evergreen/10"><TreePine className="size-24" strokeWidth={1} /><TreePine className="-ml-10 size-40" strokeWidth={1} /></div>
-          <div className="mb-9 mt-4 inline-flex items-center gap-2 rounded-full border border-festive-gold/40 bg-festive-paper px-4 py-2 text-xs font-semibold uppercase tracking-widest text-festive-berry"><Gift className="size-4 shrink-0" /> GIFT CARD</div>
-          <h2 className="voucher-title text-4xl font-bold leading-tight sm:text-5xl">Vibe Code Workshop.</h2>
-          <p className="mt-4 max-w-md text-muted-foreground">Build your own app with Lovable. No coding experience needed — just your curiosity.</p>
+          <div className="mb-9 mt-4 inline-flex items-center gap-2 rounded-full border border-festive-gold/40 bg-festive-paper px-4 py-2 text-xs font-semibold uppercase tracking-widest text-festive-berry"><Gift className="size-4 shrink-0" /> {t("voucher.badge")}</div>
+          <h2 className="voucher-title text-4xl font-bold leading-tight sm:text-5xl">{t("voucher.cardTitle")}</h2>
+          <p className="mt-4 max-w-md text-muted-foreground">{t("voucher.cardSubtitle")}</p>
 
           <div className="my-8 grid grid-cols-2 gap-6 border-y border-border py-6">
             <div className="min-w-0">
-              <label htmlFor="gift-recipient" className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground">For <PencilLine aria-hidden="true" className="voucher-screen-only size-3" /></label>
-              <Input id="gift-recipient" aria-label="Recipient’s name" data-testid="voucher-recipient" placeholder="Someone special" maxLength={60} value={recipient} onChange={(event) => setRecipient(event.target.value)} className={`voucher-inline-field mt-1 -ml-2 h-auto px-2 py-1 font-display text-xl font-semibold md:text-xl`} />
+              <label htmlFor="gift-recipient" className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground">{t("voucher.forLabel")} <PencilLine aria-hidden="true" className="voucher-screen-only size-3" /></label>
+              <Input id="gift-recipient" aria-label={t("voucher.forAriaLabel")} data-testid="voucher-recipient" placeholder={t("voucher.forPlaceholder")} maxLength={60} value={recipient} onChange={(event) => setRecipient(event.target.value)} className="voucher-inline-field mt-1 -ml-2 h-auto px-2 py-1 font-display text-xl font-semibold md:text-xl" />
             </div>
             <div className="min-w-0">
-              <label htmlFor="gift-sender" className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground">FROM <PencilLine aria-hidden="true" className="voucher-screen-only size-3" /></label>
-              <Input id="gift-sender" aria-label="Your name" data-testid="voucher-sender" placeholder="Your name" maxLength={60} value={sender} onChange={(event) => setSender(event.target.value)} className={`voucher-inline-field mt-1 -ml-2 h-auto px-2 py-1 font-display text-xl font-semibold md:text-xl`} />
+              <label htmlFor="gift-sender" className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground">{t("voucher.fromLabel")} <PencilLine aria-hidden="true" className="voucher-screen-only size-3" /></label>
+              <Input id="gift-sender" aria-label={t("voucher.fromAriaLabel")} data-testid="voucher-sender" placeholder={t("voucher.fromPlaceholder")} maxLength={60} value={sender} onChange={(event) => setSender(event.target.value)} className="voucher-inline-field mt-1 -ml-2 h-auto px-2 py-1 font-display text-xl font-semibold md:text-xl" />
             </div>
           </div>
-          <label htmlFor="gift-message" className="sr-only">Christmas message</label>
-          <Textarea id="gift-message" aria-label="Christmas message" data-testid="voucher-message" maxLength={240} rows={3} value={message} onChange={(event) => setMessage(event.target.value)} className={`voucher-inline-field -ml-2 min-h-24 resize-none px-2 py-1 text-lg italic [field-sizing:content]`} />
+          <label htmlFor="gift-message" className="sr-only">{t("voucher.messageAriaLabel")}</label>
+          <Textarea id="gift-message" aria-label={t("voucher.messageAriaLabel")} data-testid="voucher-message" maxLength={240} rows={3} value={message} onChange={(event) => { setMessage(event.target.value); setMessageEdited(true); }} className="voucher-inline-field -ml-2 min-h-24 resize-none px-2 py-1 text-lg italic [field-sizing:content]" />
 
           <div className="mt-8 space-y-3 text-sm">
-            <p className="flex items-center gap-3"><CalendarDays className="size-4 shrink-0 text-primary" /> Valid for any upcoming evening Vibe Code Workshop provided by www.vibecodeworkshop.ch.</p>
-            <p className="text-muted-foreground">Your choice of date — no need to decide now.</p>
+            <p className="flex items-center gap-3"><CalendarDays className="size-4 shrink-0 text-primary" /> {t("voucher.validity")}</p>
+            <p className="text-muted-foreground">{t("voucher.choiceOfDate")}</p>
           </div>
           <div className="mt-6 grid grid-cols-[minmax(0,1fr)_80px] items-center gap-3 rounded-2xl border border-dashed border-festive-gold bg-festive-paper p-4 sm:grid-cols-[minmax(0,1fr)_112px] sm:gap-4">
             <div className="min-w-0">
-              <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground"><Ticket className="size-4 shrink-0 text-festive-berry" /> Voucher code</p>
-              <p data-testid="voucher-code" className="mt-2 break-all font-mono text-xl font-semibold tracking-wider">{code ?? "Appears after purchase"}</p>
-              <p className="mt-2 wrap-anywhere text-sm text-muted-foreground">Book your evening at <span className="font-medium text-foreground">vibecodeworkshop.ch/en/redeem</span> and enter this code.</p>
+              <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground"><Ticket className="size-4 shrink-0 text-festive-berry" /> {t("voucher.codeLabel")}</p>
+              <p data-testid="voucher-code" className="mt-2 break-all font-mono text-xl font-semibold tracking-wider">{code ?? t("voucher.codePending")}</p>
+              <p className="mt-2 wrap-anywhere text-sm text-muted-foreground">{t("voucher.redeemPrefix")} <span className="font-medium text-foreground">vibecodeworkshop.ch/{lang}/redeem</span> {t("voucher.redeemSuffix")}</p>
             </div>
             <div className="shrink-0 text-center">
               {qrDataUrl ? (
-                <img data-testid="voucher-qr" src={qrDataUrl} alt="QR code to redeem your workshop voucher" className="size-20 rounded-md border border-border bg-white p-1 sm:size-28" />
+                <img data-testid="voucher-qr" src={qrDataUrl} alt={t("voucher.qrAlt")} className="size-20 rounded-md border border-border bg-white p-1 sm:size-28" />
               ) : (
-                <div role="img" aria-label="Preparing QR code" className="size-20 rounded-md border border-border bg-white sm:size-28" />
+                <div role="img" aria-label={t("voucher.qrPreparing")} className="size-20 rounded-md border border-border bg-white sm:size-28" />
               )}
-              <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">SCAN TO REDEEM</p>
+              <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{t("voucher.scanToRedeem")}</p>
             </div>
           </div>
           <ul className="mt-6 grid gap-2 text-sm text-muted-foreground">
-            {["Hands-on workshop for one person", "Pizza, beverages & Lovable credits for the evening"].map((item) => <li key={item} className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{item}</li>)}
+            {includes.map((item) => <li key={item} className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{item}</li>)}
           </ul>
           <footer className="mt-8 border-t border-border pt-5 text-xs leading-relaxed text-muted-foreground">
-            <p className="font-semibold text-foreground">Provided by 58rocks GmbH · vibecodeworkshop.ch</p>
-            <p className="mt-2">Valid for one seat at an upcoming Vibe Code Workshop evening session. The code can be used once and is not redeemable for cash.</p>
+            <p className="font-semibold text-foreground">{t("voucher.providedBy")}</p>
+            <p className="mt-2">{t("voucher.terms")}</p>
           </footer>
         </article>
         </div>
