@@ -180,7 +180,7 @@ function ChristmasVoucher() {
               ) : (
                 <div role="img" aria-label="Preparing QR code" className="size-20 rounded-md border border-border bg-white sm:size-28" />
               )}
-              <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Scan to book</p>
+              <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">SCAN TO REDEEM</p>
             </div>
           </div>
           <ul className="mt-6 grid gap-2 text-sm text-muted-foreground">
