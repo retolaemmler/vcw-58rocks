@@ -52,6 +52,7 @@
   --color-festive-paper: var(--festive-paper);
   --color-festive-evergreen: var(--festive-evergreen);
   --color-festive-berry: var(--festive-berry);
+  --color-festive-brown: var(--festive-brown);
   --color-festive-gold: var(--festive-gold);
 
   --color-sidebar: hsl(var(--sidebar-background));
@@ -301,6 +302,7 @@
   --festive-paper: oklch(0.98 0.012 85);
   --festive-evergreen: oklch(0.36 0.065 165);
   --festive-berry: oklch(0.43 0.13 22);
+  --festive-brown: oklch(0.38 0.075 55);
   --festive-gold: oklch(0.66 0.10 80);
 }
 .voucher-page {
