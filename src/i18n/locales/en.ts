@@ -230,7 +230,7 @@ const en = {
     back: "Back to the workshop",
     eyebrow: "A gift with a future",
     headline: "A gift made for curious minds.",
-    intro: "A hands-on evening to turn an idea into a real app. Valid for any upcoming vibe code workshop. Let the recipient choose the date. Personalize the gift card, buy the voucher for CHF 250 (value of CHF 349), then print it or save it as a PDF.",
+    intro: "Empower someone special turn their idea into a web app.",
     personalizeHint: "Click any dashed field on the voucher to personalize.",
     buyButton: "Buy voucher · CHF 250",
     previewPdf: "Preview PDF",
