@@ -217,7 +217,7 @@ function ChristmasVoucher() {
           <div className="mt-6 grid grid-cols-[minmax(0,1fr)_80px] items-center gap-3 rounded-2xl border border-dashed border-festive-gold bg-festive-paper p-4 sm:grid-cols-[minmax(0,1fr)_112px] sm:gap-4">
             <div className="min-w-0">
               <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground"><Ticket className="size-4 shrink-0 text-festive-berry" /> {t("voucher.codeLabel")}</p>
-              <p data-testid="voucher-code" className="mt-2 break-all font-mono text-xl font-semibold tracking-wider">{code ?? t("voucher.codePending")}</p>
+              <p data-testid="voucher-code" className={`mt-2 font-mono text-xl font-semibold tracking-wider ${code ? "break-all" : "break-normal text-balance"}`}>{code ?? t("voucher.codePending")}</p>
               <p className="mt-2 wrap-anywhere text-sm text-muted-foreground">{t("voucher.redeemPrefix")} <span className="font-medium text-foreground">vibecodeworkshop.ch/{lang}/redeem</span> {t("voucher.redeemSuffix")}</p>
             </div>
             <div className="shrink-0 text-center">
