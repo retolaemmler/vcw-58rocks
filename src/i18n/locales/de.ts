@@ -47,6 +47,8 @@ const de = {
       capacity: "10–20 Personen",
       cta: "Ticket sichern",
       voucher: "Workshop zu Weihnachten verschenken",
+      voucherSubtitle: "CHF 250 · Gültig für jeden kommenden Abend-Workshop",
+      voucherCta: "Gutschein gestalten",
     },
     company: {
       title: "Team-Workshop",

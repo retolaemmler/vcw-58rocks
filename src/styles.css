@@ -296,16 +296,26 @@
 }
 
 /* Festive colors stay local to the Christmas gift page. */
-.voucher-page {
+.voucher-page,
+.voucher-callout {
   --festive-paper: oklch(0.98 0.012 85);
   --festive-evergreen: oklch(0.36 0.065 165);
   --festive-berry: oklch(0.43 0.13 22);
   --festive-gold: oklch(0.66 0.10 80);
+}
+.voucher-page {
   --primary: 158 42% 24%;
   --ring: 158 42% 24%;
   background-color: var(--festive-paper);
   background-image: radial-gradient(circle, color-mix(in oklab, var(--festive-gold) 28%, transparent) 1px, transparent 1.5px), radial-gradient(ellipse at top right, color-mix(in oklab, var(--festive-evergreen) 9%, transparent), transparent 60%);
   background-size: 26px 26px, 100% 100%;
+}
+.voucher-callout {
+  background: linear-gradient(135deg, var(--festive-paper), color-mix(in oklab, var(--festive-gold) 12%, var(--festive-paper)));
+  border-color: color-mix(in oklab, var(--festive-gold) 65%, transparent);
+}
+.voucher-callout:hover {
+  border-color: var(--festive-gold);
 }
 .gift-voucher {
   background: var(--festive-paper);
