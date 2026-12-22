@@ -104,11 +104,27 @@ function ChristmasVoucher() {
 
       <div className="voucher-layout mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0">
-          <div className="voucher-screen-only mb-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-muted-foreground">{preview ? "Clean preview — this is how your voucher will print." : "Click any dashed field on the voucher to edit it."}</p>
-            <Button type="button" variant="outline" aria-pressed={preview} onClick={() => setPreview((current) => !current)}>
-              {preview ? <PencilLine /> : <Eye />} {preview ? "Edit voucher" : "Preview voucher"}
-            </Button>
+          <div className="voucher-screen-only mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-muted-foreground">{preview ? "Clean preview — this is how your voucher will print." : "Click any dashed field on the voucher to edit it."}</p>
+              <div className="flex flex-wrap items-center gap-2">
+                {!code && purchase !== "confirming" && purchase !== "delayed" && (
+                  <Button disabled={!hydrated || purchase === "starting"} onClick={() => void startPurchase()}>
+                    {purchase === "starting" ? <Loader2 className="animate-spin" /> : <Gift />} Buy voucher · CHF 250
+                  </Button>
+                )}
+                <Button type="button" variant="outline" aria-pressed={preview} onClick={() => setPreview((current) => !current)}>
+                  {preview ? <PencilLine /> : <Eye />} {preview ? "Edit voucher" : "Preview voucher"}
+                </Button>
+              </div>
+            </div>
+            {!code && purchase !== "confirming" && purchase !== "delayed" && (
+              <div className="mt-2 text-right">
+                {purchase === "invalid" && <p role="alert" className="mb-2 text-sm text-destructive">We couldn’t find a paid voucher for this link.</p>}
+                {buyError && <p role="alert" className="mb-2 text-sm text-destructive">{buyError}</p>}
+                <p className="text-xs leading-relaxed text-muted-foreground">Secure payment by card. Your voucher code appears here and arrives by email.</p>
+              </div>
+            )}
           </div>
         <article aria-label="Christmas gift voucher preview" className="gift-voucher relative isolate overflow-hidden rounded-3xl border border-festive-gold/50 p-7 shadow-lg sm:p-12">
           <div aria-hidden="true" className="voucher-ribbon absolute inset-x-0 top-0 h-2" />
@@ -173,16 +189,7 @@ function ChristmasVoucher() {
             <p role="status" className="mt-5 flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 shrink-0 animate-spin" /> Confirming your payment…</p>
           ) : purchase === "delayed" ? (
             <p role="status" className="mt-5 text-sm text-muted-foreground">Your payment is being confirmed. Your voucher code will arrive by email in a few minutes — you can reopen this page from that email to print the card.</p>
-          ) : (
-            <div className="mt-5">
-              {purchase === "invalid" && <p role="alert" className="mb-4 text-sm text-destructive">We couldn’t find a paid voucher for this link.</p>}
-              <Button className="w-full" disabled={!hydrated || purchase === "starting"} onClick={() => void startPurchase()}>
-                {purchase === "starting" ? <Loader2 className="animate-spin" /> : <Gift />} Buy voucher · CHF 250
-              </Button>
-              {buyError && <p role="alert" className="mt-2 text-sm text-destructive">{buyError}</p>}
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Secure payment by card. Right after paying you get the voucher code here and by email, ready to print.</p>
-            </div>
-          )}
+          ) : null}
           <div className="mt-5 border-t border-border pt-5">
             <h3 className="font-semibold">How it works</h3>
             <p className="mt-1 text-sm text-muted-foreground">The voucher covers one seat at any upcoming evening workshop. The recipient enters the code when booking — no date to decide now.</p>
