@@ -259,7 +259,7 @@ const de = {
     qrPreparing: "QR-Code wird erstellt",
     scanToRedeem: "ZUM EINLÖSEN SCANNEN",
     includes: [
-      "Praxis-Workshop für eine Person",
+      "4-stündiger Vibe Code Workshop für eine Person",
       "Pizza, Getränke & Lovable-Credits für den Abend",
     ],
     providedBy: "Angeboten von 58rocks GmbH · vibecodeworkshop.ch",
