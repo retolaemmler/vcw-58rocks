@@ -28,30 +28,6 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 pt-24 pb-8 bg-background">
       <div className="relative z-10 max-w-4xl mx-auto text-center">
-        <Link
-          to="/$lang/voucher"
-          params={{ lang }}
-          className="voucher-callout group mx-auto mb-8 flex w-full max-w-2xl flex-col gap-4 rounded-2xl border-2 p-5 text-left shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg sm:flex-row sm:items-center sm:justify-between"
-        >
-          <div className="flex items-center gap-4">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-festive-berry text-primary-foreground shadow-sm">
-              <Gift className="size-6" />
-            </div>
-            <div>
-              <p className="font-display text-lg font-bold text-foreground">
-                {t("hero.masterclass.voucher")}
-              </p>
-              <p className="text-sm text-muted-foreground">
-                {t("hero.masterclass.voucherSubtitle")}
-              </p>
-            </div>
-          </div>
-          <span className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-festive-evergreen px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors group-hover:opacity-95">
-            {t("hero.masterclass.voucherCta")}
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-          </span>
-        </Link>
-
         <img src={expertBadge.url} alt="Lovable Expert 2026" className="h-14 sm:h-16 w-auto mx-auto mb-6" />
         <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6 text-foreground">
           {t("hero.title")}
@@ -112,7 +88,32 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
         {/* Workshop card */}
         <div className="w-full max-w-2xl mx-auto text-left">
           {activeTab === "you" ? (
-            <div className="relative flex flex-col p-6 rounded-3xl border-2 border-purple/20 bg-card shadow-xl shadow-purple/5 transition-transform hover:-translate-y-1">
+            <>
+              <Link
+                to="/$lang/voucher"
+                params={{ lang }}
+                className="voucher-callout group mb-6 flex w-full flex-col gap-4 rounded-2xl border-2 p-5 text-left shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-festive-berry text-primary-foreground shadow-sm">
+                    <Gift className="size-6" />
+                  </div>
+                  <div>
+                    <p className="font-display text-lg font-bold text-foreground">
+                      {t("hero.masterclass.voucher")}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {t("hero.masterclass.voucherSubtitle")}
+                    </p>
+                  </div>
+                </div>
+                <span className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-festive-evergreen px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors group-hover:opacity-95">
+                  {t("hero.masterclass.voucherCta")}
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+
+              <div className="relative flex flex-col p-6 rounded-3xl border-2 border-purple/20 bg-card shadow-xl shadow-purple/5 transition-transform hover:-translate-y-1">
               <div className="mb-6">
                 <h3 className="font-display text-2xl font-bold mb-2 text-foreground">{t("hero.masterclass.title")}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{t("hero.masterclass.description")}</p>
@@ -155,7 +156,8 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
                 <Sparkles className="w-5 h-5 mr-2" />
                 {t("hero.masterclass.cta")}
               </Button>
-            </div>
+              </div>
+            </>
           ) : activeTab === "company" ? (
             <div className="relative flex flex-col p-6 rounded-3xl border-2 border-purple/20 bg-card shadow-xl shadow-purple/5 transition-transform hover:-translate-y-1">
               <div className="mb-6">
