@@ -165,7 +165,7 @@ function ChristmasVoucher() {
           <Textarea id="gift-message" aria-label="Christmas message" data-testid="voucher-message" maxLength={240} rows={3} value={message} onChange={(event) => setMessage(event.target.value)} className={`voucher-inline-field -ml-2 min-h-24 resize-none px-2 py-1 text-lg italic [field-sizing:content]`} />
 
           <div className="mt-8 space-y-3 text-sm">
-            <p className="flex items-center gap-3"><CalendarDays className="size-4 shrink-0 text-primary" /> Valid for any upcoming evening Vibe Code Workshop</p>
+            <p className="flex items-center gap-3"><CalendarDays className="size-4 shrink-0 text-primary" /> Valid for any upcoming evening Vibe Code Workshop provided by www.vibecodeworkshop.ch.</p>
             <p className="text-muted-foreground">Your choice of date — no need to decide now.</p>
           </div>
           <div className="mt-6 grid grid-cols-[minmax(0,1fr)_80px] items-center gap-3 rounded-2xl border border-dashed border-festive-gold bg-festive-paper p-4 sm:grid-cols-[minmax(0,1fr)_112px] sm:gap-4">
