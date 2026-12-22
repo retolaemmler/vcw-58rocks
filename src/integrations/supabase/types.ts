@@ -20,6 +20,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -59,6 +60,7 @@ export type Database = {
           token_id: string
           will_continue_building: string | null
         }
+        ComputedFields: never
         Insert: {
           allow_testimonial_public?: boolean | null
           anything_else?: string | null
@@ -121,6 +123,52 @@ export type Database = {
           },
         ]
       }
+      gift_vouchers: {
+        Row: {
+          amount_total: number
+          code: string
+          created_at: string
+          currency: string
+          id: string
+          purchaser_email: string | null
+          purchaser_name: string | null
+          redeemed_at: string | null
+          redeemed_session_id: string | null
+          reserved_at: string | null
+          reserved_session_id: string | null
+          stripe_session_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_total: number
+          code: string
+          created_at?: string
+          currency?: string
+          id?: string
+          purchaser_email?: string | null
+          purchaser_name?: string | null
+          redeemed_at?: string | null
+          redeemed_session_id?: string | null
+          reserved_at?: string | null
+          reserved_session_id?: string | null
+          stripe_session_id: string
+        }
+        Update: {
+          amount_total?: number
+          code?: string
+          created_at?: string
+          currency?: string
+          id?: string
+          purchaser_email?: string | null
+          purchaser_name?: string | null
+          redeemed_at?: string | null
+          redeemed_session_id?: string | null
+          reserved_at?: string | null
+          reserved_session_id?: string | null
+          stripe_session_id?: string
+        }
+        Relationships: []
+      }
       newsletter_signups: {
         Row: {
           company: string | null
@@ -130,6 +178,7 @@ export type Database = {
           name: string | null
           preferred_dates: string[] | null
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
@@ -164,6 +213,7 @@ export type Database = {
           stripe_session_id: string
           tier: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_total: number
           app_built?: string | null
@@ -218,6 +268,7 @@ export type Database = {
           token_id: string
           workshop_goals: string
         }
+        ComputedFields: never
         Insert: {
           ai_coding_experience: string
           anything_else?: string | null
@@ -277,6 +328,7 @@ export type Database = {
           kind: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -296,7 +348,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      is_admin_email: { Args: never; Returns: boolean }
+      is_admin_email: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_valid_survey_token_id: {
         Args: { _token_id: string }
         Returns: boolean

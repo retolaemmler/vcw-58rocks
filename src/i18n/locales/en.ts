@@ -185,6 +185,7 @@ const en = {
     perPerson: "per person",
     cta: "Buy Ticket Now",
     limited: "Limited tickets available.",
+    redeem: "Have a gift voucher? Redeem it here",
     includes: "Includes Pizza, Beverages and unlimited Lovable Credits for the evening.",
   },
   footer: {

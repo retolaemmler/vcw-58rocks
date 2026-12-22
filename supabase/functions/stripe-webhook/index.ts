@@ -1,5 +1,40 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { sendTicketEmails, CALENDAR_BUCKET, CALENDAR_PATH } from "../_shared/ticket-emails.ts";
+import { sendTemplateEmail } from "../_shared/transactional-email-templates/send-email.ts";
+import { VOUCHER_KIND, dispatchVoucherEmails, issueVoucher, redeemVoucher, type VoucherStore } from "../_shared/gift-vouchers.ts";
+
+const SITE_URL = "https://vibecodeworkshop.ch";
+
+// deno-lint-ignore no-explicit-any
+function voucherStore(supabase: any): VoucherStore {
+  return {
+    async findCodeBySession(sessionId) {
+      const { data, error } = await supabase.from("gift_vouchers").select("code").eq("stripe_session_id", sessionId).maybeSingle();
+      if (error) throw new Error(`Failed to read voucher: ${error.message}`);
+      return data?.code ?? null;
+    },
+    async insert(row) {
+      const { error } = await supabase.from("gift_vouchers").insert({
+        code: row.code, stripe_session_id: row.sessionId, purchaser_email: row.email,
+        purchaser_name: row.name, amount_total: row.amountTotal, currency: row.currency,
+      });
+      if (error && error.code !== "23505") throw new Error(`Failed to save voucher: ${error.message}`);
+      return !error;
+    },
+    async markRedeemed(code, sessionId) {
+      const { data, error } = await supabase.from("gift_vouchers")
+        .update({ redeemed_at: new Date().toISOString(), redeemed_session_id: sessionId })
+        .eq("code", code).is("redeemed_at", null).select("id");
+      if (error) throw new Error(`Failed to redeem voucher: ${error.message}`);
+      return (data?.length ?? 0) > 0;
+    },
+    async findRedeemedSession(code) {
+      const { data, error } = await supabase.from("gift_vouchers").select("redeemed_session_id").eq("code", code).maybeSingle();
+      if (error) throw new Error(`Failed to read voucher: ${error.message}`);
+      return data?.redeemed_session_id ?? null;
+    },
+  };
+}
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -91,7 +126,10 @@ Deno.serve(async (req) => {
 
   try {
     const session = event.data.object;
-    if (session.payment_status !== "paid") {
+    // A booking fully covered by a gift voucher completes without a payment.
+    const settled = session.payment_status === "paid" ||
+      (session.payment_status === "no_payment_required" && session.amount_total === 0);
+    if (!settled) {
       return new Response(JSON.stringify({ received: true }), {
         status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -119,6 +157,35 @@ Deno.serve(async (req) => {
     const fullName = session.customer_details?.name ?? null;
     const amountFormatted = ((session.amount_total ?? 0) / 100).toFixed(2);
     const displayName = fullName ? fullName.split(" ")[0] : "there";
+
+    // Gift voucher purchase: issue the code, never a ticket.
+    if (metadata.kind === VOUCHER_KIND) {
+      const code = await issueVoucher(voucherStore(supabase), {
+        sessionId: session.id, email: customerEmail ?? null, name: fullName,
+        amountTotal: session.amount_total ?? 0, currency: session.currency ?? "chf",
+      });
+      if (customerEmail) {
+        const lang = metadata.lang === "de" ? "de" : "en";
+        await dispatchVoucherEmails({
+          sessionId: session.id, email: customerEmail, name: displayName, amount: amountFormatted, code,
+          redeemUrl: `${SITE_URL}/${lang}/redeem?code=${code}`,
+          cardUrl: `${SITE_URL}/${lang}/voucher?session_id=${session.id}`,
+        }, sendTemplateEmail);
+      }
+      return new Response(JSON.stringify({ received: true }), {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Booking paid with a gift voucher: the code is used up before the ticket is issued.
+    if (metadata.voucher_code && !(await redeemVoucher(voucherStore(supabase), metadata.voucher_code, session.id))) {
+      console.error("Voucher already used; no ticket issued for session:", session.id);
+      return new Response(JSON.stringify({ received: true, ignored: true }), {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     const { data: existingOrder } = await supabase
       .from("orders")

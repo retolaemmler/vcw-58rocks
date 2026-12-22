@@ -185,6 +185,7 @@ const de = {
     perPerson: "pro Person",
     cta: "Jetzt Ticket kaufen",
     limited: "Begrenzte Anzahl Tickets verfügbar.",
+    redeem: "Gutschein erhalten? Hier einlösen",
     includes: "Inklusive Pizza, Getränken und unbegrenzten Lovable Credits für den Abend.",
   },
   footer: {

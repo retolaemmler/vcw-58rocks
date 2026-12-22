@@ -1,14 +1,23 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
-import { Gift, TreePine, Snowflake, Printer, ArrowLeft, Check, CalendarDays, Mail } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { Gift, TreePine, Snowflake, Printer, ArrowLeft, Check, CalendarDays, Ticket, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { buyGiftVoucher, getGiftVoucher } from "@/lib/gift-voucher.functions";
 
 const title = "Christmas Gift Voucher — Vibe Code Workshop";
-const description = "Give an evening of creativity: personalize and print a Christmas gift card for any upcoming Vibe Code Workshop, by 58rocks GmbH. Let the recipient choose the date.";
+const description = "Give an evening of creativity: a CHF 250 Christmas gift voucher for any upcoming Vibe Code Workshop evening, by 58rocks GmbH. Personalize it, print it, and let the recipient choose the date.";
+
+const DRAFT_KEY = "vcw-gift-card-draft";
+const DEFAULT_MESSAGE = "Merry Christmas! Here’s an evening to bring your ideas to life.";
 
 export const Route = createFileRoute("/$lang/voucher")({
+  validateSearch: (search: Record<string, unknown>): { session_id?: string } => {
+    const sessionId = search["session_id"];
+    return typeof sessionId === "string" && /^cs_[a-zA-Z0-9_]+$/.test(sessionId) ? { session_id: sessionId } : {};
+  },
   head: () => ({
     meta: [
       { title },
@@ -28,7 +37,56 @@ function ChristmasVoucher() {
   const hydrated = useHydrated();
   const [recipient, setRecipient] = useState("");
   const [sender, setSender] = useState("");
-  const [message, setMessage] = useState("Merry Christmas! Here’s an evening to bring your ideas to life.");
+  const [message, setMessage] = useState(DEFAULT_MESSAGE);
+  const { session_id: sessionId } = Route.useSearch();
+  const buy = useServerFn(buyGiftVoucher);
+  const load = useServerFn(getGiftVoucher);
+  const [code, setCode] = useState<string | null>(null);
+  const [purchase, setPurchase] = useState<"idle" | "starting" | "confirming" | "delayed" | "invalid">(sessionId ? "confirming" : "idle");
+  const [buyError, setBuyError] = useState<string | null>(null);
+
+  // The names and message survive the trip to the payment page and back.
+  useEffect(() => {
+    try {
+      const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null") as Record<string, unknown> | null;
+      if (typeof draft?.["recipient"] === "string") setRecipient(draft["recipient"]);
+      if (typeof draft?.["sender"] === "string") setSender(draft["sender"]);
+      if (typeof draft?.["message"] === "string") setMessage(draft["message"]);
+    } catch { /* nothing saved */ }
+  }, []);
+
+  // After payment, wait for the voucher code to be issued.
+  useEffect(() => {
+    if (!sessionId) return;
+    let stopped = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const check = async (attempt: number) => {
+      try {
+        const result = await load({ data: { sessionId } });
+        if (stopped) return;
+        if (result.status === "ready") return setCode(result.code);
+        if (result.status === "invalid") return setPurchase("invalid");
+      } catch { /* retry below */ }
+      if (stopped) return;
+      if (attempt >= 15) return setPurchase("delayed");
+      timer = setTimeout(() => void check(attempt + 1), 2000);
+    };
+    void check(0);
+    return () => { stopped = true; clearTimeout(timer); };
+  }, [sessionId, load]);
+
+  const startPurchase = async () => {
+    setPurchase("starting");
+    setBuyError(null);
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ recipient, sender, message }));
+      const { url } = await buy({ data: { lang } });
+      window.location.assign(url);
+    } catch {
+      setPurchase("idle");
+      setBuyError("We couldn’t open the payment page. Please try again.");
+    }
+  };
 
   return (
     <main className="voucher-page min-h-screen px-4 py-8 sm:px-8 sm:py-12">
@@ -39,7 +97,7 @@ function ChristmasVoucher() {
         <header className="mb-10 mt-10 max-w-2xl">
           <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary"><Snowflake className="size-4" /> A Christmas gift with a future</p>
           <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">Give an evening.<br /><span className="text-festive-berry">Unwrap a new skill.</span></h1>
-          <p className="mt-4 text-lg text-muted-foreground">A hands-on evening to turn an idea into a real app. Valid for any upcoming workshop — let the recipient choose the date. Personalize your gift card, then print it or save it as a PDF.</p>
+          <p className="mt-4 text-lg text-muted-foreground">A hands-on evening to turn an idea into a real app. Valid for any upcoming workshop — let the recipient choose the date. Personalize the gift card, buy the voucher for CHF 250, then print it or save it as a PDF.</p>
         </header>
       </div>
 
@@ -73,14 +131,18 @@ function ChristmasVoucher() {
           <div className="mt-8 space-y-3 text-sm">
             <p className="flex items-center gap-3"><CalendarDays className="size-4 shrink-0 text-primary" /> Valid for any upcoming Vibe Code Workshop</p>
             <p className="text-muted-foreground">Your choice of date — no need to decide now.</p>
-            <p className="flex items-start gap-3"><Mail className="mt-0.5 size-4 shrink-0 text-primary" /><span>To arrange your workshop, contact <a className="text-primary underline" href="mailto:reto@58rocks.com?subject=Redeem%20Christmas%20workshop%20gift">reto@58rocks.com</a>.</span></p>
+          </div>
+          <div className="mt-6 rounded-2xl border border-dashed border-festive-gold bg-festive-paper p-4">
+            <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground"><Ticket className="size-4 shrink-0 text-festive-berry" /> Voucher code</p>
+            <p data-testid="voucher-code" className="mt-2 break-all font-mono text-xl font-semibold tracking-wider">{code ?? "Appears after purchase"}</p>
+            <p className="mt-2 text-sm text-muted-foreground">Book your evening at <span className="font-medium text-foreground">vibecodeworkshop.ch/en/redeem</span> and enter this code.</p>
           </div>
           <ul className="mt-6 grid gap-2 text-sm text-muted-foreground">
             {["Hands-on workshop for one person", "Pizza, beverages & Lovable credits for the evening"].map((item) => <li key={item} className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{item}</li>)}
           </ul>
           <footer className="mt-8 border-t border-border pt-5 text-xs leading-relaxed text-muted-foreground">
             <p className="font-semibold text-foreground">Provided by 58rocks GmbH · vibecodeworkshop.ch</p>
-            <p className="mt-2">Gift card only — not a ticket or proof of payment. Workshop admission requires a separately purchased ticket for your chosen date. Contact us to arrange it.</p>
+            <p className="mt-2">Valid for one seat at an upcoming Vibe Code Workshop evening session. The code can be used once and is not redeemable for cash.</p>
           </footer>
         </article>
 
@@ -91,12 +153,31 @@ function ChristmasVoucher() {
             <div><label htmlFor="gift-sender" className="mb-2 block text-sm font-medium">Your name</label><Input id="gift-sender" placeholder="Who is it from?" maxLength={60} value={sender} onChange={(event) => setSender(event.target.value)} /></div>
             <div><label htmlFor="gift-message" className="mb-2 block text-sm font-medium">Christmas message</label><Textarea id="gift-message" maxLength={240} rows={4} value={message} onChange={(event) => setMessage(event.target.value)} /></div>
           </div>
-          <Button className="mt-6 w-full" disabled={!hydrated} onClick={() => window.print()}><Printer /> Print / Save as PDF</Button>
-          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Choose “Save as PDF” in the print window. Your names and message stay on this page and are not saved.</p>
+          {code ? (
+            <div className="mt-6">
+              <p role="status" className="rounded-lg bg-primary/10 p-3 text-sm font-medium">Payment received — your voucher code is on the card. We’ve also emailed it to you.</p>
+              <Button className="mt-4 w-full" disabled={!hydrated} onClick={() => window.print()}><Printer /> Print / Save as PDF</Button>
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Choose “Save as PDF” in the print window. Your names and message stay on this device and are not saved.</p>
+            </div>
+          ) : purchase === "confirming" ? (
+            <p role="status" className="mt-6 flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 shrink-0 animate-spin" /> Confirming your payment…</p>
+          ) : purchase === "delayed" ? (
+            <p role="status" className="mt-6 text-sm text-muted-foreground">Your payment is being confirmed. Your voucher code will arrive by email in a few minutes — you can reopen this page from that email to print the card.</p>
+          ) : (
+            <div className="mt-6">
+              {purchase === "invalid" && <p role="alert" className="mb-4 text-sm text-destructive">We couldn’t find a paid voucher for this link.</p>}
+              <Button className="w-full" disabled={!hydrated || purchase === "starting"} onClick={() => void startPurchase()}>
+                {purchase === "starting" ? <Loader2 className="animate-spin" /> : <Gift />} Buy voucher · CHF 250
+              </Button>
+              {buyError && <p role="alert" className="mt-3 text-sm text-destructive">{buyError}</p>}
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Secure payment by card. Right after paying you get the voucher code here and by email, ready to print.</p>
+            </div>
+          )}
           <div className="mt-6 border-t border-border pt-6">
-            <h3 className="font-semibold">Choose the date later</h3>
-            <p className="mt-2 text-sm text-muted-foreground">The recipient can choose any upcoming workshop. Contact us to arrange the gift and ticket for their preferred date. Printing this card does not reserve a place.</p>
-            <Button asChild variant="outline" className="mt-4 w-full"><a href="mailto:reto@58rocks.com?subject=Christmas%20workshop%20gift"><Mail /> Arrange a workshop gift</a></Button>
+            <h3 className="font-semibold">How it works</h3>
+            <p className="mt-2 text-sm text-muted-foreground">The voucher covers one seat at any upcoming evening workshop. The recipient enters the code when booking — no date to decide now.</p>
+            <Button asChild variant="outline" className="mt-4 w-full"><Link to="/$lang/redeem" params={{ lang }}><Ticket /> Redeem a voucher</Link></Button>
+            <p className="mt-3 text-xs text-muted-foreground">Questions? Email <a className="text-primary underline" href="mailto:reto@58rocks.com?subject=Workshop%20gift%20voucher">reto@58rocks.com</a>.</p>
           </div>
         </aside>
       </div>

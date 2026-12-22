@@ -31,6 +31,7 @@ import { Route as LangPostsurveyRouteImport } from './routes/$lang/postsurvey'
 import { Route as LangPrepsurveyRouteImport } from './routes/$lang/prepsurvey'
 import { Route as LangRaiffeisenFeedbackRouteImport } from './routes/$lang/raiffeisen-feedback'
 import { Route as LangRaiffeisenPrepRouteImport } from './routes/$lang/raiffeisen-prep'
+import { Route as LangRedeemRouteImport } from './routes/$lang/redeem'
 import { Route as LangSlidesRouteImport } from './routes/$lang/slides'
 import { Route as LangSurveyRouteImport } from './routes/$lang/survey'
 import { Route as LangTeamRouteImport } from './routes/$lang/team'
@@ -154,6 +155,11 @@ const LangRaiffeisenPrepRoute = LangRaiffeisenPrepRouteImport.update({
   path: '/raiffeisen-prep',
   getParentRoute: () => LangRoute,
 } as any)
+const LangRedeemRoute = LangRedeemRouteImport.update({
+  id: '/redeem',
+  path: '/redeem',
+  getParentRoute: () => LangRoute,
+} as any)
 const LangSlidesRoute = LangSlidesRouteImport.update({
   id: '/slides',
   path: '/slides',
@@ -234,6 +240,7 @@ export interface FileRoutesByFullPath {
   '/$lang/prepsurvey': typeof LangPrepsurveyRoute
   '/$lang/raiffeisen-feedback': typeof LangRaiffeisenFeedbackRoute
   '/$lang/raiffeisen-prep': typeof LangRaiffeisenPrepRoute
+  '/$lang/redeem': typeof LangRedeemRoute
   '/$lang/slides': typeof LangSlidesRoute
   '/$lang/survey': typeof LangSurveyRoute
   '/$lang/team': typeof LangTeamRoute
@@ -268,6 +275,7 @@ export interface FileRoutesByTo {
   '/$lang/prepsurvey': typeof LangPrepsurveyRoute
   '/$lang/raiffeisen-feedback': typeof LangRaiffeisenFeedbackRoute
   '/$lang/raiffeisen-prep': typeof LangRaiffeisenPrepRoute
+  '/$lang/redeem': typeof LangRedeemRoute
   '/$lang/slides': typeof LangSlidesRoute
   '/$lang/survey': typeof LangSurveyRoute
   '/$lang/team': typeof LangTeamRoute
@@ -304,6 +312,7 @@ export interface FileRoutesById {
   '/$lang/prepsurvey': typeof LangPrepsurveyRoute
   '/$lang/raiffeisen-feedback': typeof LangRaiffeisenFeedbackRoute
   '/$lang/raiffeisen-prep': typeof LangRaiffeisenPrepRoute
+  '/$lang/redeem': typeof LangRedeemRoute
   '/$lang/slides': typeof LangSlidesRoute
   '/$lang/survey': typeof LangSurveyRoute
   '/$lang/team': typeof LangTeamRoute
@@ -341,6 +350,7 @@ export interface FileRouteTypes {
     | '/$lang/prepsurvey'
     | '/$lang/raiffeisen-feedback'
     | '/$lang/raiffeisen-prep'
+    | '/$lang/redeem'
     | '/$lang/slides'
     | '/$lang/survey'
     | '/$lang/team'
@@ -375,6 +385,7 @@ export interface FileRouteTypes {
     | '/$lang/prepsurvey'
     | '/$lang/raiffeisen-feedback'
     | '/$lang/raiffeisen-prep'
+    | '/$lang/redeem'
     | '/$lang/slides'
     | '/$lang/survey'
     | '/$lang/team'
@@ -410,6 +421,7 @@ export interface FileRouteTypes {
     | '/$lang/prepsurvey'
     | '/$lang/raiffeisen-feedback'
     | '/$lang/raiffeisen-prep'
+    | '/$lang/redeem'
     | '/$lang/slides'
     | '/$lang/survey'
     | '/$lang/team'
@@ -586,6 +598,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangRaiffeisenPrepRouteImport
       parentRoute: typeof LangRoute
     }
+    '/$lang/redeem': {
+      id: '/$lang/redeem'
+      path: '/redeem'
+      fullPath: '/$lang/redeem'
+      preLoaderRoute: typeof LangRedeemRouteImport
+      parentRoute: typeof LangRoute
+    }
     '/$lang/slides': {
       id: '/$lang/slides'
       path: '/slides'
@@ -685,6 +704,7 @@ interface LangRouteChildren {
   LangPrepsurveyRoute: typeof LangPrepsurveyRoute
   LangRaiffeisenFeedbackRoute: typeof LangRaiffeisenFeedbackRoute
   LangRaiffeisenPrepRoute: typeof LangRaiffeisenPrepRoute
+  LangRedeemRoute: typeof LangRedeemRoute
   LangSlidesRoute: typeof LangSlidesRoute
   LangSurveyRoute: typeof LangSurveyRoute
   LangTeamRoute: typeof LangTeamRoute
@@ -718,6 +738,7 @@ const LangRouteChildren: LangRouteChildren = {
   LangPrepsurveyRoute: LangPrepsurveyRoute,
   LangRaiffeisenFeedbackRoute: LangRaiffeisenFeedbackRoute,
   LangRaiffeisenPrepRoute: LangRaiffeisenPrepRoute,
+  LangRedeemRoute: LangRedeemRoute,
   LangSlidesRoute: LangSlidesRoute,
   LangSurveyRoute: LangSurveyRoute,
   LangTeamRoute: LangTeamRoute,

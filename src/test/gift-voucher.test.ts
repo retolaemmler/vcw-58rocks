@@ -1,0 +1,76 @@
+import { describe, it, expect, vi } from 'vitest'
+import {
+  dispatchVoucherEmails, generateVoucherCode, issueVoucher, normalizeVoucherCode, redeemVoucher,
+  VOUCHER_PRICE_CHF, type VoucherStore,
+} from '../../supabase/functions/_shared/gift-vouchers'
+
+vi.mock('@/integrations/supabase/client.server', () => ({ supabaseAdmin: {} }))
+
+function memoryStore() {
+  const rows: { code: string; sessionId: string; redeemedBy: string | null }[] = []
+  const store: VoucherStore = {
+    findCodeBySession: async (sessionId) => rows.find((row) => row.sessionId === sessionId)?.code ?? null,
+    insert: async (row) => {
+      if (rows.some((existing) => existing.sessionId === row.sessionId)) return false
+      rows.push({ code: row.code, sessionId: row.sessionId, redeemedBy: null })
+      return true
+    },
+    markRedeemed: async (code, sessionId) => {
+      const row = rows.find((existing) => existing.code === code && !existing.redeemedBy)
+      if (!row) return false
+      row.redeemedBy = sessionId
+      return true
+    },
+    findRedeemedSession: async (code) => rows.find((row) => row.code === code)?.redeemedBy ?? null,
+  }
+  return { rows, store }
+}
+const purchase = { sessionId: 'cs_live_voucher_1', email: 'buyer@example.com', name: 'Buyer', amountTotal: 25000, currency: 'chf' }
+
+describe('gift voucher', () => {
+  it('costs CHF 250', () => {
+    expect(VOUCHER_PRICE_CHF).toBe(250)
+  })
+  it('creates exactly one code per paid voucher, even when the payment event repeats', async () => {
+    const { rows, store } = memoryStore()
+    const first = await issueVoucher(store, purchase)
+    const second = await issueVoucher(store, purchase)
+    expect(second).toBe(first)
+    expect(rows).toHaveLength(1)
+    expect(normalizeVoucherCode(first)).toBe(first)
+  })
+  it('accepts a code however it is typed and rejects anything else', () => {
+    const code = generateVoucherCode(new Uint8Array(12))
+    expect(code).toBe('VCW-AAAA-AAAA-AAAA')
+    expect(normalizeVoucherCode(' vcw aaaa aaaa aaaa ')).toBe(code)
+    expect(normalizeVoucherCode('WELCOME10')).toBeNull()
+  })
+  it('pays for one booking only', async () => {
+    const { store } = memoryStore()
+    const code = await issueVoucher(store, purchase)
+    expect(await redeemVoucher(store, code, 'cs_live_booking_1')).toBe(true)
+    expect(await redeemVoucher(store, code, 'cs_live_booking_1')).toBe(true) // repeated event, same booking
+    expect(await redeemVoucher(store, code, 'cs_live_booking_2')).toBe(false)
+    expect(await redeemVoucher(store, 'VCW-ZZZZ-ZZZZ-ZZZZ', 'cs_live_booking_3')).toBe(false)
+  })
+  it('books a single fully covered seat that no other code can change', async () => {
+    const { redemptionCheckoutParams, voucherCheckoutParams, VOUCHER_COUPON_ID, TICKET_PRICE_ID } = await import('@/lib/gift-voucher.server')
+    const params = redemptionCheckoutParams('https://vibecodeworkshop.ch', 'en', 'VCW-AAAA-AAAA-AAAA', 1)
+    expect(params.get('line_items[0][price]')).toBe(TICKET_PRICE_ID)
+    expect(params.get('line_items[0][quantity]')).toBe('1')
+    expect(params.get('discounts[0][coupon]')).toBe(VOUCHER_COUPON_ID)
+    expect(params.get('metadata[voucher_code]')).toBe('VCW-AAAA-AAAA-AAAA')
+    expect([...params.keys()].some((key) => key.includes('adjustable_quantity') || key === 'allow_promotion_codes')).toBe(false)
+    expect(voucherCheckoutParams('https://vibecodeworkshop.ch', 'en').get('metadata[kind]')).toBe('gift_voucher')
+  })
+  it('emails the code to the buyer and notifies Reto and Remy once per purchase', async () => {
+    const send = vi.fn().mockResolvedValue({ sent: true })
+    const data = { sessionId: purchase.sessionId, email: 'buyer@example.com', name: 'Buyer', amount: '250.00', code: 'VCW-AAAA-AAAA-AAAA', redeemUrl: 'r', cardUrl: 'c' }
+    await dispatchVoucherEmails(data, send)
+    await dispatchVoucherEmails(data, send)
+    expect(send.mock.calls.slice(0, 3).map((call) => call[1])).toEqual(['buyer@example.com', 'rlaemmler@gmail.com', 'remy.blaettler@gmail.com'])
+    expect(send.mock.calls[0]?.[2].templateData.code).toBe('VCW-AAAA-AAAA-AAAA')
+    const keys = send.mock.calls.map((call) => call[2].idempotencyKey)
+    expect(new Set(keys).size).toBe(3)
+  })
+})

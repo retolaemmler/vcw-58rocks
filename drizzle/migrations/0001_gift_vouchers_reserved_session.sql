@@ -1,0 +1,1 @@
+ALTER TABLE public.gift_vouchers ADD COLUMN reserved_session_id text;

@@ -35,3 +35,9 @@
 - [x] Require a private June survey link and rotate its exposed token.
 - [x] Restrict ticket creation and delivery to the signed payment webhook.
 - [x] Run focused regression tests and browser checks; update only the nine selected findings.
+
+# Paid gift voucher
+- [x] Create the CHF 250 voucher product in Stripe and take payment from the voucher page.
+- [x] Issue a one-time voucher code after payment, show it on the printable card and email it.
+- [x] Let recipients redeem the code for one evening workshop seat when booking.
+- [ ] Verify with a real purchase and redemption (needs a live card payment by the owner).

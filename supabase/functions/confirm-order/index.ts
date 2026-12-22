@@ -87,7 +87,10 @@ Deno.serve(async (req) => {
     const session = await stripeRes.json();
 
 
-    if (session.payment_status !== "paid") {
+    // A booking fully covered by a gift voucher completes without a payment.
+    const settled = session.payment_status === "paid" ||
+      (session.payment_status === "no_payment_required" && session.amount_total === 0);
+    if (!settled) {
       return new Response(
         JSON.stringify({ error: "Payment not completed" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }

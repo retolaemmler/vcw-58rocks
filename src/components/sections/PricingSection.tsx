@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link, useParams } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Ticket, Star, Users, Gift, Sparkles } from "lucide-react";
@@ -21,6 +22,7 @@ const tierDefs = [
 const PricingSection = () => {
   const [open, setOpen] = useState(false);
   const { t } = useTranslation();
+  const { lang = "en" } = useParams({ strict: false });
 
   return (
     <section id="pricing" className="py-20 px-4 bg-background">
@@ -89,6 +91,7 @@ const PricingSection = () => {
             </Button>
           </div>
           <p className="text-sm text-muted-foreground">{t("pricing.limited")}</p>
+          <Link to="/$lang/redeem" params={{ lang }} className="text-sm font-medium text-primary underline underline-offset-4">{t("pricing.redeem")}</Link>
         </div>
       </div>
 
