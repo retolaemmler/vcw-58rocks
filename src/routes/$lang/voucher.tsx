@@ -108,7 +108,7 @@ function ChristmasVoucher() {
         <header className="mb-10 mt-10 max-w-2xl">
           <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary"><Snowflake className="size-4" /> A gift with a future</p>
           <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">A gift made for curious minds.</h1>
-          <p className="mt-4 text-lg text-muted-foreground">A hands-on evening to turn an idea into a real app. Valid for any upcoming vibe code workshop. Let the recipient choose the date. Personalize the gift card, buy the voucher for CHF 250, then print it or save it as a PDF.</p>
+          <p className="mt-4 text-lg text-muted-foreground">A hands-on evening to turn an idea into a real app. Valid for any upcoming vibe code workshop. Let the recipient choose the date. Personalize the gift card, buy the voucher for CHF 250 (regular price CHF 349), then print it or save it as a PDF.</p>
         </header>
       </div>
 
@@ -120,7 +120,7 @@ function ChristmasVoucher() {
               <div className="flex flex-wrap items-center gap-2">
                 {!code && purchase !== "confirming" && purchase !== "delayed" && (
                   <Button disabled={!hydrated || purchase === "starting"} onClick={() => void startPurchase()}>
-                    {purchase === "starting" ? <Loader2 className="animate-spin" /> : <Gift />} Buy voucher · CHF 250
+                    {purchase === "starting" ? <Loader2 className="animate-spin" /> : <Gift />} Buy voucher · CHF 250 <span className="line-through opacity-75">CHF 349</span>
                   </Button>
                 )}
                 <Button type="button" variant="outline" disabled={!hydrated} onClick={() => window.print()}>

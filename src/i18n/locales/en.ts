@@ -47,7 +47,7 @@ const en = {
       capacity: "6–12 people",
       cta: "Get your Ticket",
       voucher: "Give a Christmas workshop voucher",
-      voucherSubtitle: "CHF 250 · Valid for any upcoming evening workshop",
+      voucherSubtitle: "CHF 250 (regular price CHF 349) · Valid for any upcoming evening workshop",
       voucherCta: "Create gift card",
     },
     company: {
