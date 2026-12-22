@@ -147,9 +147,6 @@ function ChristmasVoucher() {
             <path d="m105 47 3 9 9 4-9 3-3 10-3-10-9-3 9-4Z" fill="var(--festive-gold)" />
           </svg>
           <div aria-hidden="true" className="pointer-events-none absolute bottom-16 right-4 -z-10 flex items-end text-festive-evergreen/10"><TreePine className="size-24" strokeWidth={1} /><TreePine className="-ml-10 size-40" strokeWidth={1} /></div>
-          <div className="flex items-center justify-end gap-4">
-            <Snowflake aria-hidden="true" className="size-6 shrink-0 text-festive-gold" />
-          </div>
           <div className="mb-9 mt-4 inline-flex items-center gap-2 rounded-full border border-festive-gold/40 bg-festive-paper px-4 py-2 text-xs font-semibold uppercase tracking-widest text-festive-berry"><Gift className="size-4 shrink-0" /> GIFT VOUCHER</div>
           <h2 className="voucher-title text-4xl font-bold leading-tight sm:text-5xl">Vibe code workshop.</h2>
           <p className="mt-4 max-w-md text-muted-foreground">Build your own app with Lovable. No coding experience needed — just your curiosity.</p>
