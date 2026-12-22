@@ -7,6 +7,8 @@ import { Gift, TreePine, Snowflake, ArrowLeft, Check, CalendarDays, Ticket, Load
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import Navbar from "@/components/Navbar";
+import FooterSection from "@/components/sections/FooterSection";
 import { buyGiftVoucher, getGiftVoucher } from "@/lib/gift-voucher.functions";
 
 const HEAD_META = {
@@ -123,7 +125,11 @@ function ChristmasVoucher() {
   };
 
   return (
-    <main className="voucher-page min-h-screen px-4 py-8 sm:px-8 sm:py-12">
+    <div className="voucher-page min-h-screen">
+      <div className="voucher-screen-only">
+        <Navbar />
+      </div>
+      <main className="voucher-content min-h-screen px-4 pb-8 pt-24 sm:px-8 sm:pb-12 sm:pt-28">
       <div className="voucher-screen-only mx-auto max-w-6xl">
         <Link to="/$lang" params={{ lang }} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary">
           <ArrowLeft className="size-4" /> {t("voucher.back")}
@@ -217,6 +223,10 @@ function ChristmasVoucher() {
         </div>
 
       </div>
-    </main>
+      </main>
+      <div className="voucher-screen-only">
+        <FooterSection />
+      </div>
+    </div>
   );
 }

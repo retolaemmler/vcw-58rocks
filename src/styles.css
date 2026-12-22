@@ -350,6 +350,7 @@
   body:has(.voucher-page) > :not(.voucher-page):not(:has(.voucher-page)) { display: none; }
   .voucher-screen-only { display: none !important; }
   .voucher-page { min-height: 0; padding: 0; background: hsl(var(--background)); }
+  .voucher-content { min-height: 0; padding: 0; }
   .voucher-layout { display: block; max-width: none; }
   .gift-voucher { page: christmas-voucher; break-inside: avoid; box-shadow: none; padding: 8mm; print-color-adjust: exact; }
   .gift-voucher footer { margin-top: 1rem; padding-top: .75rem; }
