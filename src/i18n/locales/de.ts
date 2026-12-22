@@ -262,7 +262,7 @@ const de = {
     fromPlaceholder: "Dein Name",
     messageAriaLabel: "Weihnachtsnachricht",
     defaultMessage: "Frohe Weihnachten! Hier ist ein Abend, um deine Ideen zum Leben zu erwecken.",
-    validity: "Gültig für jeden kommenden Vibe Code Workshop Abend von www.vibecodeworkshop.ch.",
+    validity: "Gültig für jeden kommenden Abend Vibe Code Workshop von www.vibecodeworkshop.ch.",
     choiceOfDate: "Freie Terminwahl — du musst dich jetzt noch nicht festlegen.",
     codeLabel: "Gutscheincode",
     codePending: "Erscheint nach dem Kauf",
