@@ -3,7 +3,7 @@ import { VOUCHER_KIND, normalizeVoucherCode } from "../../supabase/functions/_sh
 
 const APP_TAG = "vibe-code-workshop";
 const SITE_URL = "https://vibecodeworkshop.ch";
-export const VOUCHER_PRICE_ID = "price_1UpWGXDg2gRnG3usT40mqc4O";
+export const VOUCHER_PRICE_ID = "price_1UpYfgDg2gRnG3ush1OzCnaM";
 export const TICKET_PRICE_ID = "price_1UIs4hDg2gRnG3usaIQ3KivT";
 // 100% off one workshop ticket; only ever applied by the server, never typed by a customer.
 export const VOUCHER_COUPON_ID = "vcw-gift-voucher";

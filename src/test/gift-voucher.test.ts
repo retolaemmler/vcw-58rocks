@@ -31,6 +31,13 @@ describe('gift voucher', () => {
   it('costs CHF 250', () => {
     expect(VOUCHER_PRICE_CHF).toBe(250)
   })
+  it('uses the new gift voucher price for a one-time checkout', async () => {
+    const { voucherCheckoutParams } = await import('@/lib/gift-voucher.server')
+    const params = voucherCheckoutParams('https://vibecodeworkshop.ch', 'en')
+    expect(params.get('line_items[0][price]')).toBe('price_1UpYfgDg2gRnG3ush1OzCnaM')
+    expect(params.get('mode')).toBe('payment')
+    expect(params.get('line_items[0][quantity]')).toBe('1')
+  })
   it('creates exactly one code per paid voucher, even when the payment event repeats', async () => {
     const { rows, store } = memoryStore()
     const first = await issueVoucher(store, purchase)
