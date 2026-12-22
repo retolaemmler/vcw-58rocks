@@ -119,7 +119,7 @@ function ChristmasVoucher() {
             <Snowflake aria-hidden="true" className="size-6 shrink-0 text-festive-gold" />
           </div>
           <div className="my-9 inline-flex items-center gap-2 rounded-full border border-festive-gold/40 bg-festive-paper px-4 py-2 text-xs font-semibold uppercase tracking-widest text-festive-berry"><Gift className="size-4 shrink-0" /> GIFT VOUCHER</div>
-          <h2 className="voucher-title text-4xl font-bold leading-tight sm:text-5xl">An evening of<br /><span className="text-primary">possibilities.</span></h2>
+          <h2 className="voucher-title text-4xl font-bold leading-tight sm:text-5xl">Vibe code workshop.</h2>
           <p className="mt-4 max-w-md text-muted-foreground">Build your own app with Lovable. No coding experience needed — just your curiosity.</p>
 
           <div className="my-8 grid grid-cols-2 gap-6 border-y border-border py-6">
