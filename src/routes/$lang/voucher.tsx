@@ -177,7 +177,6 @@ function ChristmasVoucher() {
         </div>
 
         <aside className="voucher-screen-only rounded-2xl border border-border bg-card p-5">
-          <p className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">{preview ? <Eye className="mt-0.5 size-4 shrink-0 text-primary" /> : <PencilLine className="mt-0.5 size-4 shrink-0 text-primary" />} {preview ? "You’re viewing the clean voucher. Choose “Edit voucher” above the card to make changes." : "Click the recipient, sender, or message directly on the card to edit. Your changes appear exactly where they will print."}</p>
           {code ? (
             <div className="mt-5">
               <p role="status" className="rounded-lg bg-primary/10 p-3 text-sm font-medium">Payment received — your voucher code is on the card. We’ve also emailed it to you.</p>
