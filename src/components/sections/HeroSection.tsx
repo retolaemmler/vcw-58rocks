@@ -28,24 +28,10 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 pt-24 pb-8 bg-background">
       <div className="relative z-10 max-w-4xl mx-auto text-center">
-        <img src={expertBadge.url} alt="Lovable Expert 2026" className="h-14 sm:h-16 w-auto mx-auto mb-6" />
-        <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6 text-foreground">
-          {t("hero.title")}
-          <span className="block gradient-text mt-2">{t("hero.subtitle")}</span>
-        </h1>
-
-        <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-tight">
-          {t("hero.descriptionBefore")}
-          <a href="https://www.lovable.dev" target="_blank" rel="noopener noreferrer" className="inline-flex items-center align-middle">
-            <img src={lovableLogo} alt="Lovable.dev" className="h-3 sm:h-4 inline-block" />
-          </a>
-          {t("hero.descriptionAfter")}
-        </p>
-
         <Link
           to="/$lang/voucher"
           params={{ lang }}
-          className="voucher-callout group mx-auto mb-6 flex w-full max-w-2xl flex-col gap-4 rounded-2xl border-2 p-5 text-left shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg sm:flex-row sm:items-center sm:justify-between"
+          className="voucher-callout group mx-auto mb-8 flex w-full max-w-2xl flex-col gap-4 rounded-2xl border-2 p-5 text-left shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-center gap-4">
             <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-festive-berry text-primary-foreground shadow-sm">
@@ -65,6 +51,20 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>
+
+        <img src={expertBadge.url} alt="Lovable Expert 2026" className="h-14 sm:h-16 w-auto mx-auto mb-6" />
+        <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6 text-foreground">
+          {t("hero.title")}
+          <span className="block gradient-text mt-2">{t("hero.subtitle")}</span>
+        </h1>
+
+        <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-tight">
+          {t("hero.descriptionBefore")}
+          <a href="https://www.lovable.dev" target="_blank" rel="noopener noreferrer" className="inline-flex items-center align-middle">
+            <img src={lovableLogo} alt="Lovable.dev" className="h-3 sm:h-4 inline-block" />
+          </a>
+          {t("hero.descriptionAfter")}
+        </p>
 
         {/* Tabs */}
         <div className="grid w-full max-w-full grid-cols-[1fr_1.6fr_2.6fr] gap-1 p-1 rounded-2xl bg-muted border border-border mb-6 sm:inline-flex sm:w-auto sm:gap-0">
