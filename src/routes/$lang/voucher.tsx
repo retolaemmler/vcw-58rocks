@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
+import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useTranslation } from "react-i18next";
 import QRCode from "qrcode";
-import { Gift, TreePine, Snowflake, ArrowLeft, Check, CalendarDays, Ticket, Loader2, PencilLine, Eye } from "lucide-react";
+import { Gift, TreePine, Snowflake, Check, CalendarDays, Ticket, Loader2, PencilLine, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -131,9 +131,6 @@ function ChristmasVoucher() {
       </div>
       <main className="voucher-content min-h-screen px-4 pb-8 pt-24 sm:px-8 sm:pb-12 sm:pt-28">
       <div className="voucher-screen-only mx-auto max-w-6xl">
-        <Link to="/$lang" params={{ lang }} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary">
-          <ArrowLeft className="size-4" /> {t("voucher.back")}
-        </Link>
         <header className="mb-10 mt-10 max-w-2xl">
           <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary"><Snowflake className="size-4" /> {t("voucher.eyebrow")}</p>
           <h1 className="font-display text-4xl font-bold tracking-tight text-festive-brown sm:text-5xl">{t("voucher.headline")}</h1>
