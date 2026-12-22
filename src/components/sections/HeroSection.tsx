@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link, useParams } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Calendar, MapPin, Users, Mail, Check, Download } from "lucide-react";
+import { Sparkles, Calendar, MapPin, Users, Mail, Check, Download, Gift } from "lucide-react";
 import lovableLogo from "@/assets/lovable-logo.png";
 import expertBadge from "@/assets/lovable-expert-2026.png.asset.json";
 import flyerPdf from "@/assets/Vibe_Coding_Workshop_Flyer.pdf.asset.json";
@@ -22,6 +23,7 @@ interface HeroSectionProps {
 const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
   const [open, setOpen] = useState(false);
   const { t } = useTranslation();
+  const { lang = "en" } = useParams({ strict: false });
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 pt-24 pb-8 bg-background">
@@ -128,6 +130,12 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
               >
                 <Sparkles className="w-5 h-5 mr-2" />
                 {t("hero.masterclass.cta")}
+              </Button>
+              <Button asChild variant="outline" className="mt-4 w-full rounded-xl">
+                <Link to="/$lang/voucher" params={{ lang }}>
+                  <Gift className="size-4 shrink-0" />
+                  {t("hero.masterclass.voucher")}
+                </Link>
               </Button>
             </div>
           ) : activeTab === "company" ? (

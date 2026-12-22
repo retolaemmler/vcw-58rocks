@@ -46,6 +46,7 @@ const de = {
       location: "Zürich (TBD)",
       capacity: "10–20 Personen",
       cta: "Ticket sichern",
+      voucher: "Workshop zu Weihnachten verschenken",
     },
     company: {
       title: "Team-Workshop",
