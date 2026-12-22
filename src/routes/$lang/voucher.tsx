@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
-import { Gift, TreePine, Snowflake, Printer, ArrowLeft, Check, CalendarDays, Clock, MapPin } from "lucide-react";
+import { Gift, TreePine, Snowflake, Printer, ArrowLeft, Check, CalendarDays, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
 const title = "Christmas Gift Voucher — Vibe Code Workshop";
-const description = "Give an evening of creativity: personalize and print a Christmas gift card for the January 27, 2027 Vibe Code Workshop in Zürich, by 58rocks GmbH.";
+const description = "Give an evening of creativity: personalize and print a Christmas gift card for any upcoming Vibe Code Workshop, by 58rocks GmbH. Let the recipient choose the date.";
 
 export const Route = createFileRoute("/$lang/voucher")({
   head: () => ({
@@ -39,7 +39,7 @@ function ChristmasVoucher() {
         <header className="mb-10 mt-10 max-w-2xl">
           <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary"><Snowflake className="size-4" /> A Christmas gift with a future</p>
           <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">Give an evening.<br /><span className="text-festive-berry">Unwrap a new skill.</span></h1>
-          <p className="mt-4 text-lg text-muted-foreground">A hands-on evening to turn an idea into a real app. Personalize your gift card, then print it or save it as a PDF.</p>
+          <p className="mt-4 text-lg text-muted-foreground">A hands-on evening to turn an idea into a real app. Valid for any upcoming workshop — let the recipient choose the date. Personalize your gift card, then print it or save it as a PDF.</p>
         </header>
       </div>
 
@@ -71,16 +71,16 @@ function ChristmasVoucher() {
           <p data-testid="voucher-message" className="whitespace-pre-wrap break-words text-lg italic">{message}</p>
 
           <div className="mt-8 space-y-3 text-sm">
-            <p className="flex items-center gap-3"><CalendarDays className="size-4 shrink-0 text-primary" /> Wednesday, January 27, 2027</p>
-            <p className="flex items-center gap-3"><Clock className="size-4 shrink-0 text-primary" /> 17:00–21:00</p>
-            <p className="flex items-center gap-3"><MapPin className="size-4 shrink-0 text-primary" /> Zürich — venue to be announced</p>
+            <p className="flex items-center gap-3"><CalendarDays className="size-4 shrink-0 text-primary" /> Valid for any upcoming Vibe Code Workshop</p>
+            <p className="text-muted-foreground">Your choice of date — no need to decide now.</p>
+            <p className="flex items-start gap-3"><Mail className="mt-0.5 size-4 shrink-0 text-primary" /><span>To arrange your workshop, contact <a className="text-primary underline" href="mailto:reto@58rocks.com?subject=Redeem%20Christmas%20workshop%20gift">reto@58rocks.com</a>.</span></p>
           </div>
           <ul className="mt-6 grid gap-2 text-sm text-muted-foreground">
             {["Hands-on workshop for one person", "Pizza, beverages & Lovable credits for the evening"].map((item) => <li key={item} className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{item}</li>)}
           </ul>
           <footer className="mt-8 border-t border-border pt-5 text-xs leading-relaxed text-muted-foreground">
             <p className="font-semibold text-foreground">Provided by 58rocks GmbH · vibecodeworkshop.ch</p>
-            <p className="mt-2">Gift card only — not a ticket or proof of payment. Workshop admission requires a separately purchased ticket. Keep the ticket confirmation with this card.</p>
+            <p className="mt-2">Gift card only — not a ticket or proof of payment. Workshop admission requires a separately purchased ticket for your chosen date. Contact us to arrange it.</p>
           </footer>
         </article>
 
@@ -94,10 +94,9 @@ function ChristmasVoucher() {
           <Button className="mt-6 w-full" disabled={!hydrated} onClick={() => window.print()}><Printer /> Print / Save as PDF</Button>
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Choose “Save as PDF” in the print window. Your names and message stay on this page and are not saved.</p>
           <div className="mt-6 border-t border-border pt-6">
-            <h3 className="font-semibold">Don’t forget the ticket</h3>
-            <p className="mt-2 text-sm text-muted-foreground">This card does not reserve a place. Purchase a workshop ticket separately before gifting.</p>
-            <Button asChild variant="outline" className="mt-4 w-full"><a href="https://buy.stripe.com/aFa3cvg0tfW55qk5tCfIs0n">Buy a workshop ticket</a></Button>
-            <p className="mt-3 text-xs text-muted-foreground">For help arranging the gift, email <a className="text-primary underline" href="mailto:reto@58rocks.com?subject=Christmas%20workshop%20gift">reto@58rocks.com</a>.</p>
+            <h3 className="font-semibold">Choose the date later</h3>
+            <p className="mt-2 text-sm text-muted-foreground">The recipient can choose any upcoming workshop. Contact us to arrange the gift and ticket for their preferred date. Printing this card does not reserve a place.</p>
+            <Button asChild variant="outline" className="mt-4 w-full"><a href="mailto:reto@58rocks.com?subject=Christmas%20workshop%20gift"><Mail /> Arrange a workshop gift</a></Button>
           </div>
         </aside>
       </div>
