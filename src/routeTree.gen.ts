@@ -34,6 +34,7 @@ import { Route as LangRaiffeisenPrepRouteImport } from './routes/$lang/raiffeise
 import { Route as LangSlidesRouteImport } from './routes/$lang/slides'
 import { Route as LangSurveyRouteImport } from './routes/$lang/survey'
 import { Route as LangTeamRouteImport } from './routes/$lang/team'
+import { Route as LangVoucherRouteImport } from './routes/$lang/voucher'
 import { Route as LangZfRouteImport } from './routes/$lang/zf'
 import { Route as LangZugerbergFeedbackRouteImport } from './routes/$lang/zugerberg-feedback'
 import { Route as LangZugerbergPrepRouteImport } from './routes/$lang/zugerberg-prep'
@@ -168,6 +169,11 @@ const LangTeamRoute = LangTeamRouteImport.update({
   path: '/team',
   getParentRoute: () => LangRoute,
 } as any)
+const LangVoucherRoute = LangVoucherRouteImport.update({
+  id: '/voucher',
+  path: '/voucher',
+  getParentRoute: () => LangRoute,
+} as any)
 const LangZfRoute = LangZfRouteImport.update({
   id: '/zf',
   path: '/zf',
@@ -231,6 +237,7 @@ export interface FileRoutesByFullPath {
   '/$lang/slides': typeof LangSlidesRoute
   '/$lang/survey': typeof LangSurveyRoute
   '/$lang/team': typeof LangTeamRoute
+  '/$lang/voucher': typeof LangVoucherRoute
   '/$lang/zf': typeof LangZfRoute
   '/$lang/zugerberg-feedback': typeof LangZugerbergFeedbackRoute
   '/$lang/zugerberg-prep': typeof LangZugerbergPrepRoute
@@ -264,6 +271,7 @@ export interface FileRoutesByTo {
   '/$lang/slides': typeof LangSlidesRoute
   '/$lang/survey': typeof LangSurveyRoute
   '/$lang/team': typeof LangTeamRoute
+  '/$lang/voucher': typeof LangVoucherRoute
   '/$lang/zf': typeof LangZfRoute
   '/$lang/zugerberg-feedback': typeof LangZugerbergFeedbackRoute
   '/$lang/zugerberg-prep': typeof LangZugerbergPrepRoute
@@ -299,6 +307,7 @@ export interface FileRoutesById {
   '/$lang/slides': typeof LangSlidesRoute
   '/$lang/survey': typeof LangSurveyRoute
   '/$lang/team': typeof LangTeamRoute
+  '/$lang/voucher': typeof LangVoucherRoute
   '/$lang/zf': typeof LangZfRoute
   '/$lang/zugerberg-feedback': typeof LangZugerbergFeedbackRoute
   '/$lang/zugerberg-prep': typeof LangZugerbergPrepRoute
@@ -335,6 +344,7 @@ export interface FileRouteTypes {
     | '/$lang/slides'
     | '/$lang/survey'
     | '/$lang/team'
+    | '/$lang/voucher'
     | '/$lang/zf'
     | '/$lang/zugerberg-feedback'
     | '/$lang/zugerberg-prep'
@@ -368,6 +378,7 @@ export interface FileRouteTypes {
     | '/$lang/slides'
     | '/$lang/survey'
     | '/$lang/team'
+    | '/$lang/voucher'
     | '/$lang/zf'
     | '/$lang/zugerberg-feedback'
     | '/$lang/zugerberg-prep'
@@ -402,6 +413,7 @@ export interface FileRouteTypes {
     | '/$lang/slides'
     | '/$lang/survey'
     | '/$lang/team'
+    | '/$lang/voucher'
     | '/$lang/zf'
     | '/$lang/zugerberg-feedback'
     | '/$lang/zugerberg-prep'
@@ -595,6 +607,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangTeamRouteImport
       parentRoute: typeof LangRoute
     }
+    '/$lang/voucher': {
+      id: '/$lang/voucher'
+      path: '/voucher'
+      fullPath: '/$lang/voucher'
+      preLoaderRoute: typeof LangVoucherRouteImport
+      parentRoute: typeof LangRoute
+    }
     '/$lang/zf': {
       id: '/$lang/zf'
       path: '/zf'
@@ -669,6 +688,7 @@ interface LangRouteChildren {
   LangSlidesRoute: typeof LangSlidesRoute
   LangSurveyRoute: typeof LangSurveyRoute
   LangTeamRoute: typeof LangTeamRoute
+  LangVoucherRoute: typeof LangVoucherRoute
   LangZfRoute: typeof LangZfRoute
   LangZugerbergFeedbackRoute: typeof LangZugerbergFeedbackRoute
   LangZugerbergPrepRoute: typeof LangZugerbergPrepRoute
@@ -701,6 +721,7 @@ const LangRouteChildren: LangRouteChildren = {
   LangSlidesRoute: LangSlidesRoute,
   LangSurveyRoute: LangSurveyRoute,
   LangTeamRoute: LangTeamRoute,
+  LangVoucherRoute: LangVoucherRoute,
   LangZfRoute: LangZfRoute,
   LangZugerbergFeedbackRoute: LangZugerbergFeedbackRoute,
   LangZugerbergPrepRoute: LangZugerbergPrepRoute,
