@@ -1,3 +1,7 @@
+# Christmas gift voucher
+- [x] Create a personalized Christmas gift card page with separate ticket purchase instructions.
+- [x] Verify personalization, mobile layout, and a single-page printable PDF.
+
 # Workshop licensing
 - [x] Add the Host yourself tab with English/German licensing details and inquiry link.
 - [x] Verify tab switching and mobile layout in the running site.

@@ -1,0 +1,96 @@
+import { useState } from "react";
+import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
+import { Gift, Sparkles, Printer, ArrowLeft, Check, CalendarDays, Clock, MapPin } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
+const title = "Christmas Gift Voucher — Vibe Code Workshop";
+const description = "Give an evening of creativity: personalize and print a Christmas gift card for the January 27, 2027 Vibe Code Workshop in Zürich, by 58rocks GmbH.";
+
+export const Route = createFileRoute("/$lang/voucher")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "https://vibecodeworkshop.ch/en/voucher" }],
+  }),
+  component: ChristmasVoucher,
+});
+
+function ChristmasVoucher() {
+  const { lang } = Route.useParams();
+  const hydrated = useHydrated();
+  const [recipient, setRecipient] = useState("");
+  const [sender, setSender] = useState("");
+  const [message, setMessage] = useState("Merry Christmas! Here’s an evening to bring your ideas to life.");
+
+  return (
+    <main className="voucher-page min-h-screen bg-section-alt px-4 py-8 sm:px-8 sm:py-12">
+      <div className="voucher-screen-only mx-auto max-w-6xl">
+        <Link to="/$lang" params={{ lang }} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary">
+          <ArrowLeft className="size-4" /> Back to the workshop
+        </Link>
+        <header className="mb-10 mt-10 max-w-2xl">
+          <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary"><Gift className="size-4" /> A Christmas gift with a future</p>
+          <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">Give an evening.<br /><span className="gradient-text">Unwrap a new skill.</span></h1>
+          <p className="mt-4 text-lg text-muted-foreground">A hands-on evening to turn an idea into a real app. Personalize your gift card, then print it or save it as a PDF.</p>
+        </header>
+      </div>
+
+      <div className="voucher-layout mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <article aria-label="Christmas gift voucher preview" className="gift-voucher relative overflow-hidden rounded-3xl border border-primary/20 bg-card p-7 shadow-lg sm:p-12">
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-2 gradient-bg" />
+          <div className="flex items-center justify-between gap-4">
+            <p className="font-display text-sm font-semibold tracking-wide">VIBE CODE WORKSHOP</p>
+            <Sparkles aria-hidden="true" className="size-6 shrink-0 text-primary" />
+          </div>
+          <div className="my-9 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-primary"><Gift className="size-4" /> Christmas gift voucher</div>
+          <h2 className="font-display text-4xl font-bold leading-tight sm:text-5xl">An evening of<br /><span className="text-primary">possibilities.</span></h2>
+          <p className="mt-4 max-w-md text-muted-foreground">Build your own app with Lovable. No coding experience needed — just your curiosity.</p>
+
+          <div className="my-8 grid grid-cols-2 gap-6 border-y border-border py-6">
+            <div className="min-w-0"><p className="text-xs uppercase tracking-widest text-muted-foreground">For</p><p data-testid="voucher-recipient" className="mt-2 break-words font-display text-xl font-semibold">{recipient.trim() || "Someone special"}</p></div>
+            <div className="min-w-0"><p className="text-xs uppercase tracking-widest text-muted-foreground">With love from</p><p data-testid="voucher-sender" className="mt-2 break-words font-display text-xl font-semibold">{sender.trim() || "Your name"}</p></div>
+          </div>
+          <p data-testid="voucher-message" className="whitespace-pre-wrap break-words text-lg italic">{message}</p>
+
+          <div className="mt-8 space-y-3 text-sm">
+            <p className="flex items-center gap-3"><CalendarDays className="size-4 shrink-0 text-primary" /> Wednesday, January 27, 2027</p>
+            <p className="flex items-center gap-3"><Clock className="size-4 shrink-0 text-primary" /> 17:00–21:00</p>
+            <p className="flex items-center gap-3"><MapPin className="size-4 shrink-0 text-primary" /> Zürich — venue to be announced</p>
+          </div>
+          <ul className="mt-6 grid gap-2 text-sm text-muted-foreground">
+            {["Hands-on workshop for one person", "Pizza, beverages & Lovable credits for the evening"].map((item) => <li key={item} className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{item}</li>)}
+          </ul>
+          <footer className="mt-8 border-t border-border pt-5 text-xs leading-relaxed text-muted-foreground">
+            <p className="font-semibold text-foreground">Provided by 58rocks GmbH · vibecodeworkshop.ch</p>
+            <p className="mt-2">Gift card only — not a ticket or proof of payment. Workshop admission requires a separately purchased ticket. Keep the ticket confirmation with this card.</p>
+          </footer>
+        </article>
+
+        <aside className="voucher-screen-only rounded-2xl border border-border bg-card p-6">
+          <h2 className="font-display text-xl font-semibold">Make it personal</h2>
+          <div className="mt-6 space-y-5">
+            <div><label htmlFor="gift-recipient" className="mb-2 block text-sm font-medium">Recipient’s name</label><Input id="gift-recipient" placeholder="Who is it for?" maxLength={60} value={recipient} onChange={(event) => setRecipient(event.target.value)} /></div>
+            <div><label htmlFor="gift-sender" className="mb-2 block text-sm font-medium">Your name</label><Input id="gift-sender" placeholder="Who is it from?" maxLength={60} value={sender} onChange={(event) => setSender(event.target.value)} /></div>
+            <div><label htmlFor="gift-message" className="mb-2 block text-sm font-medium">Christmas message</label><Textarea id="gift-message" maxLength={240} rows={4} value={message} onChange={(event) => setMessage(event.target.value)} /></div>
+          </div>
+          <Button className="mt-6 w-full" disabled={!hydrated} onClick={() => window.print()}><Printer /> Print / Save as PDF</Button>
+          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Choose “Save as PDF” in the print window. Your names and message stay on this page and are not saved.</p>
+          <div className="mt-6 border-t border-border pt-6">
+            <h3 className="font-semibold">Don’t forget the ticket</h3>
+            <p className="mt-2 text-sm text-muted-foreground">This card does not reserve a place. Purchase a workshop ticket separately before gifting.</p>
+            <Button asChild variant="outline" className="mt-4 w-full"><a href="https://buy.stripe.com/aFa3cvg0tfW55qk5tCfIs0n">Buy a workshop ticket</a></Button>
+            <p className="mt-3 text-xs text-muted-foreground">For help arranging the gift, email <a className="text-primary underline" href="mailto:reto@58rocks.com?subject=Christmas%20workshop%20gift">reto@58rocks.com</a>.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  );
+}

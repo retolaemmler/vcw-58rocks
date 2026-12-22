@@ -291,3 +291,15 @@
   .workshop-print .workshop-slide { break-after: page; page-break-after: always; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 
+/* A named page keeps gift-card printing independent of presentation printing. */
+@page christmas-voucher { size: A4 portrait; margin: 14mm; }
+@media print {
+  html:has(.voucher-page), body:has(.voucher-page) { width: auto; margin: 0; padding: 0; }
+  body:has(.voucher-page) { page: christmas-voucher; }
+  body:has(.voucher-page) > :not(.voucher-page):not(:has(.voucher-page)) { display: none; }
+  .voucher-screen-only { display: none !important; }
+  .voucher-page { min-height: 0; padding: 0; background: hsl(var(--background)); }
+  .voucher-layout { display: block; max-width: none; }
+  .gift-voucher { page: christmas-voucher; break-inside: avoid; box-shadow: none; padding: 10mm; print-color-adjust: exact; }
+}
+
