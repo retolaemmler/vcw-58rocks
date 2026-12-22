@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Gift, TreePine, Snowflake, Printer, ArrowLeft, Check, CalendarDays, Ticket, Loader2, PencilLine } from "lucide-react";
+import { Gift, TreePine, Snowflake, Printer, ArrowLeft, Check, CalendarDays, Ticket, Loader2, PencilLine, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -38,6 +38,7 @@ function ChristmasVoucher() {
   const [recipient, setRecipient] = useState("");
   const [sender, setSender] = useState("");
   const [message, setMessage] = useState(DEFAULT_MESSAGE);
+  const [preview, setPreview] = useState(false);
   const { session_id: sessionId } = Route.useSearch();
   const buy = useServerFn(buyGiftVoucher);
   const load = useServerFn(getGiftVoucher);
@@ -102,6 +103,13 @@ function ChristmasVoucher() {
       </div>
 
       <div className="voucher-layout mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="min-w-0">
+          <div className="voucher-screen-only mb-4 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-muted-foreground">{preview ? "Clean preview — this is how your voucher will print." : "Click any dashed field on the voucher to edit it."}</p>
+            <Button type="button" variant="outline" aria-pressed={preview} onClick={() => setPreview((current) => !current)}>
+              {preview ? <PencilLine /> : <Eye />} {preview ? "Edit voucher" : "Preview voucher"}
+            </Button>
+          </div>
         <article aria-label="Christmas gift voucher preview" className="gift-voucher relative isolate overflow-hidden rounded-3xl border border-festive-gold/50 p-7 shadow-lg sm:p-12">
           <div aria-hidden="true" className="voucher-ribbon absolute inset-x-0 top-0 h-2" />
           <svg aria-hidden="true" viewBox="0 0 150 150" className="voucher-ornaments pointer-events-none absolute right-5 top-0 -z-10 w-28 sm:right-10 sm:w-36" fill="none">
@@ -123,16 +131,16 @@ function ChristmasVoucher() {
 
           <div className="my-8 grid grid-cols-2 gap-6 border-y border-border py-6">
             <div className="min-w-0">
-              <label htmlFor="gift-recipient" className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground">For <PencilLine aria-hidden="true" className="voucher-screen-only size-3" /></label>
-              <Input id="gift-recipient" aria-label="Recipient’s name" data-testid="voucher-recipient" placeholder="Someone special" maxLength={60} value={recipient} onChange={(event) => setRecipient(event.target.value)} className="voucher-inline-field mt-1 -ml-2 h-auto px-2 py-1 font-display text-xl font-semibold md:text-xl" />
+              <label htmlFor="gift-recipient" className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground">For <PencilLine aria-hidden="true" className={preview ? "hidden" : "voucher-screen-only size-3"} /></label>
+              <Input id="gift-recipient" aria-label="Recipient’s name" data-testid="voucher-recipient" placeholder="Someone special" maxLength={60} readOnly={preview} tabIndex={preview ? -1 : 0} value={recipient} onChange={(event) => setRecipient(event.target.value)} className={`voucher-inline-field ${preview ? "is-preview" : ""} mt-1 -ml-2 h-auto px-2 py-1 font-display text-xl font-semibold md:text-xl`} />
             </div>
             <div className="min-w-0">
-              <label htmlFor="gift-sender" className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground">With love from <PencilLine aria-hidden="true" className="voucher-screen-only size-3" /></label>
-              <Input id="gift-sender" aria-label="Your name" data-testid="voucher-sender" placeholder="Your name" maxLength={60} value={sender} onChange={(event) => setSender(event.target.value)} className="voucher-inline-field mt-1 -ml-2 h-auto px-2 py-1 font-display text-xl font-semibold md:text-xl" />
+              <label htmlFor="gift-sender" className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground">With love from <PencilLine aria-hidden="true" className={preview ? "hidden" : "voucher-screen-only size-3"} /></label>
+              <Input id="gift-sender" aria-label="Your name" data-testid="voucher-sender" placeholder="Your name" maxLength={60} readOnly={preview} tabIndex={preview ? -1 : 0} value={sender} onChange={(event) => setSender(event.target.value)} className={`voucher-inline-field ${preview ? "is-preview" : ""} mt-1 -ml-2 h-auto px-2 py-1 font-display text-xl font-semibold md:text-xl`} />
             </div>
           </div>
           <label htmlFor="gift-message" className="sr-only">Christmas message</label>
-          <Textarea id="gift-message" aria-label="Christmas message" data-testid="voucher-message" maxLength={240} rows={3} value={message} onChange={(event) => setMessage(event.target.value)} className="voucher-inline-field -ml-2 min-h-24 resize-none px-2 py-1 text-lg italic [field-sizing:content]" />
+          <Textarea id="gift-message" aria-label="Christmas message" data-testid="voucher-message" maxLength={240} rows={3} readOnly={preview} tabIndex={preview ? -1 : 0} value={message} onChange={(event) => setMessage(event.target.value)} className={`voucher-inline-field ${preview ? "is-preview" : ""} -ml-2 min-h-24 resize-none px-2 py-1 text-lg italic [field-sizing:content]`} />
 
           <div className="mt-8 space-y-3 text-sm">
             <p className="flex items-center gap-3"><CalendarDays className="size-4 shrink-0 text-primary" /> Valid for any upcoming evening Vibe Code Workshop</p>
@@ -151,10 +159,11 @@ function ChristmasVoucher() {
             <p className="mt-2">Valid for one seat at an upcoming Vibe Code Workshop evening session. The code can be used once and is not redeemable for cash.</p>
           </footer>
         </article>
+        </div>
 
         <aside className="voucher-screen-only rounded-2xl border border-border bg-card p-6">
           <h2 className="font-display text-xl font-semibold">Make it personal</h2>
-          <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-muted-foreground"><PencilLine className="mt-0.5 size-4 shrink-0 text-primary" /> Click the recipient, sender, or message directly on the card to edit. Your changes appear exactly where they will print.</p>
+          <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">{preview ? <Eye className="mt-0.5 size-4 shrink-0 text-primary" /> : <PencilLine className="mt-0.5 size-4 shrink-0 text-primary" />} {preview ? "You’re viewing the clean voucher. Choose “Edit voucher” above the card to make changes." : "Click the recipient, sender, or message directly on the card to edit. Your changes appear exactly where they will print."}</p>
           {code ? (
             <div className="mt-6">
               <p role="status" className="rounded-lg bg-primary/10 p-3 text-sm font-medium">Payment received — your voucher code is on the card. We’ve also emailed it to you.</p>
