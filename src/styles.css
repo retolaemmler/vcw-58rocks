@@ -49,6 +49,10 @@
   --color-purple: hsl(var(--purple));
   --color-blue: hsl(var(--blue));
   --color-section-alt: hsl(var(--section-alt));
+  --color-festive-paper: var(--festive-paper);
+  --color-festive-evergreen: var(--festive-evergreen);
+  --color-festive-berry: var(--festive-berry);
+  --color-festive-gold: var(--festive-gold);
 
   --color-sidebar: hsl(var(--sidebar-background));
   --color-sidebar-foreground: hsl(var(--sidebar-foreground));
@@ -290,6 +294,28 @@
   html, body, #root { margin: 0; padding: 0; width: 1920px; }
   .workshop-print .workshop-slide { break-after: page; page-break-after: always; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+/* Festive colors stay local to the Christmas gift page. */
+.voucher-page {
+  --festive-paper: oklch(0.98 0.012 85);
+  --festive-evergreen: oklch(0.36 0.065 165);
+  --festive-berry: oklch(0.43 0.13 22);
+  --festive-gold: oklch(0.66 0.10 80);
+  --primary: 158 42% 24%;
+  --ring: 158 42% 24%;
+  background-color: var(--festive-paper);
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--festive-gold) 28%, transparent) 1px, transparent 1.5px), radial-gradient(ellipse at top right, color-mix(in oklab, var(--festive-evergreen) 9%, transparent), transparent 60%);
+  background-size: 26px 26px, 100% 100%;
+}
+.gift-voucher {
+  background: var(--festive-paper);
+  outline: 1px solid color-mix(in oklab, var(--festive-gold) 45%, transparent);
+  outline-offset: -12px;
+}
+.voucher-ribbon { background: repeating-linear-gradient(135deg, var(--festive-evergreen) 0 24px, var(--festive-paper) 24px 28px, var(--festive-berry) 28px 52px, var(--festive-gold) 52px 56px); }
+.voucher-title { font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.035em; }
+.voucher-ornaments { opacity: 0.35; }
+@media (width >= 640px) { .voucher-ornaments { opacity: 0.8; } }
 
 /* A named page keeps gift-card printing independent of presentation printing. */
 @page christmas-voucher { size: A4 portrait; margin: 14mm; }

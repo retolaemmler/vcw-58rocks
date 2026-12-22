@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
-import { Gift, Sparkles, Printer, ArrowLeft, Check, CalendarDays, Clock, MapPin } from "lucide-react";
+import { Gift, TreePine, Snowflake, Printer, ArrowLeft, Check, CalendarDays, Clock, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -31,27 +31,37 @@ function ChristmasVoucher() {
   const [message, setMessage] = useState("Merry Christmas! Here’s an evening to bring your ideas to life.");
 
   return (
-    <main className="voucher-page min-h-screen bg-section-alt px-4 py-8 sm:px-8 sm:py-12">
+    <main className="voucher-page min-h-screen px-4 py-8 sm:px-8 sm:py-12">
       <div className="voucher-screen-only mx-auto max-w-6xl">
         <Link to="/$lang" params={{ lang }} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary">
           <ArrowLeft className="size-4" /> Back to the workshop
         </Link>
         <header className="mb-10 mt-10 max-w-2xl">
-          <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary"><Gift className="size-4" /> A Christmas gift with a future</p>
-          <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">Give an evening.<br /><span className="gradient-text">Unwrap a new skill.</span></h1>
+          <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary"><Snowflake className="size-4" /> A Christmas gift with a future</p>
+          <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">Give an evening.<br /><span className="text-festive-berry">Unwrap a new skill.</span></h1>
           <p className="mt-4 text-lg text-muted-foreground">A hands-on evening to turn an idea into a real app. Personalize your gift card, then print it or save it as a PDF.</p>
         </header>
       </div>
 
       <div className="voucher-layout mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <article aria-label="Christmas gift voucher preview" className="gift-voucher relative overflow-hidden rounded-3xl border border-primary/20 bg-card p-7 shadow-lg sm:p-12">
-          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-2 gradient-bg" />
+        <article aria-label="Christmas gift voucher preview" className="gift-voucher relative isolate overflow-hidden rounded-3xl border border-festive-gold/50 p-7 shadow-lg sm:p-12">
+          <div aria-hidden="true" className="voucher-ribbon absolute inset-x-0 top-0 h-2" />
+          <svg aria-hidden="true" viewBox="0 0 150 150" className="voucher-ornaments pointer-events-none absolute right-5 top-0 -z-10 w-28 sm:right-10 sm:w-36" fill="none">
+            <path d="M35 0v62M105 0v34" stroke="var(--festive-gold)" strokeWidth="1.5" />
+            <rect x="30" y="61" width="10" height="7" rx="2" fill="var(--festive-gold)" />
+            <circle cx="35" cy="89" r="22" fill="var(--festive-berry)" />
+            <path d="M14 89h42M35 68c-13 12-13 30 0 43M35 68c13 12 13 30 0 43" stroke="var(--festive-gold)" strokeWidth="1" />
+            <rect x="100" y="33" width="10" height="7" rx="2" fill="var(--festive-gold)" />
+            <circle cx="105" cy="60" r="21" fill="var(--festive-evergreen)" />
+            <path d="m105 47 3 9 9 4-9 3-3 10-3-10-9-3 9-4Z" fill="var(--festive-gold)" />
+          </svg>
+          <div aria-hidden="true" className="pointer-events-none absolute bottom-16 right-4 -z-10 flex items-end text-festive-evergreen/10"><TreePine className="size-24" strokeWidth={1} /><TreePine className="-ml-10 size-40" strokeWidth={1} /></div>
           <div className="flex items-center justify-between gap-4">
             <p className="font-display text-sm font-semibold tracking-wide">VIBE CODE WORKSHOP</p>
-            <Sparkles aria-hidden="true" className="size-6 shrink-0 text-primary" />
+            <Snowflake aria-hidden="true" className="size-6 shrink-0 text-festive-gold" />
           </div>
-          <div className="my-9 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-primary"><Gift className="size-4" /> Christmas gift voucher</div>
-          <h2 className="font-display text-4xl font-bold leading-tight sm:text-5xl">An evening of<br /><span className="text-primary">possibilities.</span></h2>
+          <div className="my-9 inline-flex items-center gap-2 rounded-full border border-festive-gold/40 bg-festive-paper px-4 py-2 text-xs font-semibold uppercase tracking-widest text-festive-berry"><Gift className="size-4 shrink-0" /> Christmas gift voucher</div>
+          <h2 className="voucher-title text-4xl font-bold leading-tight sm:text-5xl">An evening of<br /><span className="text-primary">possibilities.</span></h2>
           <p className="mt-4 max-w-md text-muted-foreground">Build your own app with Lovable. No coding experience needed — just your curiosity.</p>
 
           <div className="my-8 grid grid-cols-2 gap-6 border-y border-border py-6">
