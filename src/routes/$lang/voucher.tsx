@@ -38,7 +38,6 @@ function ChristmasVoucher() {
   const [recipient, setRecipient] = useState("");
   const [sender, setSender] = useState("");
   const [message, setMessage] = useState(DEFAULT_MESSAGE);
-  const [preview, setPreview] = useState(false);
   const { session_id: sessionId } = Route.useSearch();
   const buy = useServerFn(buyGiftVoucher);
   const load = useServerFn(getGiftVoucher);
@@ -106,15 +105,15 @@ function ChristmasVoucher() {
         <div className="min-w-0">
           <div className="voucher-screen-only mb-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm text-muted-foreground">{preview ? "Clean preview — this is how your voucher will print." : "Click any dashed field on the voucher to edit it."}</p>
+              <p className="text-sm text-muted-foreground">Click any dashed field on the voucher to edit it.</p>
               <div className="flex flex-wrap items-center gap-2">
                 {!code && purchase !== "confirming" && purchase !== "delayed" && (
                   <Button disabled={!hydrated || purchase === "starting"} onClick={() => void startPurchase()}>
                     {purchase === "starting" ? <Loader2 className="animate-spin" /> : <Gift />} Buy voucher · CHF 250
                   </Button>
                 )}
-                <Button type="button" variant="outline" aria-pressed={preview} onClick={() => setPreview((current) => !current)}>
-                  {preview ? <PencilLine /> : <Eye />} {preview ? "Edit voucher" : "Preview voucher"}
+                <Button type="button" variant="outline" disabled={!hydrated} onClick={() => window.print()}>
+                  <Eye /> Preview PDF
                 </Button>
               </div>
             </div>
@@ -146,16 +145,16 @@ function ChristmasVoucher() {
 
           <div className="my-8 grid grid-cols-2 gap-6 border-y border-border py-6">
             <div className="min-w-0">
-              <label htmlFor="gift-recipient" className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground">For <PencilLine aria-hidden="true" className={preview ? "hidden" : "voucher-screen-only size-3"} /></label>
-              <Input id="gift-recipient" aria-label="Recipient’s name" data-testid="voucher-recipient" placeholder="Someone special" maxLength={60} readOnly={preview} tabIndex={preview ? -1 : 0} value={recipient} onChange={(event) => setRecipient(event.target.value)} className={`voucher-inline-field ${preview ? "is-preview" : ""} mt-1 -ml-2 h-auto px-2 py-1 font-display text-xl font-semibold md:text-xl`} />
+              <label htmlFor="gift-recipient" className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground">For <PencilLine aria-hidden="true" className="voucher-screen-only size-3" /></label>
+              <Input id="gift-recipient" aria-label="Recipient’s name" data-testid="voucher-recipient" placeholder="Someone special" maxLength={60} value={recipient} onChange={(event) => setRecipient(event.target.value)} className={`voucher-inline-field mt-1 -ml-2 h-auto px-2 py-1 font-display text-xl font-semibold md:text-xl`} />
             </div>
             <div className="min-w-0">
-              <label htmlFor="gift-sender" className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground">With love from <PencilLine aria-hidden="true" className={preview ? "hidden" : "voucher-screen-only size-3"} /></label>
-              <Input id="gift-sender" aria-label="Your name" data-testid="voucher-sender" placeholder="Your name" maxLength={60} readOnly={preview} tabIndex={preview ? -1 : 0} value={sender} onChange={(event) => setSender(event.target.value)} className={`voucher-inline-field ${preview ? "is-preview" : ""} mt-1 -ml-2 h-auto px-2 py-1 font-display text-xl font-semibold md:text-xl`} />
+              <label htmlFor="gift-sender" className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground">With love from <PencilLine aria-hidden="true" className="voucher-screen-only size-3" /></label>
+              <Input id="gift-sender" aria-label="Your name" data-testid="voucher-sender" placeholder="Your name" maxLength={60} value={sender} onChange={(event) => setSender(event.target.value)} className={`voucher-inline-field mt-1 -ml-2 h-auto px-2 py-1 font-display text-xl font-semibold md:text-xl`} />
             </div>
           </div>
           <label htmlFor="gift-message" className="sr-only">Christmas message</label>
-          <Textarea id="gift-message" aria-label="Christmas message" data-testid="voucher-message" maxLength={240} rows={3} readOnly={preview} tabIndex={preview ? -1 : 0} value={message} onChange={(event) => setMessage(event.target.value)} className={`voucher-inline-field ${preview ? "is-preview" : ""} -ml-2 min-h-24 resize-none px-2 py-1 text-lg italic [field-sizing:content]`} />
+          <Textarea id="gift-message" aria-label="Christmas message" data-testid="voucher-message" maxLength={240} rows={3} value={message} onChange={(event) => setMessage(event.target.value)} className={`voucher-inline-field -ml-2 min-h-24 resize-none px-2 py-1 text-lg italic [field-sizing:content]`} />
 
           <div className="mt-8 space-y-3 text-sm">
             <p className="flex items-center gap-3"><CalendarDays className="size-4 shrink-0 text-primary" /> Valid for any upcoming evening Vibe Code Workshop</p>

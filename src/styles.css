@@ -327,14 +327,6 @@
   border-color: var(--festive-gold);
   background: color-mix(in oklab, var(--festive-paper) 80%, white);
 }
-.voucher-inline-field.is-preview,
-.voucher-inline-field.is-preview:hover,
-.voucher-inline-field.is-preview:focus-visible {
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
-  cursor: default;
-}
 .voucher-ornaments { opacity: 0.35; }
 @media (width >= 640px) { .voucher-ornaments { opacity: 0.8; } }
 
