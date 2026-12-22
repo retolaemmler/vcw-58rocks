@@ -230,7 +230,7 @@ const de = {
     back: "Zurück zum Workshop",
     eyebrow: "Ein Geschenk mit Zukunft",
     headline: "Ein Geschenk für neugierige Köpfe.",
-    intro: "Ermögliche jemand Besonderes eine Idee in eine Web App umzusetzen. ",
+    intro: "Ermögliche jemand Besonderes eine Idee in eine Web App umzusetzen. Verschenke ein Vibe Code Workshop-Ticket im Wert von CHF 349.",
     personalizeHint: "Klicke auf ein gestricheltes Feld im Gutschein, um ihn zu personalisieren.",
     buyButton: "Gutschein kaufen · CHF 250",
     previewPdf: "PDF-Vorschau",
