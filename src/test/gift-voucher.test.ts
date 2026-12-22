@@ -39,6 +39,13 @@ describe('gift voucher', () => {
     expect(params.get('line_items[0][quantity]')).toBe('1')
     expect(params.get('allow_promotion_codes')).toBe('true')
   })
+  it('keeps the names and message with the payment so the emailed card link opens filled in', async () => {
+    const { voucherCheckoutParams } = await import('@/lib/gift-voucher.server')
+    const params = voucherCheckoutParams('https://vibecodeworkshop.ch', 'de', { recipient: ' Anna ', sender: '', message: 'Frohe Weihnachten!' })
+    expect(params.get('metadata[gift_recipient]')).toBe('Anna')
+    expect(params.get('metadata[gift_message]')).toBe('Frohe Weihnachten!')
+    expect(params.has('metadata[gift_sender]')).toBe(false)
+  })
   it('creates exactly one code per paid voucher, even when the payment event repeats', async () => {
     const { rows, store } = memoryStore()
     const first = await issueVoucher(store, purchase)

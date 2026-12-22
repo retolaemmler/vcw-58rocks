@@ -23,8 +23,19 @@ export function safeOrigin(origin: string | null | undefined) {
   }
 }
 
-export function voucherCheckoutParams(origin: string, lang: Lang) {
+/** What the buyer wrote on the gift card; kept with the payment so the card opens filled in anywhere. */
+export interface GiftCardText { recipient: string; sender: string; message: string }
+const CARD_FIELDS = { recipient: ["gift_recipient", 60], sender: ["gift_sender", 60], message: ["gift_message", 240] } as const
+
+export function voucherCheckoutParams(origin: string, lang: Lang, card?: Partial<GiftCardText>) {
+  const cardMetadata: Record<string, string> = {};
+  for (const field of ["recipient", "sender", "message"] as const) {
+    const [key, max] = CARD_FIELDS[field];
+    const value = card?.[field]?.trim().slice(0, max);
+    if (value) cardMetadata[`metadata[${key}]`] = value;
+  }
   return new URLSearchParams({
+    ...cardMetadata,
     mode: "payment",
     "line_items[0][price]": VOUCHER_PRICE_ID,
     "line_items[0][quantity]": "1",
@@ -73,13 +84,13 @@ async function stripe(path: string, body?: URLSearchParams): Promise<StripeSessi
   return (await res.json()) as StripeSession;
 }
 
-export async function createVoucherCheckout(origin: string, lang: Lang) {
-  const session = await stripe("checkout/sessions", voucherCheckoutParams(origin, lang));
+export async function createVoucherCheckout(origin: string, lang: Lang, card?: Partial<GiftCardText>) {
+  const session = await stripe("checkout/sessions", voucherCheckoutParams(origin, lang, card));
   if (!session?.url) throw new Error("Could not start the payment. Please try again.");
   return { url: session.url };
 }
 
-export type VoucherStatus = { status: "ready"; code: string } | { status: "pending" } | { status: "invalid" };
+export type VoucherStatus = { status: "ready"; code: string; card: GiftCardText } | { status: "pending" } | { status: "invalid" };
 
 /** Read-only: the code itself is only ever created by the signed payment webhook. */
 export async function readVoucherForSession(sessionId: string): Promise<VoucherStatus> {
@@ -89,7 +100,9 @@ export async function readVoucherForSession(sessionId: string): Promise<VoucherS
   const { data, error } = await supabaseAdmin.from("gift_vouchers").select("code")
     .eq("stripe_session_id", session.id).maybeSingle();
   if (error) throw new Error("Could not load the voucher");
-  return data ? { status: "ready", code: data.code } : { status: "pending" };
+  if (!data) return { status: "pending" };
+  const text = (field: keyof GiftCardText) => session.metadata?.[CARD_FIELDS[field][0]] ?? "";
+  return { status: "ready", code: data.code, card: { recipient: text("recipient"), sender: text("sender"), message: text("message") } };
 }
 
 export type RedemptionStart = { ok: true; url: string } | { ok: false; reason: "invalid" | "busy" };

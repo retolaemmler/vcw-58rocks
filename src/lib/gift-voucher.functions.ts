@@ -6,8 +6,14 @@ import { createVoucherCheckout, readVoucherForSession, safeOrigin, startRedempti
 const lang = z.enum(["en", "de"]).catch("en");
 
 export const buyGiftVoucher = createServerFn({ method: "POST" })
-  .inputValidator((input) => z.object({ lang }).parse(input))
-  .handler(async ({ data }) => createVoucherCheckout(safeOrigin(getRequestHeader("origin")), data.lang));
+  .inputValidator((input) => z.object({
+    lang,
+    recipient: z.string().max(60).default(""),
+    sender: z.string().max(60).default(""),
+    message: z.string().max(240).default(""),
+  }).parse(input))
+  .handler(async ({ data }) => createVoucherCheckout(safeOrigin(getRequestHeader("origin")), data.lang,
+    { recipient: data.recipient, sender: data.sender, message: data.message }));
 
 export const getGiftVoucher = createServerFn({ method: "POST" })
   .inputValidator((input) => z.object({ sessionId: z.string().regex(/^cs_[a-zA-Z0-9_]+$/).max(255) }).parse(input))

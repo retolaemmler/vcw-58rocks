@@ -100,7 +100,19 @@ function ChristmasVoucher() {
       try {
         const result = await load({ data: { sessionId } });
         if (stopped) return;
-        if (result.status === "ready") return setCode(result.code);
+        if (result.status === "ready") {
+          // Opened from the email link: fill in what the buyer wrote, unless this browser already has it.
+          const { recipient: savedRecipient, sender: savedSender, message: savedMessage } = result.card;
+          setRecipient((current) => current || savedRecipient);
+          setSender((current) => current || savedSender);
+          if (savedMessage) {
+            setMessageEdited((edited) => {
+              if (!edited) setMessage(savedMessage);
+              return true;
+            });
+          }
+          return setCode(result.code);
+        }
         if (result.status === "invalid") return setPurchase("invalid");
       } catch { /* retry below */ }
       if (stopped) return;
@@ -116,7 +128,7 @@ function ChristmasVoucher() {
     setBuyError(null);
     try {
       sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ recipient, sender, message }));
-      const { url } = await buy({ data: { lang } });
+      const { url } = await buy({ data: { lang, recipient, sender, message } });
       window.location.assign(url);
     } catch {
       setPurchase("idle");
