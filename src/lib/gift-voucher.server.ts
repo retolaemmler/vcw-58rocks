@@ -39,7 +39,6 @@ export function voucherCheckoutParams(origin: string, lang: Lang, card?: Partial
     mode: "payment",
     "line_items[0][price]": VOUCHER_PRICE_ID,
     "line_items[0][quantity]": "1",
-    allow_promotion_codes: "true",
     "metadata[app]": APP_TAG,
     "metadata[kind]": VOUCHER_KIND,
     "metadata[lang]": lang,

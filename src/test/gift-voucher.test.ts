@@ -37,7 +37,7 @@ describe('gift voucher', () => {
     expect(params.get('line_items[0][price]')).toBe('price_1UpYfgDg2gRnG3ush1OzCnaM')
     expect(params.get('mode')).toBe('payment')
     expect(params.get('line_items[0][quantity]')).toBe('1')
-    expect(params.get('allow_promotion_codes')).toBe('true')
+    expect(params.has('allow_promotion_codes')).toBe(false)
   })
   it('keeps the names and message with the payment so the emailed card link opens filled in', async () => {
     const { voucherCheckoutParams } = await import('@/lib/gift-voucher.server')
