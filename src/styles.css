@@ -314,6 +314,17 @@
 }
 .voucher-ribbon { background: repeating-linear-gradient(135deg, var(--festive-evergreen) 0 24px, var(--festive-paper) 24px 28px, var(--festive-berry) 28px 52px, var(--festive-gold) 52px 56px); }
 .voucher-title { font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.035em; }
+.voucher-inline-field {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.voucher-inline-field:hover { border-color: color-mix(in oklab, var(--festive-gold) 65%, transparent); }
+.voucher-inline-field:focus-visible {
+  border-color: var(--festive-gold);
+  background: color-mix(in oklab, var(--festive-paper) 80%, white);
+}
 .voucher-ornaments { opacity: 0.35; }
 @media (width >= 640px) { .voucher-ornaments { opacity: 0.8; } }
 
@@ -327,5 +338,6 @@
   .voucher-page { min-height: 0; padding: 0; background: hsl(var(--background)); }
   .voucher-layout { display: block; max-width: none; }
   .gift-voucher { page: christmas-voucher; break-inside: avoid; box-shadow: none; padding: 10mm; print-color-adjust: exact; }
+  .gift-voucher .voucher-inline-field { border-color: transparent; background: transparent; outline: none; box-shadow: none; resize: none; transition: none; }
 }
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Gift, TreePine, Snowflake, Printer, ArrowLeft, Check, CalendarDays, Ticket, Loader2 } from "lucide-react";
+import { Gift, TreePine, Snowflake, Printer, ArrowLeft, Check, CalendarDays, Ticket, Loader2, PencilLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -123,10 +123,17 @@ function ChristmasVoucher() {
           <p className="mt-4 max-w-md text-muted-foreground">Build your own app with Lovable. No coding experience needed — just your curiosity.</p>
 
           <div className="my-8 grid grid-cols-2 gap-6 border-y border-border py-6">
-            <div className="min-w-0"><p className="text-xs uppercase tracking-widest text-muted-foreground">For</p><p data-testid="voucher-recipient" className="mt-2 break-words font-display text-xl font-semibold">{recipient.trim() || "Someone special"}</p></div>
-            <div className="min-w-0"><p className="text-xs uppercase tracking-widest text-muted-foreground">With love from</p><p data-testid="voucher-sender" className="mt-2 break-words font-display text-xl font-semibold">{sender.trim() || "Your name"}</p></div>
+            <div className="min-w-0">
+              <label htmlFor="gift-recipient" className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground">For <PencilLine aria-hidden="true" className="voucher-screen-only size-3" /></label>
+              <Input id="gift-recipient" aria-label="Recipient’s name" data-testid="voucher-recipient" placeholder="Someone special" maxLength={60} value={recipient} onChange={(event) => setRecipient(event.target.value)} className="voucher-inline-field mt-1 -ml-2 h-auto px-2 py-1 font-display text-xl font-semibold md:text-xl" />
+            </div>
+            <div className="min-w-0">
+              <label htmlFor="gift-sender" className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground">With love from <PencilLine aria-hidden="true" className="voucher-screen-only size-3" /></label>
+              <Input id="gift-sender" aria-label="Your name" data-testid="voucher-sender" placeholder="Your name" maxLength={60} value={sender} onChange={(event) => setSender(event.target.value)} className="voucher-inline-field mt-1 -ml-2 h-auto px-2 py-1 font-display text-xl font-semibold md:text-xl" />
+            </div>
           </div>
-          <p data-testid="voucher-message" className="whitespace-pre-wrap break-words text-lg italic">{message}</p>
+          <label htmlFor="gift-message" className="sr-only">Christmas message</label>
+          <Textarea id="gift-message" aria-label="Christmas message" data-testid="voucher-message" maxLength={240} rows={3} value={message} onChange={(event) => setMessage(event.target.value)} className="voucher-inline-field -ml-2 min-h-24 resize-none px-2 py-1 text-lg italic [field-sizing:content]" />
 
           <div className="mt-8 space-y-3 text-sm">
             <p className="flex items-center gap-3"><CalendarDays className="size-4 shrink-0 text-primary" /> Valid for any upcoming evening Vibe Code Workshop</p>
@@ -148,11 +155,7 @@ function ChristmasVoucher() {
 
         <aside className="voucher-screen-only rounded-2xl border border-border bg-card p-6">
           <h2 className="font-display text-xl font-semibold">Make it personal</h2>
-          <div className="mt-6 space-y-5">
-            <div><label htmlFor="gift-recipient" className="mb-2 block text-sm font-medium">Recipient’s name</label><Input id="gift-recipient" placeholder="Who is it for?" maxLength={60} value={recipient} onChange={(event) => setRecipient(event.target.value)} /></div>
-            <div><label htmlFor="gift-sender" className="mb-2 block text-sm font-medium">Your name</label><Input id="gift-sender" placeholder="Who is it from?" maxLength={60} value={sender} onChange={(event) => setSender(event.target.value)} /></div>
-            <div><label htmlFor="gift-message" className="mb-2 block text-sm font-medium">Christmas message</label><Textarea id="gift-message" maxLength={240} rows={4} value={message} onChange={(event) => setMessage(event.target.value)} /></div>
-          </div>
+          <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-muted-foreground"><PencilLine className="mt-0.5 size-4 shrink-0 text-primary" /> Click the recipient, sender, or message directly on the card to edit. Your changes appear exactly where they will print.</p>
           {code ? (
             <div className="mt-6">
               <p role="status" className="rounded-lg bg-primary/10 p-3 text-sm font-medium">Payment received — your voucher code is on the card. We’ve also emailed it to you.</p>
