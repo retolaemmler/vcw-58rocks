@@ -127,7 +127,7 @@ function ChristmasVoucher() {
   return (
     <div className="voucher-page min-h-screen">
       <div className="voucher-screen-only">
-        <Navbar />
+        <Navbar solid />
       </div>
       <main className="voucher-content min-h-screen px-4 pb-8 pt-24 sm:px-8 sm:pb-12 sm:pt-28">
       <div className="voucher-screen-only mx-auto max-w-6xl">

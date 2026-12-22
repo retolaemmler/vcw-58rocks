@@ -19,9 +19,10 @@ import { Loader2, CheckCircle, Bell } from "lucide-react";
 
 interface NavbarProps {
   activeTab?: "you" | "company";
+  solid?: boolean;
 }
 
-const Navbar = ({ activeTab }: NavbarProps) => {
+const Navbar = ({ activeTab, solid = false }: NavbarProps) => {
   const { t, i18n } = useTranslation();
   const navLinks = [
     { label: t("nav.what"), id: "why" },
@@ -85,9 +86,11 @@ const Navbar = ({ activeTab }: NavbarProps) => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-background/90 backdrop-blur-md shadow-xs border-b border-border/50"
-          : "bg-transparent"
+        solid
+          ? "bg-background border-b border-border/50"
+          : scrolled
+            ? "bg-background/90 backdrop-blur-md shadow-xs border-b border-border/50"
+            : "bg-transparent"
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
