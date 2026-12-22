@@ -120,7 +120,7 @@ function ChristmasVoucher() {
               <div className="flex flex-wrap items-center gap-2">
                 {!code && purchase !== "confirming" && purchase !== "delayed" && (
                   <Button disabled={!hydrated || purchase === "starting"} onClick={() => void startPurchase()}>
-                    {purchase === "starting" ? <Loader2 className="animate-spin" /> : <Gift />} Buy voucher · CHF 250 <span className="line-through opacity-75">CHF 349</span>
+                    {purchase === "starting" ? <Loader2 className="animate-spin" /> : <Gift />} Buy voucher · CHF 250 {"\n"}
                   </Button>
                 )}
                 <Button type="button" variant="outline" disabled={!hydrated} onClick={() => window.print()}>
