@@ -230,7 +230,7 @@ const de = {
     back: "Zurück zum Workshop",
     eyebrow: "Ein Geschenk mit Zukunft",
     headline: "Ein Geschenk für neugierige Köpfe.",
-    intro: "Ein praktischer Abend, um aus einer Idee eine echte App zu machen. Gültig für jeden kommenden Vibe Code Workshop. Der oder die Beschenkte wählt das Datum selbst. Personalisiere den Gutschein, kaufe ihn für CHF 250 (Wert von CHF 349) und drucke ihn aus oder speichere ihn als PDF.",
+    intro: "Ein inspirierender Abend, um aus einer Idee eine echte App zu machen. Gültig für jeden kommenden Vibe Code Workshop. ",
     personalizeHint: "Klicke auf ein gestricheltes Feld im Gutschein, um ihn zu personalisieren.",
     buyButton: "Gutschein kaufen · CHF 250",
     previewPdf: "PDF-Vorschau",
