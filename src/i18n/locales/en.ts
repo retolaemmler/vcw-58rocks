@@ -259,7 +259,7 @@ const en = {
     qrPreparing: "Preparing QR code",
     scanToRedeem: "SCAN TO REDEEM",
     includes: [
-      "4-hours workshop for one person",
+      "4-hours Vibe Code Workshop for one person",
       "Pizza, beverages & Lovable credits for the evening",
     ],
     providedBy: "Provided by 58rocks GmbH · vibecodeworkshop.ch",
