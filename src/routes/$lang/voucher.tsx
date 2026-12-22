@@ -157,7 +157,7 @@ function ChristmasVoucher() {
               <Input id="gift-recipient" aria-label="Recipient’s name" data-testid="voucher-recipient" placeholder="Someone special" maxLength={60} value={recipient} onChange={(event) => setRecipient(event.target.value)} className={`voucher-inline-field mt-1 -ml-2 h-auto px-2 py-1 font-display text-xl font-semibold md:text-xl`} />
             </div>
             <div className="min-w-0">
-              <label htmlFor="gift-sender" className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground">With love from <PencilLine aria-hidden="true" className="voucher-screen-only size-3" /></label>
+              <label htmlFor="gift-sender" className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground">FROM <PencilLine aria-hidden="true" className="voucher-screen-only size-3" /></label>
               <Input id="gift-sender" aria-label="Your name" data-testid="voucher-sender" placeholder="Your name" maxLength={60} value={sender} onChange={(event) => setSender(event.target.value)} className={`voucher-inline-field mt-1 -ml-2 h-auto px-2 py-1 font-display text-xl font-semibold md:text-xl`} />
             </div>
           </div>
