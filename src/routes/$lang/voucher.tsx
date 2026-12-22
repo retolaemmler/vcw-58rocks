@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Gift, TreePine, Snowflake, Printer, ArrowLeft, Check, CalendarDays, Ticket, Loader2, PencilLine, Eye } from "lucide-react";
+import { Gift, TreePine, Snowflake, ArrowLeft, Check, CalendarDays, Ticket, Loader2, PencilLine, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -102,7 +102,7 @@ function ChristmasVoucher() {
         </header>
       </div>
 
-      <div className="voucher-layout mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="voucher-layout mx-auto max-w-6xl">
         <div className="min-w-0">
           <div className="voucher-screen-only mb-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -176,25 +176,6 @@ function ChristmasVoucher() {
         </article>
         </div>
 
-        <aside className="voucher-screen-only rounded-2xl border border-border bg-card p-5">
-          {code ? (
-            <div className="mt-5">
-              <p role="status" className="rounded-lg bg-primary/10 p-3 text-sm font-medium">Payment received — your voucher code is on the card. We’ve also emailed it to you.</p>
-              <Button className="mt-3 w-full" disabled={!hydrated} onClick={() => window.print()}><Printer /> Print / Save as PDF</Button>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Choose “Save as PDF” in the print window. Your names and message stay on this device and are not saved.</p>
-            </div>
-          ) : purchase === "confirming" ? (
-            <p role="status" className="mt-5 flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 shrink-0 animate-spin" /> Confirming your payment…</p>
-          ) : purchase === "delayed" ? (
-            <p role="status" className="mt-5 text-sm text-muted-foreground">Your payment is being confirmed. Your voucher code will arrive by email in a few minutes — you can reopen this page from that email to print the card.</p>
-          ) : null}
-          <div className="mt-5 border-t border-border pt-5">
-            <h3 className="font-semibold">How it works</h3>
-            <p className="mt-1 text-sm text-muted-foreground">The voucher covers one seat at any upcoming evening workshop. The recipient enters the code when booking — no date to decide now.</p>
-            <Button asChild variant="outline" className="mt-3 w-full"><Link to="/$lang/redeem" params={{ lang }}><Ticket /> Redeem a voucher</Link></Button>
-            <p className="mt-2 text-xs text-muted-foreground">Questions? Email <a className="text-primary underline" href="mailto:reto@58rocks.com?subject=Workshop%20gift%20voucher">reto@58rocks.com</a>.</p>
-          </div>
-        </aside>
       </div>
     </main>
   );
