@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from "react";
-import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
+import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, CalendarDays, Gift, Loader2, MapPin, Ticket } from "lucide-react";
+import { CalendarDays, Gift, Loader2, MapPin, Ticket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import Navbar from "@/components/Navbar";
+import FooterSection from "@/components/sections/FooterSection";
 import { redeemGiftVoucher } from "@/lib/gift-voucher.functions";
 
 const title = "Redeem your gift voucher — Vibe Code Workshop";
@@ -55,11 +57,10 @@ function RedeemVoucher() {
   };
 
   return (
-    <main className="voucher-page min-h-screen px-4 py-8 sm:px-8 sm:py-12">
+    <div className="voucher-page min-h-screen">
+      <Navbar solid />
+      <main className="px-4 pb-12 pt-24 sm:px-8 sm:pb-16 sm:pt-28">
       <div className="mx-auto max-w-xl">
-        <Link to="/$lang" params={{ lang }} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary">
-          <ArrowLeft className="size-4" /> Back to the workshop
-        </Link>
         <section className="gift-voucher mt-10 rounded-3xl border border-festive-gold/50 p-7 shadow-lg sm:p-10">
           <p className="flex items-center gap-2 text-sm font-semibold text-festive-berry"><Gift className="size-4 shrink-0" /> Gift voucher</p>
           <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Redeem your voucher</h1>
@@ -81,6 +82,8 @@ function RedeemVoucher() {
           <p className="mt-5 text-xs leading-relaxed text-muted-foreground">Prefer a later date? Email <a className="text-primary underline" href="mailto:reto@58rocks.com?subject=Redeem%20workshop%20gift%20voucher">reto@58rocks.com</a> and we’ll book you into the workshop of your choice.</p>
         </section>
       </div>
-    </main>
+      </main>
+      <FooterSection />
+    </div>
   );
 }
