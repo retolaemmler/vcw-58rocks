@@ -42,6 +42,30 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
           {t("hero.descriptionAfter")}
         </p>
 
+        <Link
+          to="/$lang/voucher"
+          params={{ lang }}
+          className="voucher-callout group mx-auto mb-6 flex w-full max-w-2xl flex-col gap-4 rounded-2xl border-2 p-5 text-left shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="flex items-center gap-4">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-festive-berry text-primary-foreground shadow-sm">
+              <Gift className="size-6" />
+            </div>
+            <div>
+              <p className="font-display text-lg font-bold text-foreground">
+                {t("hero.masterclass.voucher")}
+              </p>
+              <p className="text-sm text-muted-foreground">
+                {t("hero.masterclass.voucherSubtitle")}
+              </p>
+            </div>
+          </div>
+          <span className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-festive-evergreen px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors group-hover:opacity-95">
+            {t("hero.masterclass.voucherCta")}
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </Link>
+
         {/* Tabs */}
         <div className="grid w-full max-w-full grid-cols-[1fr_1.6fr_2.6fr] gap-1 p-1 rounded-2xl bg-muted border border-border mb-6 sm:inline-flex sm:w-auto sm:gap-0">
           <button
@@ -199,29 +223,6 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             </div>
           )}
 
-          <Link
-            to="/$lang/voucher"
-            params={{ lang }}
-            className="voucher-callout group mt-5 flex flex-col gap-4 rounded-2xl border-2 p-5 shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg sm:flex-row sm:items-center sm:justify-between"
-          >
-            <div className="flex items-center gap-4">
-              <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-festive-berry text-primary-foreground shadow-sm">
-                <Gift className="size-6" />
-              </div>
-              <div>
-                <p className="font-display text-lg font-bold text-foreground">
-                  {t("hero.masterclass.voucher")}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {t("hero.masterclass.voucherSubtitle")}
-                </p>
-              </div>
-            </div>
-            <span className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-festive-evergreen px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors group-hover:opacity-95">
-              {t("hero.masterclass.voucherCta")}
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-            </span>
-          </Link>
         </div>
       </div>
 
