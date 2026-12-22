@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
+import QRCode from "qrcode";
 import { Gift, TreePine, Snowflake, ArrowLeft, Check, CalendarDays, Ticket, Loader2, PencilLine, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -44,6 +45,16 @@ function ChristmasVoucher() {
   const [code, setCode] = useState<string | null>(null);
   const [purchase, setPurchase] = useState<"idle" | "starting" | "confirming" | "delayed" | "invalid">(sessionId ? "confirming" : "idle");
   const [buyError, setBuyError] = useState<string | null>(null);
+  const [qrDataUrl, setQrDataUrl] = useState("");
+  const redemptionUrl = `https://vibecodeworkshop.ch/${lang}/redeem${code ? `?code=${encodeURIComponent(code)}` : ""}`;
+
+  useEffect(() => {
+    let cancelled = false;
+    QRCode.toDataURL(redemptionUrl, { width: 256, margin: 1 })
+      .then((url) => { if (!cancelled) setQrDataUrl(url); })
+      .catch(() => { if (!cancelled) setQrDataUrl(""); });
+    return () => { cancelled = true; };
+  }, [redemptionUrl]);
 
   // The names and message survive the trip to the payment page and back.
   useEffect(() => {
@@ -160,10 +171,20 @@ function ChristmasVoucher() {
             <p className="flex items-center gap-3"><CalendarDays className="size-4 shrink-0 text-primary" /> Valid for any upcoming evening Vibe Code Workshop</p>
             <p className="text-muted-foreground">Your choice of date — no need to decide now.</p>
           </div>
-          <div className="mt-6 rounded-2xl border border-dashed border-festive-gold bg-festive-paper p-4">
-            <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground"><Ticket className="size-4 shrink-0 text-festive-berry" /> Voucher code</p>
-            <p data-testid="voucher-code" className="mt-2 break-all font-mono text-xl font-semibold tracking-wider">{code ?? "Appears after purchase"}</p>
-            <p className="mt-2 text-sm text-muted-foreground">Book your evening at <span className="font-medium text-foreground">vibecodeworkshop.ch/en/redeem</span> and enter this code.</p>
+          <div className="mt-6 grid grid-cols-[minmax(0,1fr)_80px] items-center gap-3 rounded-2xl border border-dashed border-festive-gold bg-festive-paper p-4 sm:grid-cols-[minmax(0,1fr)_112px] sm:gap-4">
+            <div className="min-w-0">
+              <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground"><Ticket className="size-4 shrink-0 text-festive-berry" /> Voucher code</p>
+              <p data-testid="voucher-code" className="mt-2 break-all font-mono text-xl font-semibold tracking-wider">{code ?? "Appears after purchase"}</p>
+              <p className="mt-2 wrap-anywhere text-sm text-muted-foreground">Book your evening at <span className="font-medium text-foreground">vibecodeworkshop.ch/en/redeem</span> and enter this code.</p>
+            </div>
+            <div className="shrink-0 text-center">
+              {qrDataUrl ? (
+                <img data-testid="voucher-qr" src={qrDataUrl} alt="QR code to redeem your workshop voucher" className="size-20 rounded-md border border-border bg-white p-1 sm:size-28" />
+              ) : (
+                <div role="img" aria-label="Preparing QR code" className="size-20 rounded-md border border-border bg-white sm:size-28" />
+              )}
+              <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Scan to book</p>
+            </div>
           </div>
           <ul className="mt-6 grid gap-2 text-sm text-muted-foreground">
             {["Hands-on workshop for one person", "Pizza, beverages & Lovable credits for the evening"].map((item) => <li key={item} className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{item}</li>)}

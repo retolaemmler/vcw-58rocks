@@ -339,7 +339,8 @@
   .voucher-screen-only { display: none !important; }
   .voucher-page { min-height: 0; padding: 0; background: hsl(var(--background)); }
   .voucher-layout { display: block; max-width: none; }
-  .gift-voucher { page: christmas-voucher; break-inside: avoid; box-shadow: none; padding: 10mm; print-color-adjust: exact; }
+  .gift-voucher { page: christmas-voucher; break-inside: avoid; box-shadow: none; padding: 8mm; print-color-adjust: exact; }
+  .gift-voucher footer { margin-top: 1rem; padding-top: .75rem; }
   .gift-voucher .voucher-inline-field { border-color: transparent; background: transparent; outline: none; box-shadow: none; resize: none; transition: none; }
 }
 
