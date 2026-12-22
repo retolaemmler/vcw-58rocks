@@ -3,7 +3,7 @@ import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useTranslation } from "react-i18next";
 import QRCode from "qrcode";
-import { Gift, TreePine, Snowflake, Check, CalendarDays, Ticket, Loader2, PencilLine, Eye } from "lucide-react";
+import { Gift, TreePine, Snowflake, Check, CalendarDays, Ticket, Loader2, PencilLine, Eye, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -162,7 +162,7 @@ function ChristmasVoucher() {
                   </Button>
                 )}
                 <Button type="button" variant="outline" disabled={!hydrated} onClick={() => window.print()}>
-                  <Eye /> {t("voucher.previewPdf")}
+                  {code ? <Printer /> : <Eye />} {t(code ? "voucher.printPdf" : "voucher.previewPdf")}
                 </Button>
               </div>
             </div>

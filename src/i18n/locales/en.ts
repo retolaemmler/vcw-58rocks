@@ -234,6 +234,7 @@ const en = {
     personalizeHint: "Click any dashed field on the voucher to personalize.",
     buyButton: "Buy voucher · CHF 250",
     previewPdf: "Preview PDF",
+    printPdf: "Print or Save PDF",
     invalidLink: "We couldn’t find a paid voucher for this link.",
     paymentError: "We couldn’t open the payment page. Please try again.",
     previewAriaLabel: "Christmas gift voucher preview",

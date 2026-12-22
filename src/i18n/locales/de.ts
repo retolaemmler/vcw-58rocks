@@ -234,6 +234,7 @@ const de = {
     personalizeHint: "Klicke auf ein gestricheltes Feld im Gutschein, um ihn zu personalisieren.",
     buyButton: "Gutschein kaufen · CHF 250",
     previewPdf: "PDF-Vorschau",
+    printPdf: "Drucken oder als PDF speichern",
     invalidLink: "Für diesen Link konnten wir keinen bezahlten Gutschein finden.",
     paymentError: "Die Zahlungsseite konnte nicht geöffnet werden. Bitte versuche es erneut.",
     previewAriaLabel: "Vorschau Weihnachtsgutschein",
