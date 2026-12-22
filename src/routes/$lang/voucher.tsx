@@ -122,7 +122,6 @@ function ChristmasVoucher() {
               <div className="mt-2 text-right">
                 {purchase === "invalid" && <p role="alert" className="mb-2 text-sm text-destructive">We couldn’t find a paid voucher for this link.</p>}
                 {buyError && <p role="alert" className="mb-2 text-sm text-destructive">{buyError}</p>}
-                <p className="text-xs leading-relaxed text-muted-foreground">Secure payment by card. Your voucher code appears here and arrives by email.</p>
               </div>
             )}
           </div>
