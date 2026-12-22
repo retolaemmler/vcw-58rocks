@@ -131,9 +131,9 @@ function ChristmasVoucher() {
       </div>
       <main className="voucher-content min-h-screen px-4 pb-8 pt-24 sm:px-8 sm:pb-12 sm:pt-28">
       <div className="voucher-screen-only mx-auto max-w-6xl">
-        <header className="mb-10 mt-10 max-w-2xl">
+        <header className="mb-10 mt-10 max-w-2xl lg:max-w-none">
           <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary"><Snowflake className="size-4" /> {t("voucher.eyebrow")}</p>
-          <h1 className="font-display text-4xl font-bold tracking-tight text-festive-brown sm:text-5xl">{t("voucher.headline")}</h1>
+          <h1 className="font-display text-4xl font-bold tracking-tight text-festive-brown sm:text-5xl lg:whitespace-nowrap">{t("voucher.headline")}</h1>
           <p className="mt-4 text-lg text-muted-foreground">{t("voucher.intro")}</p>
         </header>
       </div>
