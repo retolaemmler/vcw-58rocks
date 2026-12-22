@@ -37,6 +37,7 @@ describe('gift voucher', () => {
     expect(params.get('line_items[0][price]')).toBe('price_1UpYfgDg2gRnG3ush1OzCnaM')
     expect(params.get('mode')).toBe('payment')
     expect(params.get('line_items[0][quantity]')).toBe('1')
+    expect(params.get('allow_promotion_codes')).toBe('true')
   })
   it('creates exactly one code per paid voucher, even when the payment event repeats', async () => {
     const { rows, store } = memoryStore()
