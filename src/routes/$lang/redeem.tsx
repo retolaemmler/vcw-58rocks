@@ -9,24 +9,35 @@ import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/sections/FooterSection";
 import { redeemGiftVoucher } from "@/lib/gift-voucher.functions";
 
-const title = "Redeem your gift voucher — Vibe Code Workshop";
-const description = "Enter your Vibe Code Workshop gift voucher code to book your seat at the next evening workshop in Zürich.";
+const HEAD_META = {
+  en: {
+    title: "Redeem your gift voucher — Vibe Code Workshop",
+    description: "Enter your Vibe Code Workshop gift voucher code to book your seat at the next evening workshop in Zürich.",
+  },
+  de: {
+    title: "Gutschein einlösen — Vibe Code Workshop",
+    description: "Gib deinen Gutscheincode für den Vibe Code Workshop ein und buche deinen Platz für den nächsten Abend-Workshop in Zürich.",
+  },
+} as const;
 
 export const Route = createFileRoute("/$lang/redeem")({
   validateSearch: (search: Record<string, unknown>): { code?: string } => {
     const code = search["code"];
     return typeof code === "string" && code.length <= 40 ? { code } : {};
   },
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: ({ params }) => {
+    const { title, description } = HEAD_META[params.lang === "de" ? "de" : "en"];
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
+      ],
+    };
+  },
   component: RedeemVoucher,
 });
 
@@ -47,11 +58,9 @@ function RedeemVoucher() {
     try {
       const result = await redeem({ data: { lang, code } });
       if (result.ok) return window.location.assign(result.url);
-      setError(result.reason === "busy"
-        ? "A booking with this code was just started. Please try again in a minute."
-        : "This code isn’t valid or has already been used. Check the spelling and try again.");
+      setError(t(result.reason === "busy" ? "redeem.busyError" : "redeem.invalidError"));
     } catch {
-      setError("We couldn’t start your booking. Please try again.");
+      setError(t("redeem.genericError"));
     }
     setBusy(false);
   };
@@ -62,24 +71,26 @@ function RedeemVoucher() {
       <main className="px-4 pb-12 pt-24 sm:px-8 sm:pb-16 sm:pt-28">
       <div className="mx-auto max-w-xl">
         <section className="gift-voucher mt-10 rounded-3xl border border-festive-gold/50 p-7 shadow-lg sm:p-10">
-          <p className="flex items-center gap-2 text-sm font-semibold text-festive-berry"><Gift className="size-4 shrink-0" /> Gift voucher</p>
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Redeem your voucher</h1>
-          <p className="mt-3 text-muted-foreground">Enter the code from your gift card to book your seat at the next evening workshop. Your voucher covers the full ticket — there is nothing to pay.</p>
+          <p className="flex items-center gap-2 text-sm font-semibold text-festive-berry"><Gift className="size-4 shrink-0" /> {t("redeem.eyebrow")}</p>
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">{t("redeem.title")}</h1>
+          <p className="mt-3 text-muted-foreground">{t("redeem.description")}</p>
           <div className="mt-6 space-y-2 rounded-2xl border border-border bg-card p-4 text-sm">
             <p className="flex items-center gap-3"><CalendarDays className="size-4 shrink-0 text-primary" /> {t("hero.masterclass.date")}</p>
             <p className="flex items-center gap-3"><MapPin className="size-4 shrink-0 text-primary" /> {t("hero.masterclass.location")}</p>
           </div>
           <form onSubmit={(event) => void submit(event)} className="mt-6">
-            <label htmlFor="voucher-code" className="mb-2 block text-sm font-medium">Voucher code</label>
+            <label htmlFor="voucher-code" className="mb-2 block text-sm font-medium">{t("redeem.codeLabel")}</label>
             <Input id="voucher-code" required maxLength={40} autoComplete="off" autoCapitalize="characters" spellCheck={false}
               placeholder="VCW-XXXX-XXXX-XXXX" className="font-mono uppercase tracking-wider" value={code}
               onChange={(event) => setCode(event.target.value)} />
             {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
             <Button type="submit" className="mt-5 w-full" disabled={!hydrated || busy}>
-              {busy ? <Loader2 className="animate-spin" /> : <Ticket />} Book my evening workshop
+              {busy ? <Loader2 className="animate-spin" /> : <Ticket />} {t("redeem.submit")}
             </Button>
           </form>
-          <p className="mt-5 text-xs leading-relaxed text-muted-foreground">Prefer a later date? Email <a className="text-primary underline" href="mailto:reto@58rocks.com?subject=Redeem%20workshop%20gift%20voucher">reto@58rocks.com</a> and we’ll book you into the workshop of your choice.</p>
+          <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
+            {t("redeem.laterDatePrefix")} <a className="text-primary underline" href={`mailto:reto@58rocks.com?subject=${encodeURIComponent(t("redeem.emailSubject"))}`}>reto@58rocks.com</a> {t("redeem.laterDateSuffix")}
+          </p>
         </section>
       </div>
       </main>
