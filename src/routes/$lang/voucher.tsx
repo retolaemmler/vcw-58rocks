@@ -129,7 +129,7 @@ function ChristmasVoucher() {
           <p data-testid="voucher-message" className="whitespace-pre-wrap break-words text-lg italic">{message}</p>
 
           <div className="mt-8 space-y-3 text-sm">
-            <p className="flex items-center gap-3"><CalendarDays className="size-4 shrink-0 text-primary" /> Valid for any upcoming Vibe Code Workshop</p>
+            <p className="flex items-center gap-3"><CalendarDays className="size-4 shrink-0 text-primary" /> Valid for any upcoming evening Vibe Code Workshop</p>
             <p className="text-muted-foreground">Your choice of date — no need to decide now.</p>
           </div>
           <div className="mt-6 rounded-2xl border border-dashed border-festive-gold bg-festive-paper p-4">
