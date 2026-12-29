@@ -92,7 +92,6 @@ const en = {
     titlePre: "",
     titleHighlight: "Workshop Schedule",
     titlePost: " in a Nutshell",
-    morning: "🌙 Evening",
     afternoon: "🌙 Wrap-up",
     teamMorning: "☀️ Morning",
     teamAfternoon: "🌙 Afternoon",

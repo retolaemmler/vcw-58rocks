@@ -88,11 +88,6 @@ const AgendaSection = ({ activeTab = "you" }: AgendaSectionProps) => {
           </div>
         ) : (
           <div className="max-w-2xl mx-auto border-t border-border/70">
-            {t("agenda.morning") && (
-              <h3 className="font-display font-bold text-xl mb-6 text-center">
-                {t("agenda.morning")}
-              </h3>
-            )}
             <div>
               {eveningKeys.map((item, i) => (
                 <AgendaItem

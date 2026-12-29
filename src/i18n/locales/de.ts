@@ -92,7 +92,6 @@ const de = {
     titlePre: "Der ",
     titleHighlight: "Workshop-Ablauf",
     titlePost: " in Kürze",
-    morning: "",
     afternoon: "",
     teamMorning: "☀️ Vormittag",
     teamAfternoon: "🌙 Nachmittag",
