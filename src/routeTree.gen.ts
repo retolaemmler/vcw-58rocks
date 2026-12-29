@@ -40,6 +40,7 @@ import { Route as LangVoucherRouteImport } from './routes/$lang/voucher'
 import { Route as LangZfRouteImport } from './routes/$lang/zf'
 import { Route as LangZugerbergFeedbackRouteImport } from './routes/$lang/zugerberg-feedback'
 import { Route as LangZugerbergPrepRouteImport } from './routes/$lang/zugerberg-prep'
+import { Route as ApiTicketCheckoutRouteImport } from './routes/api/ticket-checkout'
 import { Route as LangEdition1ParticipantsRouteImport } from './routes/$lang/edition1/participants'
 import { Route as LangEdition2ParticipantsRouteImport } from './routes/$lang/edition2/participants'
 import { Route as LangEdition2SlidesRouteImport } from './routes/$lang/edition2/slides'
@@ -201,6 +202,11 @@ const LangZugerbergPrepRoute = LangZugerbergPrepRouteImport.update({
   path: '/zugerberg-prep',
   getParentRoute: () => LangRoute,
 } as any)
+const ApiTicketCheckoutRoute = ApiTicketCheckoutRouteImport.update({
+  id: '/api/ticket-checkout',
+  path: '/api/ticket-checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LangEdition1ParticipantsRoute =
   LangEdition1ParticipantsRouteImport.update({
     id: '/edition1/participants',
@@ -255,6 +261,7 @@ export interface FileRoutesByFullPath {
   '/$lang/zf': typeof LangZfRoute
   '/$lang/zugerberg-feedback': typeof LangZugerbergFeedbackRoute
   '/$lang/zugerberg-prep': typeof LangZugerbergPrepRoute
+  '/api/ticket-checkout': typeof ApiTicketCheckoutRoute
   '/$lang/': typeof LangIndexRoute
   '/$lang/edition1/participants': typeof LangEdition1ParticipantsRoute
   '/$lang/edition2/participants': typeof LangEdition2ParticipantsRoute
@@ -291,6 +298,7 @@ export interface FileRoutesByTo {
   '/$lang/zf': typeof LangZfRoute
   '/$lang/zugerberg-feedback': typeof LangZugerbergFeedbackRoute
   '/$lang/zugerberg-prep': typeof LangZugerbergPrepRoute
+  '/api/ticket-checkout': typeof ApiTicketCheckoutRoute
   '/$lang': typeof LangIndexRoute
   '/$lang/edition1/participants': typeof LangEdition1ParticipantsRoute
   '/$lang/edition2/participants': typeof LangEdition2ParticipantsRoute
@@ -329,6 +337,7 @@ export interface FileRoutesById {
   '/$lang/zf': typeof LangZfRoute
   '/$lang/zugerberg-feedback': typeof LangZugerbergFeedbackRoute
   '/$lang/zugerberg-prep': typeof LangZugerbergPrepRoute
+  '/api/ticket-checkout': typeof ApiTicketCheckoutRoute
   '/$lang/': typeof LangIndexRoute
   '/$lang/edition1/participants': typeof LangEdition1ParticipantsRoute
   '/$lang/edition2/participants': typeof LangEdition2ParticipantsRoute
@@ -368,6 +377,7 @@ export interface FileRouteTypes {
     | '/$lang/zf'
     | '/$lang/zugerberg-feedback'
     | '/$lang/zugerberg-prep'
+    | '/api/ticket-checkout'
     | '/$lang/'
     | '/$lang/edition1/participants'
     | '/$lang/edition2/participants'
@@ -404,6 +414,7 @@ export interface FileRouteTypes {
     | '/$lang/zf'
     | '/$lang/zugerberg-feedback'
     | '/$lang/zugerberg-prep'
+    | '/api/ticket-checkout'
     | '/$lang'
     | '/$lang/edition1/participants'
     | '/$lang/edition2/participants'
@@ -441,6 +452,7 @@ export interface FileRouteTypes {
     | '/$lang/zf'
     | '/$lang/zugerberg-feedback'
     | '/$lang/zugerberg-prep'
+    | '/api/ticket-checkout'
     | '/$lang/'
     | '/$lang/edition1/participants'
     | '/$lang/edition2/participants'
@@ -453,6 +465,7 @@ export interface RootRouteChildren {
   LangRoute: typeof LangRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SlidesRoute: typeof SlidesRoute
+  ApiTicketCheckoutRoute: typeof ApiTicketCheckoutRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -674,6 +687,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangZugerbergPrepRouteImport
       parentRoute: typeof LangRoute
     }
+    '/api/ticket-checkout': {
+      id: '/api/ticket-checkout'
+      path: '/api/ticket-checkout'
+      fullPath: '/api/ticket-checkout'
+      preLoaderRoute: typeof ApiTicketCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$lang/edition1/participants': {
       id: '/$lang/edition1/participants'
       path: '/edition1/participants'
@@ -780,6 +800,7 @@ const rootRouteChildren: RootRouteChildren = {
   LangRoute: LangRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SlidesRoute: SlidesRoute,
+  ApiTicketCheckoutRoute: ApiTicketCheckoutRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
