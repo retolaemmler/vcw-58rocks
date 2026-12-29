@@ -97,7 +97,7 @@ const en = {
     teamAfternoon: "🌙 Afternoon",
     items: {
       welcome: { title: "Welcome & Intro", description: "Kickoff, introductions, and overview of the evening ahead." },
-      session1: { title: "Workshop Session", description: "Hands-on app building in small teams with expert guidance." },
+      session1: { title: "Workshop Session", description: "Hands-on app building with expert guidance." },
       lunch: { title: "🍕 Lunch Break", description: "Recharge with pizza and connect with fellow participants." },
       nextLevel: { title: "Next Level Vibe Coding", description: "APIs, backend integration, and advanced techniques." },
       session2: { title: "Workshop Session #2", description: "Continue building — push your app to the next level." },
@@ -106,7 +106,7 @@ const en = {
       qa: { title: "Q&A + 🍺 Beer", description: "Open discussion, networking, and a well-deserved drink." },
       team: {
         welcome: { title: "Welcome & Intro", description: "Kickoff, introductions, and overview of the day ahead." },
-        session1: { title: "Workshop Session #1", description: "Hands-on app building in small teams with expert guidance." },
+        session1: { title: "Workshop Session #1", description: "Hands-on app building with expert guidance." },
         lunch: { title: "🍕 Lunch Break", description: "Recharge with pizza and connect with fellow participants." },
         nextLevel: { title: "Next Level Vibe Coding", description: "APIs, backend integration, and advanced techniques." },
         session2: { title: "Workshop Session #2", description: "Continue building — push your app to the next level." },
