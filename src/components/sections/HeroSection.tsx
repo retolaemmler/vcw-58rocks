@@ -26,7 +26,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
 
   return (
     <section className="relative px-4 sm:px-6 pt-28 pb-14 sm:pt-32 sm:pb-20 bg-background border-b border-border/60">
-      <div className="relative z-10 max-w-6xl mx-auto grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-16 items-start">
+      <div className="relative z-10 max-w-6xl mx-auto grid gap-10 items-start">
         <div className="min-w-0 text-center lg:text-left">
         <img src={expertBadge.url} alt="Lovable Expert 2026" className="h-10 sm:h-12 w-auto mx-auto lg:mx-0 mb-6" />
         <h1 className="font-display text-4xl sm:text-5xl xl:text-6xl font-semibold tracking-[-0.045em] leading-[1.08] mb-5 text-foreground">
@@ -46,7 +46,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
           <img src={coachesTeamImg.url} alt="Reto Lämmler and Remy Blaettler at a Vibe Code Workshop" width={1200} height={750} fetchPriority="high" className="w-full aspect-[16/9] object-cover object-[center_30%]" />
         </div>
         </div>
-        <div className="min-w-0 lg:pt-3">
+        <div className="min-w-0">
         {/* Tabs */}
         <div className="grid w-full grid-cols-[1fr_1.6fr_2.6fr] gap-1 p-1 rounded-xl bg-muted/70 border border-border/70 mb-4">
           <button
