@@ -21,6 +21,7 @@ const HEAD_META = {
 } as const;
 
 export const Route = createFileRoute("/$lang/redeem")({
+  staticData: { sitemap: false },
   validateSearch: (search: Record<string, unknown>): { code?: string } => {
     const code = search["code"];
     return typeof code === "string" && code.length <= 40 ? { code } : {};

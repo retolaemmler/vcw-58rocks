@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import Confirmation from "@/pages/Confirmation";
 
 export const Route = createFileRoute("/$lang/confirmation")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [
     { title: "Ticket confirmation | Vibe Code Workshop" },
     { name: "description", content: "Your Vibe Code Workshop ticket and payment confirmation." },

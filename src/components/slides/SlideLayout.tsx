@@ -17,7 +17,7 @@ export function ScaledSlide({ children }: { children: ReactNode }) {
 
 export function SlideLayout({ children, number, title, immersive = false }: { children: ReactNode; number: number; title: string; immersive?: boolean }) {
   return <article className={`workshop-slide ${immersive ? "workshop-slide-immersive" : ""}`} aria-label={`Slide ${number}: ${title}`}>
-    {!immersive && <header className="workshop-slide-header"><img src="/vcw-logo.png" alt="Vibe Code Workshop" /><span>Vibe Code Workshop</span><span className="ml-auto">11 November 2026 · Zürich</span></header>}
+    {!immersive && <header className="workshop-slide-header"><img src="/vcw-logo.png" alt="Vibe Code Workshop" /><span>Vibe Code Workshop</span><span className="ml-auto">27 January 2027 · Zürich</span></header>}
     {children}
     <footer className="workshop-slide-footer"><span>vibecodeworkshop.ch</span><span>{String(number).padStart(2, "0")} / 29</span></footer>
   </article>;
