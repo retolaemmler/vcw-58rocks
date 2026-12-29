@@ -2,6 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { sendTicketEmails, CALENDAR_BUCKET, CALENDAR_PATH } from "../_shared/ticket-emails.ts";
 import { sendTemplateEmail } from "../_shared/transactional-email-templates/send-email.ts";
 import { VOUCHER_KIND, dispatchVoucherEmails, issueVoucher, redeemVoucher, type VoucherStore } from "../_shared/gift-vouchers.ts";
+import { decodeOrderAttribution } from "../_shared/attribution.ts";
 
 const SITE_URL = "https://vibecodeworkshop.ch";
 
@@ -147,6 +148,7 @@ Deno.serve(async (req) => {
 
     // Edition 5 (27.1.27) is the default for any order without edition metadata
     const edition: string | null = metadata.edition ?? "2027-01-27";
+    const attribution = decodeOrderAttribution(session.client_reference_id);
 
     const backendUrl = Deno.env.get('SUPABASE_URL');
     const backendKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
@@ -202,6 +204,9 @@ Deno.serve(async (req) => {
       currency: session.currency ?? "chf",
       status: "completed",
       edition,
+      utm_source: attribution?.source ?? null,
+      utm_medium: attribution?.medium ?? null,
+      utm_campaign: attribution?.campaign ?? null,
     });
       if (dbError && dbError.code !== "23505") throw new Error(`Failed to save order: ${dbError.message}`);
     }

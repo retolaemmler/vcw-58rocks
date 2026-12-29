@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Ticket, Star, Users, Gift, Sparkles } from "lucide-react";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import { useLocation } from "@/lib/router-compat";
+import { buildTicketCheckoutUrl, readAttribution } from "@/lib/attribution";
 import {
   Dialog,
   DialogContent,
@@ -12,6 +14,8 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+
+const STRIPE_PAYMENT_LINK = "https://buy.stripe.com/aFa3cvg0tfW55qk5tCfIs0n";
 
 const tierDefs = [
   { key: "early", price: "299", highlight: true, soldOut: false },
@@ -23,6 +27,12 @@ const PricingSection = () => {
   const [open, setOpen] = useState(false);
   const { t } = useTranslation();
   const { lang = "en" } = useParams({ strict: false });
+  const location = useLocation();
+  const [checkoutUrl, setCheckoutUrl] = useState(STRIPE_PAYMENT_LINK);
+
+  useEffect(() => {
+    setCheckoutUrl(buildTicketCheckoutUrl(STRIPE_PAYMENT_LINK, readAttribution(location.search)));
+  }, [location.search]);
 
   return (
     <section id="pricing" className="py-20 px-4 bg-background">
@@ -84,7 +94,7 @@ const PricingSection = () => {
               size="lg"
               className="gradient-bg text-white font-semibold text-lg px-8 py-6 rounded-xl shadow-lg hover:shadow-xl transition-all hover:scale-105"
               asChild>
-              <a href="https://buy.stripe.com/aFa3cvg0tfW55qk5tCfIs0n">
+              <a href={checkoutUrl}>
                 <Sparkles className="w-5 h-5 mr-2" />
                 {t("pricing.cta")}
               </a>

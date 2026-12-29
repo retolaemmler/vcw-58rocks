@@ -1,10 +1,11 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import i18n from "@/i18n";
 import { Navigate, Outlet, useLocation, useParams } from "@/lib/router-compat";
 import Feedback from "@/pages/Feedback";
 import FeedbackDe from "@/pages/FeedbackDe";
 import MasterclassEveningFeedback from "@/pages/MasterclassEveningFeedback";
 import MasterclassEveningFeedbackDe from "@/pages/MasterclassEveningFeedbackDe";
+import { captureAttribution } from "@/lib/attribution";
 
 export const SUPPORTED_LANGS = ["en", "de"] as const;
 export type Lang = (typeof SUPPORTED_LANGS)[number];
@@ -35,6 +36,10 @@ export const LangLayout = () => {
   const { lang } = useParams<{ lang: string }>();
   const location = useLocation();
   const mounted = useRef(false);
+
+  useEffect(() => {
+    captureAttribution(location.search);
+  }, [location.search]);
 
   // First render (server render and hydration): set the language before children
   // render (resources are bundled, so this is synchronous) so server and client

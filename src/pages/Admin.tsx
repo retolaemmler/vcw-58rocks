@@ -53,6 +53,9 @@ interface Order {
   free_vcf_ticket: string;
   created_at: string;
   edition: string | null;
+  utm_source: string | null;
+  utm_medium: string | null;
+  utm_campaign: string | null;
 }
 
 type AuthState = "loading" | "unauthenticated" | "checking" | "authorized" | "denied";
@@ -296,6 +299,7 @@ const Admin = () => {
                           <TableHead>Company</TableHead>
                           <TableHead>Amount</TableHead>
                           <TableHead>VCF Ticket</TableHead>
+                          <TableHead>Source</TableHead>
                           <TableHead>Status</TableHead>
                         </TableRow>
                       </TableHeader>
@@ -316,6 +320,9 @@ const Admin = () => {
                                 {order.free_vcf_ticket}
                               </Badge>
                             </TableCell>
+                            <TableCell className="text-sm">
+                              {[order.utm_source, order.utm_medium, order.utm_campaign].filter(Boolean).join(" · ") || "—"}
+                            </TableCell>
                             <TableCell>
                               <Badge variant={order.status === "completed" ? "default" : "outline"}>
                                 {order.status}
@@ -325,7 +332,7 @@ const Admin = () => {
                         ))}
                         {filteredOrders.length === 0 && (
                           <TableRow>
-                            <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
+                            <TableCell colSpan={8} className="text-center text-muted-foreground py-8">
                               No orders yet.
                             </TableCell>
                           </TableRow>

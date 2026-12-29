@@ -212,6 +212,9 @@ export type Database = {
           status: string
           stripe_session_id: string
           tier: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
         }
         ComputedFields: never
         Insert: {
@@ -228,6 +231,9 @@ export type Database = {
           status?: string
           stripe_session_id: string
           tier?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
         }
         Update: {
           amount_total?: number
@@ -243,6 +249,9 @@ export type Database = {
           status?: string
           stripe_session_id?: string
           tier?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
         }
         Relationships: []
       }
