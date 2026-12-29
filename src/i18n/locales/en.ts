@@ -28,7 +28,7 @@ const en = {
     title: "Vibe Code Workshop",
     subtitle: "Build a Web App in One Evening",
     descriptionBefore: "From idea to working web app using ",
-    descriptionAfter: "\n — the platform that turns natural language into a functional app. No coding experience required.",
+    descriptionAfter: "\n. No coding experience required.",
     tabs: {
       you: "For you",
       company: "For your Team",
