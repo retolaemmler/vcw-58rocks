@@ -32,7 +32,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
           <span className="block gradient-text mt-2">{t("hero.subtitle")}</span>
         </h1>
 
-        <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-tight">
+        <p className="whitespace-pre-line text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-tight">
           {t("hero.descriptionBefore")}
           <a href="https://www.lovable.dev" target="_blank" rel="noopener noreferrer" className="inline-flex items-center align-middle">
             <img src={lovableLogo} alt="Lovable.dev" className="h-3 sm:h-4 inline-block" />
