@@ -34,9 +34,36 @@ export interface VoucherStore {
   findCodeBySession(sessionId: string): Promise<string | null>
   /** Returns false when a voucher for this payment already exists. */
   insert(row: VoucherPurchase & { code: string }): Promise<boolean>
-  /** Marks an unused voucher as used by this booking; false when it was not unused. */
+  /** Marks an unused, still valid voucher as used by this booking; false otherwise. */
   markRedeemed(code: string, sessionId: string): Promise<boolean>
   findRedeemedSession(code: string): Promise<string | null>
+  /** Switches off the voucher bought in this checkout; null when the checkout bought no voucher. */
+  revoke(purchaseSessionId: string, reason: VoucherReversalReason): Promise<RevokedVoucher | null>
+  /** Switches a voucher back on, only when it was switched off for a dispute. */
+  restoreAfterDispute(purchaseSessionId: string): Promise<boolean>
+}
+
+export type VoucherReversalReason = 'refund' | 'dispute'
+export interface RevokedVoucher { code: string; reservedSessionId: string | null; redeemedSessionId: string | null }
+export interface VoucherReversal { action: 'revoke' | 'restore'; reason: VoucherReversalReason; paymentIntentId: string }
+
+/** Reads a Stripe event: money for a payment went back (refund or bank dispute), or a dispute was won. */
+// deno-lint-ignore no-explicit-any
+export function voucherReversalFromEvent(event: { type?: string; data?: { object?: any } }): VoucherReversal | null {
+  const object = event.data?.object
+  const intent = typeof object?.payment_intent === 'string' ? object.payment_intent : object?.payment_intent?.id
+  if (typeof intent !== 'string' || !intent) return null
+  if (event.type === 'charge.refunded') return { action: 'revoke', reason: 'refund', paymentIntentId: intent }
+  if (event.type === 'charge.dispute.created') return { action: 'revoke', reason: 'dispute', paymentIntentId: intent }
+  if (event.type === 'charge.dispute.closed' && object.status === 'won') return { action: 'restore', reason: 'dispute', paymentIntentId: intent }
+  return null
+}
+
+/** A voucher whose payment went back can no longer book a seat; a won dispute makes it valid again. */
+export async function applyVoucherReversal(store: VoucherStore, purchaseSessionId: string, reversal: Pick<VoucherReversal, 'action' | 'reason'>) {
+  if (reversal.action === 'restore') return (await store.restoreAfterDispute(purchaseSessionId)) ? { restored: true as const } : null
+  const voucher = await store.revoke(purchaseSessionId, reversal.reason)
+  return voucher ? { restored: false as const, ...voucher } : null
 }
 
 /** One voucher per paid checkout, however often Stripe repeats the event. */

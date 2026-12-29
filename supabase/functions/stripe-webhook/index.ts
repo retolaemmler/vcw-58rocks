@@ -1,7 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { sendTicketEmails, CALENDAR_BUCKET, CALENDAR_PATH } from "../_shared/ticket-emails.ts";
 import { sendTemplateEmail } from "../_shared/transactional-email-templates/send-email.ts";
-import { VOUCHER_KIND, dispatchVoucherEmails, issueVoucher, redeemVoucher, type VoucherStore } from "../_shared/gift-vouchers.ts";
+import { VOUCHER_KIND, applyVoucherReversal, dispatchVoucherEmails, issueVoucher, redeemVoucher, voucherReversalFromEvent, type VoucherStore } from "../_shared/gift-vouchers.ts";
 import { decodeOrderAttribution } from "../_shared/attribution.ts";
 
 const SITE_URL = "https://vibecodeworkshop.ch";
@@ -25,7 +25,7 @@ function voucherStore(supabase: any): VoucherStore {
     async markRedeemed(code, sessionId) {
       const { data, error } = await supabase.from("gift_vouchers")
         .update({ redeemed_at: new Date().toISOString(), redeemed_session_id: sessionId })
-        .eq("code", code).is("redeemed_at", null).select("id");
+        .eq("code", code).is("redeemed_at", null).is("revoked_at", null).select("id");
       if (error) throw new Error(`Failed to redeem voucher: ${error.message}`);
       return (data?.length ?? 0) > 0;
     },
@@ -34,7 +34,55 @@ function voucherStore(supabase: any): VoucherStore {
       if (error) throw new Error(`Failed to read voucher: ${error.message}`);
       return data?.redeemed_session_id ?? null;
     },
+    async revoke(purchaseSessionId, reason) {
+      const { error } = await supabase.from("gift_vouchers")
+        .update({ revoked_at: new Date().toISOString(), revoked_reason: reason })
+        .eq("stripe_session_id", purchaseSessionId).is("revoked_at", null);
+      if (error) throw new Error(`Failed to revoke voucher: ${error.message}`);
+      const { data, error: readError } = await supabase.from("gift_vouchers")
+        .select("code, reserved_session_id, redeemed_session_id").eq("stripe_session_id", purchaseSessionId).maybeSingle();
+      if (readError) throw new Error(`Failed to read voucher: ${readError.message}`);
+      return data ? { code: data.code, reservedSessionId: data.reserved_session_id ?? null, redeemedSessionId: data.redeemed_session_id ?? null } : null;
+    },
+    async restoreAfterDispute(purchaseSessionId) {
+      const { data, error } = await supabase.from("gift_vouchers")
+        .update({ revoked_at: null, revoked_reason: null })
+        .eq("stripe_session_id", purchaseSessionId).eq("revoked_reason", "dispute").select("id");
+      if (error) throw new Error(`Failed to restore voucher: ${error.message}`);
+      return (data?.length ?? 0) > 0;
+    },
   };
+}
+
+// A refund or bank dispute names the payment, not the checkout: look up the checkout it belongs to.
+async function stripeRequest(path: string, method: "GET" | "POST" = "GET") {
+  const key = Deno.env.get("STRIPE_SECRET_KEY");
+  if (!key) throw new Error("STRIPE_SECRET_KEY is not configured");
+  return await fetch(`https://api.stripe.com/v1/${path}`, { method, headers: { Authorization: `Bearer ${key}` } });
+}
+
+// deno-lint-ignore no-explicit-any
+async function handlePaymentReversal(event: any) {
+  const reversal = voucherReversalFromEvent(event);
+  if (!reversal) return;
+  const res = await stripeRequest(`checkout/sessions?payment_intent=${encodeURIComponent(reversal.paymentIntentId)}&limit=1`);
+  if (!res.ok) throw new Error(`Failed to look up checkout for reversed payment: ${res.status}`);
+  const sessionId = (await res.json()).data?.[0]?.id;
+  if (typeof sessionId !== "string") return; // not a checkout payment
+  const backendUrl = Deno.env.get("SUPABASE_URL");
+  const backendKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!backendUrl || !backendKey) throw new Error("Server configuration error");
+  const result = await applyVoucherReversal(voucherStore(createClient(backendUrl, backendKey)), sessionId, reversal);
+  if (!result) return; // payment of another app, or not a voucher
+  if (result.restored) return console.log("Gift voucher valid again after won dispute:", sessionId);
+  console.log("Gift voucher switched off:", reversal.reason, sessionId);
+  if (result.redeemedSessionId) {
+    console.error("Reversed voucher payment was already used for booking:", result.redeemedSessionId);
+  } else if (result.reservedSessionId) {
+    // Close a booking that was still open with this code.
+    const expired = await stripeRequest(`checkout/sessions/${result.reservedSessionId}/expire`, "POST");
+    if (!expired.ok) console.log("Open voucher booking was not closed (already finished or expired):", expired.status);
+  }
 }
 
 const corsHeaders = {
@@ -119,6 +167,15 @@ Deno.serve(async (req) => {
   console.log("Received Stripe event:", event.type);
 
   if (event.type !== "checkout.session.completed") {
+    try {
+      await handlePaymentReversal(event);
+    } catch (e) {
+      console.error("Payment reversal handler error:", e);
+      return new Response(JSON.stringify({ error: "Handler error" }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
     return new Response(JSON.stringify({ received: true }), {
       status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" },

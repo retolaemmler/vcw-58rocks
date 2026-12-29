@@ -1,27 +1,39 @@
 import { describe, it, expect, vi } from 'vitest'
 import {
-  dispatchVoucherEmails, generateVoucherCode, issueVoucher, normalizeVoucherCode, redeemVoucher,
+  applyVoucherReversal, dispatchVoucherEmails, generateVoucherCode, issueVoucher, normalizeVoucherCode, redeemVoucher, voucherReversalFromEvent,
   VOUCHER_PRICE_CHF, type VoucherStore,
 } from '../../supabase/functions/_shared/gift-vouchers'
 
 vi.mock('@/integrations/supabase/client.server', () => ({ supabaseAdmin: {} }))
 
 function memoryStore() {
-  const rows: { code: string; sessionId: string; redeemedBy: string | null }[] = []
+  const rows: { code: string; sessionId: string; redeemedBy: string | null; revoked: string | null }[] = []
   const store: VoucherStore = {
     findCodeBySession: async (sessionId) => rows.find((row) => row.sessionId === sessionId)?.code ?? null,
     insert: async (row) => {
       if (rows.some((existing) => existing.sessionId === row.sessionId)) return false
-      rows.push({ code: row.code, sessionId: row.sessionId, redeemedBy: null })
+      rows.push({ code: row.code, sessionId: row.sessionId, redeemedBy: null, revoked: null })
       return true
     },
     markRedeemed: async (code, sessionId) => {
-      const row = rows.find((existing) => existing.code === code && !existing.redeemedBy)
+      const row = rows.find((existing) => existing.code === code && !existing.redeemedBy && !existing.revoked)
       if (!row) return false
       row.redeemedBy = sessionId
       return true
     },
     findRedeemedSession: async (code) => rows.find((row) => row.code === code)?.redeemedBy ?? null,
+    revoke: async (sessionId, reason) => {
+      const row = rows.find((existing) => existing.sessionId === sessionId)
+      if (!row) return null
+      row.revoked ??= reason
+      return { code: row.code, reservedSessionId: null, redeemedSessionId: row.redeemedBy }
+    },
+    restoreAfterDispute: async (sessionId) => {
+      const row = rows.find((existing) => existing.sessionId === sessionId && existing.revoked === 'dispute')
+      if (!row) return false
+      row.revoked = null
+      return true
+    },
   }
   return { rows, store }
 }
@@ -67,6 +79,28 @@ describe('gift voucher', () => {
     expect(await redeemVoucher(store, code, 'cs_live_booking_1')).toBe(true) // repeated event, same booking
     expect(await redeemVoucher(store, code, 'cs_live_booking_2')).toBe(false)
     expect(await redeemVoucher(store, 'VCW-ZZZZ-ZZZZ-ZZZZ', 'cs_live_booking_3')).toBe(false)
+  })
+  it('cannot book a seat once its payment was refunded or disputed, and works again only after a won dispute', async () => {
+    const charge = (type: string, extra = {}) => voucherReversalFromEvent({ type, data: { object: { payment_intent: 'pi_1', ...extra } } })
+    expect(charge('charge.refunded')).toEqual({ action: 'revoke', reason: 'refund', paymentIntentId: 'pi_1' })
+    expect(charge('charge.dispute.created')).toEqual({ action: 'revoke', reason: 'dispute', paymentIntentId: 'pi_1' })
+    expect(charge('charge.dispute.closed', { status: 'won' })?.action).toBe('restore')
+    expect(charge('charge.dispute.closed', { status: 'lost' })).toBeNull()
+    expect(charge('charge.succeeded')).toBeNull()
+
+    const { store } = memoryStore()
+    const code = await issueVoucher(store, purchase)
+    expect(await applyVoucherReversal(store, 'cs_live_other_app', { action: 'revoke', reason: 'refund' })).toBeNull()
+    await applyVoucherReversal(store, purchase.sessionId, { action: 'revoke', reason: 'dispute' })
+    expect(await redeemVoucher(store, code, 'cs_live_booking_1')).toBe(false)
+    await applyVoucherReversal(store, purchase.sessionId, { action: 'restore', reason: 'dispute' })
+    expect(await redeemVoucher(store, code, 'cs_live_booking_1')).toBe(true)
+
+    const refunded = memoryStore()
+    const refundedCode = await issueVoucher(refunded.store, purchase)
+    await applyVoucherReversal(refunded.store, purchase.sessionId, { action: 'revoke', reason: 'refund' })
+    expect(await applyVoucherReversal(refunded.store, purchase.sessionId, { action: 'restore', reason: 'dispute' })).toBeNull()
+    expect(await redeemVoucher(refunded.store, refundedCode, 'cs_live_booking_1')).toBe(false)
   })
   it('books a single fully covered seat that no other code can change', async () => {
     const { redemptionCheckoutParams, voucherCheckoutParams, VOUCHER_COUPON_ID, TICKET_PRICE_ID } = await import('@/lib/gift-voucher.server')

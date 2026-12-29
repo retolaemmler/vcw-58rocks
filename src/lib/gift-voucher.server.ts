@@ -96,10 +96,11 @@ export async function readVoucherForSession(sessionId: string): Promise<VoucherS
   const session = await stripe(`checkout/sessions/${sessionId}`);
   if (!session || session.payment_status !== "paid" || session.metadata?.["app"] !== APP_TAG ||
     session.metadata?.["kind"] !== VOUCHER_KIND) return { status: "invalid" };
-  const { data, error } = await supabaseAdmin.from("gift_vouchers").select("code")
+  const { data, error } = await supabaseAdmin.from("gift_vouchers").select("code, revoked_at")
     .eq("stripe_session_id", session.id).maybeSingle();
   if (error) throw new Error("Could not load the voucher");
   if (!data) return { status: "pending" };
+  if (data.revoked_at) return { status: "invalid" }; // payment was refunded or disputed
   const text = (field: keyof GiftCardText) => session.metadata?.[CARD_FIELDS[field][0]] ?? "";
   return { status: "ready", code: data.code, card: { recipient: text("recipient"), sender: text("sender"), message: text("message") } };
 }
@@ -111,9 +112,10 @@ export async function startRedemption(origin: string, lang: Lang, rawCode: strin
   if (!code) return { ok: false, reason: "invalid" };
 
   const { data: voucher, error } = await supabaseAdmin.from("gift_vouchers")
-    .select("id, reserved_at, reserved_session_id, redeemed_at").eq("code", code).maybeSingle();
+    .select("id, reserved_at, reserved_session_id, redeemed_at, revoked_at").eq("code", code).maybeSingle();
   if (error) throw new Error("Could not check the voucher");
-  if (!voucher || voucher.redeemed_at) return { ok: false, reason: "invalid" };
+  // A voucher whose payment was refunded or disputed can no longer book a seat.
+  if (!voucher || voucher.redeemed_at || voucher.revoked_at) return { ok: false, reason: "invalid" };
 
   // Continue a booking that was started with this code instead of opening a second one.
   if (voucher.reserved_session_id) {
@@ -126,7 +128,7 @@ export async function startRedemption(origin: string, lang: Lang, rawCode: strin
 
   // Claim the voucher only if nobody else claimed it since we read it.
   const claim = supabaseAdmin.from("gift_vouchers").update({ reserved_at: new Date().toISOString() })
-    .eq("id", voucher.id).is("redeemed_at", null);
+    .eq("id", voucher.id).is("redeemed_at", null).is("revoked_at", null);
   const { data: claimed, error: claimError } = await (voucher.reserved_at
     ? claim.eq("reserved_at", voucher.reserved_at) : claim.is("reserved_at", null)).select("id");
   if (claimError) throw new Error("Could not check the voucher");

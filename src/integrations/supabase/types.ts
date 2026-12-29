@@ -136,6 +136,8 @@ export type Database = {
           redeemed_session_id: string | null
           reserved_at: string | null
           reserved_session_id: string | null
+          revoked_at: string | null
+          revoked_reason: string | null
           stripe_session_id: string
         }
         ComputedFields: never
@@ -151,6 +153,8 @@ export type Database = {
           redeemed_session_id?: string | null
           reserved_at?: string | null
           reserved_session_id?: string | null
+          revoked_at?: string | null
+          revoked_reason?: string | null
           stripe_session_id: string
         }
         Update: {
@@ -165,6 +169,8 @@ export type Database = {
           redeemed_session_id?: string | null
           reserved_at?: string | null
           reserved_session_id?: string | null
+          revoked_at?: string | null
+          revoked_reason?: string | null
           stripe_session_id?: string
         }
         Relationships: []
