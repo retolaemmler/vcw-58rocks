@@ -91,13 +91,13 @@ const testimonials: Testimonial[] = [
 const TestimonialsSection = () => {
   const { t } = useTranslation();
   return (
-    <section id="testimonials" className="py-20 px-4 bg-section-alt scroll-mt-24">
+    <section id="testimonials" className="py-14 sm:py-16 px-4 sm:px-6 bg-section-alt scroll-mt-24">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <p className="text-sm font-medium text-primary uppercase tracking-widest mb-3">
             {t("testimonials.eyebrow")}
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold mb-4">
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight mb-4">
             {t("testimonials.title")}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -109,7 +109,7 @@ const TestimonialsSection = () => {
           {testimonials.map((t) => (
             <article
               key={t.slug}
-              className="group relative bg-background border border-border rounded-2xl p-6 shadow-xs hover:shadow-md transition-shadow"
+              className="group relative bg-background border border-border rounded-2xl p-6 shadow-xs transition-colors"
             >
               <Quote className="w-7 h-7 text-primary/30 mb-3" />
               <p className="text-foreground leading-relaxed mb-5">

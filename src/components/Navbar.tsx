@@ -89,33 +89,33 @@ const Navbar = ({ activeTab, solid = false }: NavbarProps) => {
         solid
           ? "bg-background border-b border-border/50"
           : scrolled
-            ? "bg-background/90 backdrop-blur-md shadow-xs border-b border-border/50"
-            : "bg-transparent"
+            ? "bg-background/90 backdrop-blur-md border-b border-border/50"
+            : "bg-background/95 border-b border-border/60"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <button onClick={() => {
           const isHome = /^\/(en|de)\/?$/.test(location.pathname) || location.pathname === "/";
           if (!isHome) navigate(`/${i18n.language || "en"}`);
           else window.scrollTo({ top: 0, behavior: "smooth" });
         }} className="flex items-center shrink-0">
-          <img src={logo} alt="Logo" className="h-12 w-12 shrink-0" />
+          <img src={logo} alt="Logo" className="h-10 w-10 shrink-0" />
         </button>
 
         {/* Desktop */}
-        <div className="hidden lg:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-5">
           {navLinks.map((link) => (
             <button
               key={link.id}
               onClick={() => handleNav(link)}
-              className="text-sm font-medium transition-colors text-muted-foreground hover:text-foreground"
+              className="text-[13px] font-medium transition-colors text-muted-foreground hover:text-foreground"
             >
               {link.label}
             </button>
           ))}
           <button
             onClick={() => navigate(`/${i18n.language || "en"}/admin`)}
-            className="text-sm font-medium transition-colors text-muted-foreground hover:text-foreground"
+            className="text-[13px] font-medium transition-colors text-muted-foreground hover:text-foreground"
           >
             {t("nav.internal")}
           </button>

@@ -35,10 +35,10 @@ const PricingSection = () => {
   }, [location.search]);
 
   return (
-    <section id="pricing" className="py-20 px-4 bg-background">
+    <section id="pricing" className="py-14 sm:py-16 px-4 sm:px-6 bg-section-alt border-t border-border/60">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="font-display text-3xl sm:text-4xl font-bold mb-4">
-          <span className="gradient-text">{t("pricing.titleHighlight")}</span>{t("pricing.titlePost")}
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight mb-4">
+          <span className="text-primary">{t("pricing.titleHighlight")}</span>{t("pricing.titlePost")}
         </h2>
         <p className="text-muted-foreground mb-12">
           {t("pricing.intro")} <span className="font-semibold text-foreground">CHF 399</span>
@@ -52,8 +52,8 @@ const PricingSection = () => {
             tier.soldOut
             ? "bg-muted/50 border-border/30 opacity-60"
             : tier.highlight
-            ? "gradient-bg text-white border-transparent shadow-lg hover:shadow-md hover:-translate-y-1"
-            : "bg-card border-border/50 hover:shadow-md hover:-translate-y-1"}`
+            ? "bg-foreground text-background border-foreground"
+            : "bg-card border-border/70"}`
             }>
 
               {tier.soldOut &&
@@ -65,7 +65,7 @@ const PricingSection = () => {
             }
               {tier.highlight &&
             <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <Badge className="bg-white text-foreground shadow-md border-0 px-3">
+                  <Badge className="bg-primary text-primary-foreground border-0 px-3">
                     <Star className="w-3 h-3 mr-1" /> {t("pricing.bestDeal")}
                   </Badge>
                 </div>
@@ -73,13 +73,13 @@ const PricingSection = () => {
               <h3 className={`font-display font-semibold text-lg mb-1 ${tier.soldOut ? "line-through" : ""}`}>
                 {t(`pricing.tiers.${tier.key}.name`)}
               </h3>
-              <p className={`text-sm mb-4 ${tier.soldOut ? "line-through text-muted-foreground" : tier.highlight ? "text-white/80" : "text-muted-foreground"}`}>
+              <p className={`text-sm mb-4 ${tier.soldOut ? "line-through text-muted-foreground" : tier.highlight ? "text-background/80" : "text-muted-foreground"}`}>
                 {t(`pricing.tiers.${tier.key}.discount`)}
               </p>
               <p className={`font-display text-4xl font-bold mb-1 ${tier.soldOut ? "line-through" : ""}`}>
                 CHF {tier.price}
               </p>
-              <p className={`text-xs ${tier.soldOut ? "text-muted-foreground" : tier.highlight ? "text-white/70" : "text-muted-foreground"}`}>
+              <p className={`text-xs ${tier.soldOut ? "text-muted-foreground" : tier.highlight ? "text-background/70" : "text-muted-foreground"}`}>
                 {t("pricing.perPerson")}
               </p>
             </div>
@@ -92,7 +92,7 @@ const PricingSection = () => {
           <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
             <Button
               size="lg"
-              className="gradient-bg text-white font-semibold text-lg px-8 py-6 rounded-xl shadow-lg hover:shadow-xl transition-all hover:scale-105"
+              className="font-medium text-base px-8 py-5 rounded-xl"
               asChild>
               <a href={checkoutUrl} onClick={() => {
                 // Keepalive sends the click even while the browser leaves for

@@ -46,3 +46,7 @@
 - [x] Issue a one-time voucher code after payment, show it on the printable card and email it.
 - [x] Let recipients redeem the code for one evening workshop seat when booking.
 - [ ] Verify with a real purchase and redemption (needs a live card payment by the owner).
+
+# Modern Slim Refresh draft
+- [x] Refresh homepage and shared header/footer without changing payment or survey logic.
+- [x] Verify English/German offers and desktop/mobile layout.

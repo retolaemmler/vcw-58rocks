@@ -4,7 +4,6 @@ import { Linkedin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import retoImg from "@/assets/Reto.jpeg";
 import remyImg from "@/assets/Remy.jpeg";
-import coachesTeamImg from "@/assets/coaches-duo-2.png.asset.json";
 
 const coaches = [
   { name: "Reto Lämmler", roleKey: "reto", initials: "RL", image: retoImg, linkedin: "https://www.linkedin.com/in/rlaemmler/", ambassador: true },
@@ -14,31 +13,22 @@ const coaches = [
 const HostsSection = () => {
   const { t } = useTranslation();
   return (
-    <section id="coaches" className="py-20 px-4 bg-section-alt">
+    <section id="coaches" className="py-14 sm:py-16 px-4 sm:px-6 bg-section-alt">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="font-display text-3xl sm:text-4xl font-bold mb-4">
-          {t("coaches.titlePre")}<span className="gradient-text">{t("coaches.titleHighlight")}</span>
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight mb-4">
+          {t("coaches.titlePre")}<span className="text-primary">{t("coaches.titleHighlight")}</span>
         </h2>
-        <p className="text-muted-foreground mb-12">{t("coaches.intro")}</p>
+        <p className="text-muted-foreground mb-8">{t("coaches.intro")}</p>
 
-        <div className="max-w-5xl mx-auto mb-12 rounded-2xl overflow-hidden shadow-md border border-border/50">
-          <img
-            src={coachesTeamImg.url}
-            alt="Reto Lämmler and Remy Blaettler at a Vibe Code Workshop"
-            loading="lazy"
-            className="w-full aspect-[16/10] object-cover object-[center_30%]"
-          />
-        </div>
-
-        <div className="grid sm:grid-cols-2 gap-8 max-w-2xl mx-auto">
+        <div className="grid sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
           {coaches.map((host) => (
             <div
               key={host.name}
-              className="bg-card rounded-xl p-8 border border-border/50 shadow-xs hover:shadow-md transition-all hover:-translate-y-1"
+              className="bg-card rounded-2xl p-6 border border-border/70"
             >
-              <Avatar className="w-20 h-20 mx-auto mb-5">
+              <Avatar className="w-16 h-16 mx-auto mb-4">
                 <AvatarImage src={host.image} alt={host.name} className="object-cover" />
-                <AvatarFallback className="gradient-bg text-white font-display text-xl font-bold">
+                <AvatarFallback className="bg-primary text-primary-foreground font-display text-xl font-bold">
                   {host.initials}
                 </AvatarFallback>
               </Avatar>

@@ -15,10 +15,10 @@ const exampleKeys: { icon: typeof BarChart3; key: string }[] = [
 const WhySection = () => {
   const { t } = useTranslation();
   return (
-    <section id="why" className="py-20 px-4 bg-section-alt">
+    <section id="why" className="py-14 sm:py-16 px-4 sm:px-6 bg-section-alt">
       <div className="max-w-5xl mx-auto">
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-center mb-6">
-          {t("why.titlePre")}<span className="gradient-text">{t("why.titleHighlight")}</span>
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-center mb-6">
+          {t("why.titlePre")}<span className="text-primary">{t("why.titleHighlight")}</span>
         </h2>
         <p className="text-muted-foreground text-center max-w-3xl mx-auto mb-14 leading-relaxed">
           {t("why.intro")}
@@ -27,9 +27,9 @@ const WhySection = () => {
           {exampleKeys.map((v) => (
             <div
               key={v.key}
-              className="bg-card rounded-xl p-6 shadow-xs border border-border/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              className="bg-card rounded-xl p-6 shadow-xs border border-border/50 hover:border-primary/40 transition-colors duration-200"
             >
-              <div className="w-12 h-12 rounded-lg gradient-bg-subtle flex items-center justify-center mb-4">
+              <div className="w-12 h-12 rounded-lg bg-primary/5 flex items-center justify-center mb-4">
                 <v.icon className="w-6 h-6 text-primary" />
               </div>
               <h3 className="font-display font-semibold text-lg mb-2">{t(`why.examples.${v.key}.title`)}</h3>

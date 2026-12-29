@@ -46,10 +46,10 @@ const industryKeys = [
 const AudienceSection = ({ activeTab = "you" }: { activeTab?: "you" | "company" }) => {
   const { t } = useTranslation();
   return (
-    <section id="audience" className="py-20 px-4 bg-section-alt">
+    <section id="audience" className="py-14 sm:py-16 px-4 sm:px-6 bg-section-alt">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="font-display text-3xl sm:text-4xl font-bold mb-10">
-          {t("audience.titlePre")}<span className="gradient-text">{t("audience.titleHighlight")}</span>{t("audience.titlePost")}
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight mb-10">
+          {t("audience.titlePre")}<span className="text-primary">{t("audience.titleHighlight")}</span>{t("audience.titlePost")}
         </h2>
         {activeTab === "you" && (
           <>
@@ -58,7 +58,7 @@ const AudienceSection = ({ activeTab = "you" }: { activeTab?: "you" | "company" 
                 <Badge
                   key={a.key}
                   variant="secondary"
-                  className="px-4 py-2.5 text-sm font-medium bg-card border border-border/50 shadow-xs hover:shadow-md transition-shadow cursor-default"
+                  className="px-4 py-2.5 text-sm font-medium bg-card border border-border/50 shadow-xs transition-colors cursor-default"
                 >
                   <a.icon className="w-4 h-4 mr-2 text-primary" />
                   {t(`audience.items.${a.key}`)}
@@ -79,7 +79,7 @@ const AudienceSection = ({ activeTab = "you" }: { activeTab?: "you" | "company" 
                   <Badge
                     key={industry.key}
                     variant="secondary"
-                    className="px-4 py-2.5 text-sm font-semibold bg-card border border-border/50 shadow-xs hover:shadow-md transition-shadow cursor-default"
+                    className="px-4 py-2.5 text-sm font-semibold bg-card border border-border/50 shadow-xs transition-colors cursor-default"
                   >
                     <Icon className="w-4 h-4 mr-2 text-primary" />
                     {t(`audience.industries.${industry.key}`)}

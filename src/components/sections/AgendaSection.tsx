@@ -28,14 +28,9 @@ interface AgendaItemProps {
 }
 
 const AgendaItem = ({ time, title, description, isLast }: AgendaItemProps) => (
-  <div className="flex gap-4 group">
-    <div className="flex flex-col items-center">
-      <div className="w-10 h-10 rounded-full gradient-bg flex items-center justify-center text-white font-display font-bold text-xs shadow-lg shrink-0">
-        {time}
-      </div>
-      {!isLast && <div className="w-0.5 flex-1 bg-gradient-to-b from-primary/40 to-primary/10 mt-1" />}
-    </div>
-    <div className="bg-card rounded-xl p-4 border border-border/50 shadow-xs flex-1 group-hover:shadow-md transition-shadow mb-3">
+  <div className={`grid grid-cols-[4rem_minmax(0,1fr)] sm:grid-cols-[5rem_minmax(0,1fr)] gap-4 py-5 ${!isLast ? "border-b border-border/70" : ""}`}>
+    <div className="font-display text-sm font-semibold text-primary tabular-nums pt-1">{time}</div>
+    <div>
       <h3 className="font-display font-semibold text-base sm:text-lg mb-1">{title}</h3>
       <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
     </div>
@@ -51,10 +46,10 @@ const AgendaSection = ({ activeTab = "you" }: AgendaSectionProps) => {
   const isCompany = activeTab === "company";
 
   return (
-    <section id="agenda" className="py-20 px-4 bg-background">
+    <section id="agenda" className="py-14 sm:py-16 px-4 sm:px-6 bg-background">
       <div className="max-w-5xl mx-auto">
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-center mb-14">
-          {t("agenda.titlePre")}<span className="gradient-text">{t("agenda.titleHighlight")}</span>{t("agenda.titlePost")}
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-center mb-8">
+          {t("agenda.titlePre")}<span className="text-primary">{t("agenda.titleHighlight")}</span>{t("agenda.titlePost")}
         </h2>
         {isCompany ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
@@ -92,7 +87,7 @@ const AgendaSection = ({ activeTab = "you" }: AgendaSectionProps) => {
             </div>
           </div>
         ) : (
-          <div className="max-w-2xl mx-auto">
+          <div className="max-w-2xl mx-auto border-t border-border/70">
             {t("agenda.morning") && (
               <h3 className="font-display font-bold text-xl mb-6 text-center">
                 {t("agenda.morning")}
