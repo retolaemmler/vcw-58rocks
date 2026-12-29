@@ -17,7 +17,7 @@ const WhySection = () => {
   return (
     <section id="why" className="py-14 sm:py-16 px-4 sm:px-6 bg-section-alt">
       <div className="max-w-5xl mx-auto">
-        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-center mb-6">
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-center mb-6 text-primary">
           {t("why.titlePre")}<span className="text-primary">{t("why.titleHighlight")}</span>
         </h2>
         <p className="text-muted-foreground text-center max-w-3xl mx-auto mb-14 leading-relaxed">

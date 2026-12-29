@@ -48,7 +48,7 @@ const AudienceSection = ({ activeTab = "you" }: { activeTab?: "you" | "company" 
   return (
     <section id="audience" className="py-14 sm:py-16 px-4 sm:px-6 bg-section-alt">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight mb-10">
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight mb-10 text-primary">
           {t("audience.titlePre")}<span className="text-primary">{t("audience.titleHighlight")}</span>{t("audience.titlePost")}
         </h2>
         {activeTab === "you" && (

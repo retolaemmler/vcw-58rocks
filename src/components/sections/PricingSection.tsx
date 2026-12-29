@@ -37,7 +37,7 @@ const PricingSection = () => {
   return (
     <section id="pricing" className="py-14 sm:py-16 px-4 sm:px-6 bg-section-alt border-t border-border/60">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight mb-4">
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight mb-4 text-primary">
           <span className="text-primary">{t("pricing.titleHighlight")}</span>{t("pricing.titlePost")}
         </h2>
         <p className="text-muted-foreground mb-12">

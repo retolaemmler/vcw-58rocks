@@ -48,7 +48,7 @@ const AgendaSection = ({ activeTab = "you" }: AgendaSectionProps) => {
   return (
     <section id="agenda" className="py-14 sm:py-16 px-4 sm:px-6 bg-background">
       <div className="max-w-5xl mx-auto">
-        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-center mb-8">
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-center mb-8 text-primary">
           {t("agenda.titlePre")}<span className="text-primary">{t("agenda.titleHighlight")}</span>{t("agenda.titlePost")}
         </h2>
         {isCompany ? (

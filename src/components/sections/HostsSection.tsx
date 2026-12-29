@@ -15,7 +15,7 @@ const HostsSection = () => {
   return (
     <section id="coaches" className="py-14 sm:py-16 px-4 sm:px-6 bg-section-alt">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight mb-4">
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight mb-4 text-primary">
           {t("coaches.titlePre")}<span className="text-primary">{t("coaches.titleHighlight")}</span>
         </h2>
         <p className="text-muted-foreground mb-8">{t("coaches.intro")}</p>

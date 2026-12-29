@@ -97,7 +97,7 @@ const TestimonialsSection = () => {
           <p className="text-sm font-medium text-primary uppercase tracking-widest mb-3">
             {t("testimonials.eyebrow")}
           </p>
-          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight mb-4">
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight mb-4 text-primary">
             {t("testimonials.title")}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">

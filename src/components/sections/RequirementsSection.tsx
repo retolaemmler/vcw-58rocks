@@ -12,7 +12,7 @@ const RequirementsSection = () => {
   return (
     <section id="requirements" className="py-14 sm:py-16 px-4 sm:px-6 bg-background">
       <div className="max-w-3xl mx-auto">
-        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-center mb-10">
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-center mb-10 text-primary">
           {t("requirements.titlePre")}<span className="text-primary">{t("requirements.titleHighlight")}</span>
         </h2>
         <div className="space-y-4 mb-8">
