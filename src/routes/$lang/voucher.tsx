@@ -25,7 +25,7 @@ const HEAD_META = {
 const DRAFT_KEY = "vcw-gift-card-draft";
 
 export const Route = createFileRoute("/$lang/voucher")({
-  staticData: { sitemap: true },
+  staticData: { sitemap: false },
   validateSearch: (search: Record<string, unknown>): { session_id?: string } => {
     const sessionId = search["session_id"];
     return typeof sessionId === "string" && /^cs_[a-zA-Z0-9_]+$/.test(sessionId) ? { session_id: sessionId } : {};
