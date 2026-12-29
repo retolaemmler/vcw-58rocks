@@ -26,7 +26,7 @@ const en = {
   },
   hero: {
     title: "Vibe Code Workshop",
-    subtitle: "Build a Web App in One Evening",
+    subtitle: "Build an App in One Evening",
     descriptionBefore: "From idea to working web app using ",
     descriptionAfter: ".\nNo coding experience required.",
     tabs: {
