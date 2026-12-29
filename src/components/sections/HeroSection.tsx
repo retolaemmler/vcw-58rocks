@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Calendar, MapPin, Users, Mail, Check, Download, Gift, ArrowRight } from "lucide-react";
+import { Sparkles, Calendar, MapPin, Users, Mail, Check, Download } from "lucide-react";
 import lovableLogo from "@/assets/lovable-logo.png";
 import expertBadge from "@/assets/lovable-expert-2026.png.asset.json";
 import flyerPdf from "@/assets/Vibe_Coding_Workshop_Flyer.pdf.asset.json";
@@ -23,7 +22,6 @@ interface HeroSectionProps {
 const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
   const [open, setOpen] = useState(false);
   const { t } = useTranslation();
-  const { lang = "en" } = useParams({ strict: false });
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 pt-24 pb-8 bg-background">
@@ -89,30 +87,6 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
         <div className="w-full max-w-2xl mx-auto text-left">
           {activeTab === "you" ? (
             <>
-              <Link
-                to="/$lang/voucher"
-                params={{ lang }}
-                className="voucher-callout group mb-6 flex w-full flex-col gap-4 rounded-2xl border-2 p-5 text-left shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-festive-berry text-primary-foreground shadow-sm">
-                    <Gift className="size-6" />
-                  </div>
-                  <div>
-                    <p className="font-display text-lg font-bold text-foreground">
-                      {t("hero.masterclass.voucher")}
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                      {t("hero.masterclass.voucherSubtitle")}
-                    </p>
-                  </div>
-                </div>
-                <span className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-festive-evergreen px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors group-hover:opacity-95">
-                  {t("hero.masterclass.voucherCta")}
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </Link>
-
               <div className="relative flex flex-col p-6 rounded-3xl border-2 border-purple/20 bg-card shadow-xl shadow-purple/5 transition-transform hover:-translate-y-1">
               <div className="mb-6">
                 <h3 className="font-display text-2xl font-bold mb-2 text-foreground">{t("hero.masterclass.title")}</h3>
