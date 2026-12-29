@@ -76,7 +76,7 @@ const de = {
     titlePre: "Was du mit ",
     titleHighlight: "Vibe Coding baust",
     intro:
-      "Mit Lovable.dev kann jede:r echte, funktionierende Apps in natürlicher Sprache bauen. Hier ein paar Beispiele, was du in diesem Workshop erschaffen kannst:",
+      "Mit Lovable kann jede:r echte, funktionierende Apps in natürlicher Sprache bauen. Hier ein paar Beispiele, was du in diesem Workshop erschaffen kannst:",
     examples: {
       excel: { title: "Excel → Live-Dashboard", description: "Verwandle manuelle Excel-Reports in interaktive Echtzeit-Dashboards für dein ganzes Team." },
       automate: { title: "Manuelle Abläufe automatisieren", description: "Ersetze sich wiederholende, fehleranfällige Prozesse durch smarte Automationen — ohne Entwickler." },
