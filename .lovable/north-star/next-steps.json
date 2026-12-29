@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "run_id": "01a2c28f-d32e-7088-bb57-f7026fdb2b13",
+  "refreshed_at": "2026-12-29T16:12:51.365239032Z",
+  "nudged_at": "2026-12-29T16:07:08.505Z",
+  "title": "Next steps toward more Masterclass tickets",
+  "period": "22–29 December 2026",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "visits": 222
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "test-voucher-redemption-live",
+      "lane": "launch",
+      "title": "Redeem a gift voucher yourself, start to finish",
+      "status": "open",
+      "why": "8 visits opened the redeem page in the last 7 days and none reached the ticket confirmation page.",
+      "problem": "Voucher holders may not be able to turn their voucher into a seat",
+      "cause": "The voucher-to-ticket booking was never tried with a real card, so nobody knows if recipients get a confirmed seat for 27 January.",
+      "kind": "change",
+      "source": "code",
+      "target": {
+        "metric": "Masterclass tickets purchased each month",
+        "window_days": 30
+      },
+      "cta": "Test a voucher redemption",
+      "change": "Buy one voucher with a real card and redeem it, then check the seat, email and calendar arrive.",
+      "message": "I want to check that a gift voucher really turns into a Masterclass seat: I'll buy one voucher with a real card and redeem it. Walk me through it and check that the seat, the confirmation email and the calendar invite arrive. 8 visits opened the redeem page last week and none reached the confirmation page. Step test-voucher-redemption-live in .lovable/north-star/next-steps.json.",
+      "journey_step": "Ticket confirmed",
+      "context": "Visits 2026-12-22 to 2026-12-29, automated ones left out: 8 visits opened /de/redeem or /en/redeem, 3 visits pressed the redeem button on /en/redeem, 0 visits reached /en/confirmation or /de/confirmation (also 0 in the 3 weeks before). Redemption starts a ticket checkout with the voucher discount and returns to the confirmation page; the payment webhook records the seat. Check the order shows in Admin under the 27 January edition."
+    },
+    {
+      "id": "show-masterclass-venue",
+      "lane": "drop-off",
+      "title": "Name the Zürich venue for the 27 January Masterclass",
+      "status": "open",
+      "why": "1 of 62 home page visits clicked Buy Ticket Now in the last 7 days.",
+      "problem": "Home page visitors leave without buying a Masterclass ticket",
+      "cause": "The likely cause is the Masterclass card saying \"Zürich (TBD)\" four weeks before the evening, so people can't tell where they'd go.",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "Masterclass tickets purchased each month",
+        "window_days": 30
+      },
+      "cta": "Add the venue",
+      "change": "Replace \"Zürich (TBD)\" with the venue on the Masterclass card, ticket email and calendar invite.",
+      "message": "Replace \"Zürich (TBD)\" with the real venue for the 27 January Masterclass on the home page card, the redeem page, the ticket email and the calendar invite. Ask me for the venue name and address first. Only 1 of 62 home page visits clicked Buy Ticket Now last week. Step show-masterclass-venue in .lovable/north-star/next-steps.json.",
+      "journey_step": "Home page",
+      "context": "Visits 2026-12-22 to 2026-12-29, 47 automated visits left out: 62 visits opened /en or /de, 1 visit clicked Buy Ticket Now in the pricing section, 0 reached the confirmation page. \"Zürich (TBD)\" appears in src/i18n/locales/en.ts and de.ts (hero.masterclass.location, also shown on the redeem page), in the ticket-confirmation email template and in the calendar file vibe-code-workshop-2027-01-27.ics. The map link in HeroSection searches only for Zürich. Only the owner knows the venue: ask."
+    },
+    {
+      "id": "one-clear-ticket-price",
+      "lane": "drop-off",
+      "title": "Show the one price the ticket button charges",
+      "status": "open",
+      "problem": "Ticket buyers can't tell which price they will pay",
+      "cause": "The tickets section shows CHF 299, 349 and 399 as available and a CHF 399 base price, but one Buy Ticket Now button, so the price at checkout is a guess.",
+      "kind": "change",
+      "source": "code",
+      "target": {
+        "metric": "Masterclass tickets purchased each month",
+        "window_days": 30
+      },
+      "cta": "Show one ticket price",
+      "change": "Show the current price on the Buy Ticket Now button and mark the other tiers as later or sold out.",
+      "message": "Make the tickets section show the one price the Buy Ticket Now button charges today, and mark the other tiers as sold out or coming later. Ask me which tier is on sale now. Today three prices look available but there is only one button. Step one-clear-ticket-price in .lovable/north-star/next-steps.json.",
+      "journey_step": "Home page",
+      "context": "src/components/sections/PricingSection.tsx: tierDefs has Early Bird 299 (highlighted Best Deal), Regular 349 and Late Bird 399, all soldOut false, intro says base price CHF 399, and a single Stripe payment link button. The project memory still says Early Bird is sold out and Regular is the Best Deal, so the page and the notes disagree. Ask the owner which tier the payment link charges now; check the EN and DE texts in src/i18n/locales."
+    },
+    {
+      "id": "email-subscribers-brevo",
+      "lane": "reach",
+      "title": "Email newsletter subscribers about 27 January with Brevo",
+      "status": "open",
+      "why": "181 of 222 visits in the last 7 days came with no source, and 1 clicked Buy Ticket Now.",
+      "problem": "Few people who want a Masterclass reach the ticket button",
+      "cause": "The site asks people to subscribe for upcoming dates, but nothing tells them the 27 January evening is open.",
+      "kind": "change",
+      "source": "connector-picks",
+      "connector": "brevo",
+      "target": {
+        "metric": "Masterclass tickets purchased each month",
+        "window_days": 30
+      },
+      "cta": "Connect Brevo",
+      "change": "Connect Brevo and send subscribers one email about 27 January that links to the tickets section.",
+      "message": "Connect Brevo to send registration confirmations and waitlist updates, and run email campaigns promoting upcoming workshops. Start with one email to our newsletter subscribers announcing the 27 January Masterclass with a link to the tickets. Only 1 visit clicked Buy Ticket Now last week. Step email-subscribers-brevo in .lovable/north-star/next-steps.json.",
+      "context": "Visits 2026-12-22 to 2026-12-29: 222 visits, 181 with no referrer, 30 returning from the payment page, 5 from Gmail; most went to the Christmas voucher page (129 of 175 non-automated). The hero card offers \"Subscribe to newsletter for upcoming dates\" and saves signups in the app; sale emails today are transactional only. Use the Brevo connector for the campaign and keep sending ticket emails as they are."
+    },
+    {
+      "id": "masterclass-video-home",
+      "lane": "reach",
+      "title": "Make a short video of an evening's build for the home page",
+      "status": "open",
+      "problem": "Newcomers only read about what they'd build in one evening",
+      "cause": "The home page describes building an app in one evening in text and icons, with no picture of it happening.",
+      "kind": "feature",
+      "source": "video",
+      "target": {
+        "metric": "Masterclass tickets purchased each month",
+        "window_days": 30
+      },
+      "cta": "Make a video",
+      "change": "Add a short video near the Masterclass card showing an app going from idea to live in one evening.",
+      "message": "Make a short video for the home page that shows someone going from an idea to a working app in one evening at the Masterclass, and place it near the Masterclass card. Today the page only describes it in text. Step masterclass-video-home in .lovable/north-star/next-steps.json.",
+      "journey_step": "Home page",
+      "context": "No video on the home page (no embed in src/components or src/pages/Index.tsx). 62 non-automated visits opened the home page in 7 days and 1 clicked Buy Ticket Now. Use the video-router skill; a video spends credits."
+    },
+    {
+      "id": "one-date-for-every-booking",
+      "lane": "polish",
+      "title": "Keep the Masterclass date in one place for every booking",
+      "status": "open",
+      "problem": "Buyers of the next date could get the old date's invite or seat",
+      "cause": "The date and venue are typed separately into the page, ticket email, calendar invite and voucher booking, so the next change can leave one behind.",
+      "kind": "change",
+      "source": "dreaming",
+      "cta": "Keep the date in one place",
+      "change": "Use one date entry for the page, ticket email, calendar and voucher bookings, keeping past dates.",
+      "message": "Keep the Masterclass date, time and venue in one place so the home page, the ticket email, the calendar invite and voucher bookings all use it, while past editions stay as they are. Today each carries its own copy. Step one-date-for-every-booking in .lovable/north-star/next-steps.json.",
+      "context": "Fragile code findings. XV2RL6BDL5QVUNLS, files src/i18n/locales/de.ts, src/pages/Admin.tsx, src/routes/$lang/redeem.tsx, supabase/functions/_shared/ticket-emails.ts, supabase/functions/_shared/transactional-email-templates/ticket-confirmation.tsx, supabase/functions/_shared/vibe-code-workshop-2027-01-27.ics, supabase/functions/stripe-webhook/index.ts; fix: Use a shared edition catalogue for the live date, time and venue, the webhook fallback, and the Admin edition lookup, and publish the calendar file from that same entry while retaining historical editions. XDOTX5JPAOLWXCXJ, files src/lib/gift-voucher.server.ts, src/routes/$lang/redeem.tsx, supabase/functions/stripe-webhook/index.ts; fix: Bind redemption checkout and its reusable reservation to the selected edition from the workshop configuration, and pass that edition explicitly to fulfillment. Today all copies say 27 January 2027, so nothing is wrong yet; the risk comes with the next date change. Do it before the date after 27 January goes on sale."
+    },
+    {
+      "id": "personal-feedback-testimonials",
+      "lane": "polish",
+      "title": "Make the feedback forms' testimonials personal",
+      "status": "open",
+      "problem": "Participants get a generic testimonial on 4 feedback forms",
+      "cause": "The testimonial button only uses a \"what you built\" answer, which these forms don't ask, and then tells people to fill in a field they can't find.",
+      "kind": "change",
+      "source": "project-monitoring",
+      "cta": "Fix the testimonials",
+      "change": "Ask what participants built on the 4 forms, so the testimonial button writes a personal one.",
+      "message": "On the main feedback forms and the evening Masterclass feedback forms, in English and German, add the \"what you built\" question so the testimonial button writes a personal testimonial instead of a generic one. Step personal-feedback-testimonials in .lovable/north-star/next-steps.json.",
+      "finding_id": "fa8c9059-ee12-5618-b655-92ba27a03bb0",
+      "context": "Open review finding, medium: files src/pages/Feedback.tsx, src/pages/FeedbackDe.tsx, src/pages/MasterclassEveningFeedback.tsx, src/pages/MasterclassEveningFeedbackDe.tsx, src/lib/generate-testimonial.functions.ts. The evening forms are what 27 January participants fill in. Keep both languages asking the same rating questions (fragile code U3PLGUBE6EKXUB6P). Resolve the finding as fixed when done."
+    }
+  ]
+}
