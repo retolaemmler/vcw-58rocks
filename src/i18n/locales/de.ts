@@ -28,7 +28,7 @@ const de = {
     title: "Vibe Code Workshop",
     subtitle: "Baue eine Web-App an einem Abend",
     descriptionBefore: "Von der Idee zur funktionierenden Web-App. Wir nutzen ",
-    descriptionAfter: " — die Plattform, die natürliche Sprache in funktionierenden Code verwandelt. Keine Programmiererfahrung nötig.",
+    descriptionAfter: "\n. Keine Programmiererfahrung nötig.",
     tabs: {
       you: "Für dich",
       company: "Für dein Team",
