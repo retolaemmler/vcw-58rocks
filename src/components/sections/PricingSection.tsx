@@ -94,7 +94,16 @@ const PricingSection = () => {
               size="lg"
               className="gradient-bg text-white font-semibold text-lg px-8 py-6 rounded-xl shadow-lg hover:shadow-xl transition-all hover:scale-105"
               asChild>
-              <a href={checkoutUrl}>
+              <a href={checkoutUrl} onClick={() => {
+                // Keepalive sends the click even while the browser leaves for
+                // Stripe; measurement failures must never block buying a ticket.
+                void fetch("/api/ticket-checkout", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ language: lang === "de" ? "de" : "en" }),
+                  keepalive: true,
+                }).catch(() => {});
+              }}>
                 <Sparkles className="w-5 h-5 mr-2" />
                 {t("pricing.cta")}
               </a>

@@ -1,4 +1,5 @@
 # Architecture rules
+- OpenAI Ads ticket-click reporting uses a narrow same-origin raw HTTP route and browser keepalive, with the credential server-only; this preserves Stripe navigation without exposing a general-purpose event relay.
 - Self-hosted licensing has its own hero card and reuses company audience/schedule sections; this keeps the licensing offer separate from public ticket pricing.
 - Workshop presentations use a central slide registry and a shared 1920×1080 scaled layout, with deck-specific semantic CSS tokens; this keeps presentation, overview, and print views consistent.
 - Preserve uploaded presentation images as Lovable Assets pointers; this keeps screenshots faithful without storing binary media in the source tree.

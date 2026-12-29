@@ -1,3 +1,8 @@
+# OpenAI Ads ticket clicks
+- [x] Send checkout_started on the English/German ticket purchase button without blocking Stripe navigation.
+- [x] Verify the payload, endpoint safety, and both language clicks including measurement failure.
+- [ ] Confirm live OpenAI acceptance after publication: validate_only returned HTTP 403, so provider acceptance is unconfirmed.
+
 # Christmas gift voucher
 - [x] Create a personalized Christmas gift card page with separate ticket purchase instructions.
 - [x] Verify personalization, mobile layout, and a single-page printable PDF.
