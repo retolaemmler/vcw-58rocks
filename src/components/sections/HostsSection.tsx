@@ -2,8 +2,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Linkedin } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import retoImg from "@/assets/Reto.jpeg";
-import remyImg from "@/assets/Remy.jpeg";
+import retoImg from "@/assets/Reto-avatar.webp";
+import remyImg from "@/assets/Remy-avatar.webp";
 
 const coaches = [
   { name: "Reto Lämmler", roleKey: "reto", initials: "RL", image: retoImg, linkedin: "https://www.linkedin.com/in/rlaemmler/", ambassador: true },

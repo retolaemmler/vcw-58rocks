@@ -1,6 +1,14 @@
 import { Quote, ExternalLink } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useTranslation } from "react-i18next";
+import imgMarioFaeh from "@/assets/testimonial-MarioFaeh.webp.asset.json";
+import imgDaveLieber from "@/assets/testimonial-DaveLieber.webp.asset.json";
+import imgAhmetSakali from "@/assets/testimonial-AhmetSakali.webp.asset.json";
+import imgLukasKarrer from "@/assets/testimonial-LukasKarrer.webp.asset.json";
+import imgMarcoLustenberger from "@/assets/testimonial-MarcoLustenberger.webp.asset.json";
+import imgMattiaPiccoli from "@/assets/testimonial-MattiaPiccoli.webp.asset.json";
+import imgSilvioHoldener from "@/assets/testimonial-SilvioHoldener.webp.asset.json";
+import imgClaudiaDietschi from "@/assets/testimonial-ClaudiaDietschi.webp.asset.json";
 
 type Testimonial = {
   slug: string;
@@ -16,7 +24,7 @@ const testimonials: Testimonial[] = [
   {
     slug: "mario",
     name: "Mario Fäh",
-    image: "/participants/MarioFaeh.png",
+    image: imgMarioFaeh.url,
     initials: "MF",
     linkedin: "https://linkedin.com/in/mariofaeh",
     linkedinPost:
@@ -27,7 +35,7 @@ const testimonials: Testimonial[] = [
   {
     slug: "dave",
     name: "Dave Lieber",
-    image: "/participants/DaveLieber.png",
+    image: imgDaveLieber.url,
     initials: "DL",
     linkedin: "https://linkedin.com/in/dave-lieber-12220b3",
     quote:
@@ -36,7 +44,7 @@ const testimonials: Testimonial[] = [
   {
     slug: "ahmet",
     name: "Ahmet Sakali",
-    image: "/participants/AhmetSakali.png",
+    image: imgAhmetSakali.url,
     initials: "AS",
     linkedin: "https://linkedin.com/in/ahmet-sakali-94aa9ab3",
     quote:
@@ -45,7 +53,7 @@ const testimonials: Testimonial[] = [
   {
     slug: "lukas",
     name: "Lukas Karrer",
-    image: "/participants/LukasKarrer.png",
+    image: imgLukasKarrer.url,
     initials: "LK",
     linkedin: "https://linkedin.com/in/karrerlukas",
     quote:
@@ -54,7 +62,7 @@ const testimonials: Testimonial[] = [
   {
     slug: "marco",
     name: "Marco Lustenberger",
-    image: "/participants/MarcoLustenberger.png",
+    image: imgMarcoLustenberger.url,
     initials: "ML",
     linkedin: "https://linkedin.com/in/marco-lustenberger-24259565",
     quote:
@@ -63,7 +71,7 @@ const testimonials: Testimonial[] = [
   {
     slug: "mattia",
     name: "Mattia Piccoli",
-    image: "/participants/MattiaPiccoli.png",
+    image: imgMattiaPiccoli.url,
     initials: "MP",
     linkedin: "https://linkedin.com/in/mattiapiccoli",
     quote:
@@ -72,7 +80,7 @@ const testimonials: Testimonial[] = [
   {
     slug: "silvio",
     name: "Silvio Holdener",
-    image: "/participants/SilvioHoldener.png",
+    image: imgSilvioHoldener.url,
     initials: "SH",
     linkedin: "https://linkedin.com/in/silvio-holdener-456479b8",
     quote: "Turned an idea into something real — in just one day.",
@@ -80,7 +88,7 @@ const testimonials: Testimonial[] = [
   {
     slug: "claudia",
     name: "Claudia Dietschi",
-    image: "/participants/ClaudiaDietschi.png",
+    image: imgClaudiaDietschi.url,
     initials: "CD",
     linkedin: "https://www.linkedin.com/in/claudiadietschi/",
     quote:

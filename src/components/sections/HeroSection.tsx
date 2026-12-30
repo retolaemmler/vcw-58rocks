@@ -4,9 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Sparkles, Calendar, MapPin, Users, Mail, Check, Download } from "lucide-react";
 import lovableLogo from "@/assets/lovable-logo.png";
 import expertBadge from "@/assets/lovable-expert-2026.png.asset.json";
-import coachesTeamImg from "@/assets/coaches-duo-2.png.asset.json";
-import workshopHandsOn from "@/assets/workshop-hands-on.jpeg.asset.json";
-import workshopTimberRoom from "@/assets/workshop-timber-room.jpeg.asset.json";
+import coachesTeamImg from "@/assets/coaches-duo-2-1200.webp.asset.json";
+import coachesTeamImgSmall from "@/assets/coaches-duo-2-800.webp.asset.json";
+import workshopHandsOn from "@/assets/workshop-hands-on-1200.webp.asset.json";
+import workshopHandsOnSmall from "@/assets/workshop-hands-on-800.webp.asset.json";
+import workshopTimberRoom from "@/assets/workshop-timber-room-1200.webp.asset.json";
+import workshopTimberRoomSmall from "@/assets/workshop-timber-room-800.webp.asset.json";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, type CarouselApi } from "@/components/ui/carousel";
 import flyerPdf from "@/assets/Vibe_Coding_Workshop_Flyer.pdf.asset.json";
 import WaitlistSignup from "@/components/NewsletterSignup";
@@ -49,16 +52,16 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
   }, [carouselApi, playing]);
   const german = i18n.language.startsWith("de");
   const photos = [
-    { url: coachesTeamImg.url, alt: "Reto Lämmler and Remy Blaettler at a Vibe Code Workshop", position: "object-[center_30%]" },
-    { url: workshopHandsOn.url, alt: german ? "Teilnehmende bauen Apps im Workshop" : "Participants building apps during the workshop", position: "object-center" },
-    { url: workshopTimberRoom.url, alt: german ? "Workshop in einem Raum mit Holzbalken" : "Workshop in a timber-beamed room", position: "object-center" },
+    { url: coachesTeamImg.url, small: coachesTeamImgSmall.url, alt: "Reto Lämmler and Remy Blaettler at a Vibe Code Workshop", position: "object-[center_30%]" },
+    { url: workshopHandsOn.url, small: workshopHandsOnSmall.url, alt: german ? "Teilnehmende bauen Apps im Workshop" : "Participants building apps during the workshop", position: "object-center" },
+    { url: workshopTimberRoom.url, small: workshopTimberRoomSmall.url, alt: german ? "Workshop in einem Raum mit Holzbalken" : "Workshop in a timber-beamed room", position: "object-center" },
   ];
 
   return (
     <section className="relative px-4 sm:px-6 pt-28 pb-14 sm:pt-32 sm:pb-20 bg-background border-b border-border/60">
       <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center text-center">
         <div className="w-full min-w-0">
-        <img src={expertBadge.url} alt="Lovable Expert 2026" className="h-10 sm:h-12 w-auto mx-auto mb-6" />
+        <img src={expertBadge.url} alt="Lovable Expert 2026" width={363} height={176} className="h-10 sm:h-12 w-auto mx-auto mb-6" />
         <h1 className="font-display text-4xl sm:text-5xl xl:text-6xl font-semibold tracking-[-0.045em] leading-[1.08] mb-5 text-foreground">
           {t("hero.title")}
           <span className="block text-primary mt-2">{t("hero.subtitle")}</span>
@@ -67,7 +70,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
         <p className="whitespace-pre-line text-base sm:text-lg text-muted-foreground max-w-xl mx-auto mb-7 leading-relaxed">
           {t("hero.descriptionBefore")}
           <a href="https://www.lovable.dev" target="_blank" rel="noopener noreferrer" className="inline-flex items-center align-middle">
-            <img src={lovableLogo} alt="Lovable" className="h-3 sm:h-4 inline-block" />
+            <img src={lovableLogo} alt="Lovable" width={644} height={110} className="h-3 sm:h-4 w-auto inline-block" />
           </a>
           {t("hero.descriptionAfter")}
         </p>
@@ -77,7 +80,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             <CarouselContent>
               {photos.map((photo, index) => (
                 <CarouselItem key={photo.url} aria-label={`${index + 1} / ${photos.length}`}>
-                  <img src={photo.url} alt={photo.alt} width={1200} height={675} fetchPriority={index === 0 ? "high" : "low"} className={`w-full aspect-[16/9] object-cover ${photo.position}`} />
+                  <img src={photo.url} srcSet={`${photo.small} 800w, ${photo.url} 1200w`} sizes="(min-width: 832px) 768px, 100vw" alt={photo.alt} width={1200} height={675} fetchPriority={index === 0 ? "high" : "low"} className={`w-full aspect-[16/9] object-cover ${photo.position}`} />
                 </CarouselItem>
               ))}
             </CarouselContent>

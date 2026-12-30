@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { useNavigate, useLocation } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
-import logo from "@/assets/vcw-logo.png";
+import logo from "@/assets/vcw-logo-nav.webp";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -99,7 +99,7 @@ const Navbar = ({ activeTab, solid = false }: NavbarProps) => {
           if (!isHome) navigate(`/${i18n.language || "en"}`);
           else window.scrollTo({ top: 0, behavior: "smooth" });
         }} className="flex items-center shrink-0">
-          <img src={logo} alt="Logo" className="h-10 w-10 shrink-0" />
+          <img src={logo} alt="Logo" width={40} height={40} className="h-10 w-10 shrink-0" />
         </button>
 
         {/* Desktop */}

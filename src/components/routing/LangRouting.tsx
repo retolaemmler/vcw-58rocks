@@ -1,10 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import i18n from "@/i18n";
 import { Navigate, Outlet, useLocation, useParams } from "@/lib/router-compat";
-import Feedback from "@/pages/Feedback";
-import FeedbackDe from "@/pages/FeedbackDe";
-import MasterclassEveningFeedback from "@/pages/MasterclassEveningFeedback";
-import MasterclassEveningFeedbackDe from "@/pages/MasterclassEveningFeedbackDe";
 import { captureAttribution } from "@/lib/attribution";
 
 export const SUPPORTED_LANGS = ["en", "de"] as const;
@@ -18,16 +14,6 @@ const detectLang = (): Lang => {
   const browser = typeof navigator !== "undefined" ? navigator.language.toLowerCase() : "en";
   const candidate = (stored || browser || "en").toLowerCase();
   return candidate.startsWith("de") ? "de" : "en";
-};
-
-export const FeedbackByLang = () => {
-  const { lang } = useParams<{ lang: string }>();
-  return lang === "de" ? <FeedbackDe /> : <Feedback />;
-};
-
-export const EveningFeedbackByLang = () => {
-  const { lang } = useParams<{ lang: string }>();
-  return lang === "de" ? <MasterclassEveningFeedbackDe /> : <MasterclassEveningFeedback />;
 };
 
 const useLayoutEffectSafe = typeof window === "undefined" ? () => {} : useLayoutEffect;
