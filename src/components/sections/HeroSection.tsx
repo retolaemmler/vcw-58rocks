@@ -10,8 +10,8 @@ import workshopHandsOn from "@/assets/workshop-hands-on-1200.webp.asset.json";
 import workshopHandsOnSmall from "@/assets/workshop-hands-on-800.webp.asset.json";
 import workshopTimberRoom from "@/assets/workshop-timber-room-1200.webp.asset.json";
 import workshopTimberRoomSmall from "@/assets/workshop-timber-room-800.webp.asset.json";
-import workshopPresentation from "@/assets/workshop-presentation-zoom-1200.webp.asset.json";
-import workshopPresentationSmall from "@/assets/workshop-presentation-zoom-800.webp.asset.json";
+import workshopPresentation from "@/assets/workshop-presentation-43-1200.webp.asset.json";
+import workshopPresentationSmall from "@/assets/workshop-presentation-43-800.webp.asset.json";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, type CarouselApi } from "@/components/ui/carousel";
 import flyerPdf from "@/assets/Vibe_Coding_Workshop_Flyer.pdf.asset.json";
 import WaitlistSignup from "@/components/NewsletterSignup";
@@ -84,7 +84,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             <CarouselContent>
               {photos.map((photo, index) => (
                 <CarouselItem key={photo.url} aria-label={`${index + 1} / ${photos.length}`}>
-                  <img src={photo.url} srcSet={`${photo.small} 800w, ${photo.url} 1200w`} sizes="(min-width: 832px) 768px, 100vw" alt={photo.alt} width={1200} height={675} fetchPriority={index === 0 ? "high" : "low"} className={`w-full aspect-[16/9] object-cover ${photo.position}`} />
+                  <img src={photo.url} srcSet={`${photo.small} 800w, ${photo.url} 1200w`} sizes="(min-width: 832px) 768px, 100vw" alt={photo.alt} width={1200} height={900} fetchPriority={index === 0 ? "high" : "low"} className={`w-full aspect-[4/3] object-cover ${photo.position}`} />
                 </CarouselItem>
               ))}
             </CarouselContent>
