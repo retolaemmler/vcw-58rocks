@@ -95,14 +95,14 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
         </div>
         <div className="w-full min-w-0 mt-10 overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
         {/* Tabs */}
-        <div className="grid w-full grid-cols-[1fr_1.6fr_2.6fr] gap-1 p-1.5 bg-muted/60 border-b border-border/70">
+        <div className="grid w-full grid-cols-[1fr_1.6fr_2.6fr] gap-1 p-1.5 pb-0 bg-muted/60">
           <button
             type="button"
             aria-pressed={activeTab === "you"}
             onClick={() => setActiveTab("you")}
             className={`min-w-0 whitespace-nowrap px-1.5 sm:px-3 py-2.5 rounded-lg text-[clamp(11px,3.32vw,13px)] max-[359px]:text-[10px] sm:text-sm font-semibold transition-all text-center ${
               activeTab === "you"
-                ? "bg-primary text-primary-foreground shadow-sm"
+                ? "bg-card text-foreground shadow-xs rounded-b-none"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -114,7 +114,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             onClick={() => setActiveTab("company")}
             className={`min-w-0 whitespace-nowrap px-1.5 sm:px-3 py-2.5 rounded-lg text-[clamp(11px,3.32vw,13px)] max-[359px]:text-[10px] sm:text-sm font-semibold transition-all text-center ${
               activeTab === "company"
-                ? "bg-primary text-primary-foreground shadow-sm"
+                ? "bg-card text-foreground shadow-xs rounded-b-none"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -126,7 +126,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             onClick={() => setActiveTab("host")}
             className={`flex min-w-0 whitespace-nowrap items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-2.5 rounded-lg text-[clamp(11px,3.32vw,13px)] max-[359px]:text-[10px] sm:text-sm font-semibold transition-all ${
               activeTab === "host"
-                ? "bg-primary text-primary-foreground shadow-sm"
+                ? "bg-card text-foreground shadow-xs rounded-b-none"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
