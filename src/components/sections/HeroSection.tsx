@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Calendar, MapPin, Users, Mail, Check, Download, Gift } from "lucide-react";
+import { Sparkles, Calendar, MapPin, User, Users, Presentation, Mail, Check, Download, Gift } from "lucide-react";
 import lovableLogo from "@/assets/lovable-logo.png";
 import expertBadge from "@/assets/lovable-expert-2026.png.asset.json";
 import coachesTeamImg from "@/assets/coaches-duo-2-1200.webp.asset.json";
@@ -100,37 +100,40 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             type="button"
             aria-pressed={activeTab === "you"}
             onClick={() => setActiveTab("you")}
-            className={`min-w-0 whitespace-normal sm:whitespace-nowrap px-1.5 sm:px-3 py-2.5 rounded-lg text-[clamp(11px,3.32vw,13px)] max-[359px]:text-[10px] sm:text-sm font-semibold transition-all text-center ${
+            className={`flex min-w-0 flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 whitespace-normal sm:whitespace-nowrap px-1.5 sm:px-3 py-2.5 rounded-lg text-[clamp(11px,3.32vw,13px)] max-[359px]:text-[10px] sm:text-sm font-semibold transition-all text-center ${
               activeTab === "you"
                 ? "bg-card text-foreground border border-t-0 border-b-0 border-l-0 border-border rounded-b-none rounded-tl-none"
                 : "text-muted-foreground hover:text-foreground border border-b-0 border-l-0 border-transparent"
             }`}
           >
-            {t("hero.tabs.you")}
+            <User aria-hidden="true" className="h-4 w-4 shrink-0" />
+            <span>{t("hero.tabs.you")}</span>
           </button>
           <button
             type="button"
             aria-pressed={activeTab === "company"}
             onClick={() => setActiveTab("company")}
-            className={`min-w-0 whitespace-normal sm:whitespace-nowrap px-1.5 sm:px-3 py-2.5 rounded-lg text-[clamp(11px,3.32vw,13px)] max-[359px]:text-[10px] sm:text-sm font-semibold transition-all text-center ${
+            className={`flex min-w-0 flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 whitespace-normal sm:whitespace-nowrap px-1.5 sm:px-3 py-2.5 rounded-lg text-[clamp(11px,3.32vw,13px)] max-[359px]:text-[10px] sm:text-sm font-semibold transition-all text-center ${
               activeTab === "company"
                 ? "bg-card text-foreground border-x border-t-0 border-b-0 border-border rounded-b-none"
                 : "text-muted-foreground hover:text-foreground border-x border-transparent"
             }`}
           >
-            {t("hero.tabs.company")}
+            <Users aria-hidden="true" className="h-4 w-4 shrink-0" />
+            <span>{t("hero.tabs.company")}</span>
           </button>
           <button
             type="button"
             aria-pressed={activeTab === "host"}
             onClick={() => setActiveTab("host")}
-            className={`flex min-w-0 flex-wrap whitespace-normal sm:whitespace-nowrap items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-2.5 rounded-lg text-[clamp(11px,3.32vw,13px)] max-[359px]:text-[10px] sm:text-sm font-semibold transition-all ${
+            className={`flex min-w-0 flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 whitespace-normal sm:whitespace-nowrap px-1.5 sm:px-3 py-2.5 rounded-lg text-[clamp(11px,3.32vw,13px)] max-[359px]:text-[10px] sm:text-sm font-semibold transition-all text-center ${
               activeTab === "host"
                 ? "bg-card text-foreground border border-t-0 border-b-0 border-r-0 border-border rounded-b-none rounded-tr-none"
                 : "text-muted-foreground hover:text-foreground border border-b-0 border-r-0 border-transparent"
             }`}
           >
-            {t("hero.tabs.host")}
+            <Presentation aria-hidden="true" className="h-4 w-4 shrink-0" />
+            <span>{t("hero.tabs.host")}</span>
           </button>
         </div>
 
