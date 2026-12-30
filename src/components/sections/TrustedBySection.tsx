@@ -5,6 +5,7 @@ import humaticaLogo from "@/assets/humatica-logo.png.asset.json";
 import startupsLogo from "@/assets/startups-logo.svg.asset.json";
 import zugerbergLogo from "@/assets/zugerberg_logo.svg.asset.json";
 import bischoffLogo from "@/assets/bischoff-logo.svg";
+import celerotonLogo from "@/assets/celeroton-logo.svg.asset.json";
 
 interface TrustedBySectionProps {
   isVisible: boolean;
@@ -17,6 +18,7 @@ const logos = [
   { src: startupsLogo.url, alt: "Startups.ch", width: 300, height: 50 },
   { src: zugerbergLogo.url, alt: "Zugerberg Finanz", width: 300, height: 26, className: "scale-[1.3]" },
   { src: bischoffLogo, alt: "Bischoff AG", width: 119, height: 41, className: "scale-[0.85]" },
+  { src: celerotonLogo.url, alt: "Celeroton", width: 346, height: 54 },
 ];
 
 const TrustedBySection = ({ isVisible }: TrustedBySectionProps) => {
