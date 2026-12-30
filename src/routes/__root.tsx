@@ -46,10 +46,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "A hands-on evening bootcamp by 58rocks GmbH. Build a real app using Lovable.dev — no coding required. Wednesday, January 27, 2027, 17:00–21:00 in Zürich.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "/vcw-logo.png" },
-      { property: "og:url", content: "https://vibecodeworkshop.ch" },
+      { property: "og:image", content: "https://vibecodeworkshop.ch/vcw-logo.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/vcw-logo.png" },
+      { name: "twitter:image", content: "https://vibecodeworkshop.ch/vcw-logo.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

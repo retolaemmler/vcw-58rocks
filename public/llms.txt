@@ -1,0 +1,16 @@
+# Vibe Code Workshop
+
+> A hands-on evening workshop in Zürich by 58rocks GmbH where participants build a real web app with Lovable.dev — no coding experience required. Also available as a tailored team workshop and as a license for companies that want to host it themselves.
+
+Next evening Masterclass: Wednesday, 27 January 2027, 17:00–21:00, Zürich. 6–12 people. Tickets CHF 299 (Early Bird), CHF 349 (Regular), CHF 399 (Late Bird), including pizza, beverages and Lovable credits for the evening.
+
+## Pages
+
+- [Workshop (English)](https://vibecodeworkshop.ch/en): Evening Masterclass details, agenda, coaches, pricing and tickets.
+- [Workshop (Deutsch)](https://vibecodeworkshop.ch/de): Die Abend-Masterclass mit Agenda, Coaches, Preisen und Tickets.
+- [Team workshop](https://vibecodeworkshop.ch/en/team): Tailored workshop for teams of 6–20 people, on-site or remote, plus the self-hosted workshop license.
+- [Team-Workshop](https://vibecodeworkshop.ch/de/team): Massgeschneiderter Workshop für Teams und die Workshop-Lizenz.
+- [Gift voucher](https://vibecodeworkshop.ch/en/voucher): CHF 299 gift voucher, redeemable for any upcoming evening workshop.
+- [Geschenkgutschein](https://vibecodeworkshop.ch/de/voucher): Gutschein über CHF 299 für einen kommenden Abend-Workshop.
+- [Contact](https://vibecodeworkshop.ch/en/contact): Questions about the workshop, team workshops or licensing.
+- [Kontakt](https://vibecodeworkshop.ch/de/contact): Fragen zum Workshop, zu Team-Workshops oder zur Lizenzierung.

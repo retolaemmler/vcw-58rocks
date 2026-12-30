@@ -1,13 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Index from "@/pages/Index";
+import { HOME_META, homeStructuredData, pageHead, toLocale } from "@/lib/seo";
 
 export const Route = createFileRoute("/$lang/")({
   staticData: { sitemap: true },
   head: ({ params }) => {
-    const url = `https://vibecodeworkshop.ch/${params.lang === "de" ? "de" : "en"}`;
+    const locale = toLocale(params.lang);
     return {
-      meta: [{ property: "og:url", content: url }],
-      links: [{ rel: "canonical", href: url }],
+      ...pageHead(`/${locale}`, HOME_META[locale]),
+      scripts: homeStructuredData(locale).map((data) => ({
+        type: "application/ld+json",
+        children: JSON.stringify(data),
+      })),
     };
   },
   component: Index,

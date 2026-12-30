@@ -27,9 +27,13 @@ export const Route = createFileRoute("/$lang/redeem")({
     return typeof code === "string" && code.length <= 40 ? { code } : {};
   },
   head: ({ params }) => {
-    const { title, description } = HEAD_META[params.lang === "de" ? "de" : "en"];
+    const locale = params.lang === "de" ? "de" : "en";
+    const { title, description } = HEAD_META[locale];
+    const url = `https://vibecodeworkshop.ch/${locale}/redeem`;
     return {
+      links: [{ rel: "canonical", href: url }],
       meta: [
+        { property: "og:url", content: url },
         { title },
         { name: "description", content: description },
         { property: "og:title", content: title },
