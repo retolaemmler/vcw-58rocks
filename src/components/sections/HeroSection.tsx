@@ -93,9 +93,9 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
           </div>
         </Carousel>
         </div>
-        <div className="w-full min-w-0 mt-10">
+        <div className="w-full min-w-0 mt-10 overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
         {/* Tabs */}
-        <div className="grid w-full grid-cols-[1fr_1.6fr_2.6fr] gap-1 p-1 rounded-xl bg-muted/70 border border-border/70 mb-4">
+        <div className="grid w-full grid-cols-[1fr_1.6fr_2.6fr] gap-1 p-1.5 bg-muted/60 border-b border-border/70">
           <button
             type="button"
             aria-pressed={activeTab === "you"}
@@ -141,7 +141,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
         <div className="w-full text-left">
           {activeTab === "you" ? (
             <>
-              <div className="relative flex flex-col p-6 sm:p-7 rounded-2xl border border-border bg-card shadow-xs">
+              <div className="relative flex flex-col p-6 sm:p-7">
               <div className="mb-6">
                 <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight mb-2 text-foreground">{t("hero.masterclass.title")}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{t("hero.masterclass.description")}</p>
@@ -194,7 +194,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
               </div>
             </>
           ) : activeTab === "company" ? (
-            <div className="relative flex flex-col p-6 sm:p-7 rounded-2xl border border-border bg-card shadow-xs">
+            <div className="relative flex flex-col p-6 sm:p-7">
               <div className="mb-6">
                 <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight mb-2 text-foreground">{t("hero.company.title")}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{t("hero.company.description")}</p>
@@ -234,7 +234,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
               </a>
             </div>
           ) : (
-            <div className="relative flex flex-col p-6 sm:p-7 rounded-2xl border border-border bg-card shadow-xs">
+            <div className="relative flex flex-col p-6 sm:p-7">
               <div className="mb-6">
                 <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight mb-2 text-foreground">{t("hero.host.title")}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{t("hero.host.description")}</p>
