@@ -96,7 +96,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             </CarouselContent>
             <CarouselPrevious aria-label={german ? "Vorheriges Foto" : "Previous photo"} onClick={() => { setPlaying(false); carouselApi?.scrollPrev(); }} className="left-3 sm:left-4 h-10 w-10 bg-background/50 border-border/30 text-foreground/80 hover:bg-background/75 hover:text-foreground shadow-sm" />
             <CarouselNext aria-label={german ? "Nächstes Foto" : "Next photo"} onClick={() => { setPlaying(false); carouselApi?.scrollNext(); }} className="right-3 sm:right-4 h-10 w-10 bg-background/50 border-border/30 text-foreground/80 hover:bg-background/75 hover:text-foreground shadow-sm" />
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1 rounded-full bg-background/90 px-2 shadow-sm">
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1 rounded-full bg-background/50 px-2 shadow-sm">
               {photos.map((photo, index) => (
                 <button key={photo.url} type="button" aria-label={german ? `Foto ${index + 1} anzeigen` : `Show photo ${index + 1}`} aria-current={selectedPhoto === index ? "true" : undefined} onClick={() => { setPlaying(false); carouselApi?.scrollTo(index); }} className="flex h-10 w-8 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-ring">
                   <span className={`h-2 w-2 rounded-full ${selectedPhoto === index ? "bg-primary" : "bg-muted-foreground/40"}`} />
