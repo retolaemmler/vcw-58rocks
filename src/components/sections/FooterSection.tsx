@@ -1,8 +1,9 @@
-import { Globe } from "lucide-react";
+import { Globe, Lock } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "@/lib/router-compat";
 
 const FooterSection = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   return (
     <footer className="py-10 px-4 sm:px-6 bg-foreground text-primary-foreground">
       <div className="max-w-5xl mx-auto">
@@ -24,6 +25,9 @@ const FooterSection = () => {
               <a href="https://vibehunt.me" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-primary-foreground/70 hover:text-primary-foreground transition-colors">
                 <Globe className="w-4 h-4" /> vibehunt.me
               </a>
+              <Link to={`/${i18n.language || "en"}/admin`} className="flex items-center gap-2 text-primary-foreground/70 hover:text-primary-foreground transition-colors">
+                <Lock className="w-4 h-4" /> {t("nav.internal")}
+              </Link>
             </div>
           </div>
         </div>
