@@ -74,7 +74,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
         <p className="whitespace-pre-line text-base sm:text-lg text-muted-foreground max-w-xl mx-auto mb-7 leading-relaxed">
           {t("hero.descriptionBefore")}
           <a href="https://www.lovable.dev" target="_blank" rel="noopener noreferrer" className="inline-flex items-center align-middle">
-            <img src={lovableLogo} alt="Lovable" width={644} height={110} className="h-3 sm:h-4 w-auto inline-block" />
+            <img src={lovableLogo} alt="Lovable" width={644} height={110} className="h-2.5 sm:h-3 w-auto inline-block" />
           </a>
           {t("hero.descriptionAfter")}
         </p>
