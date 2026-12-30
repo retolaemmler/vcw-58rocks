@@ -80,10 +80,29 @@ async function handle(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
+    const unauthorized = () => new Response(JSON.stringify({ error: "Unauthorized" }), {
+      status: 401,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+
+    // Survey statistics are for signed-in workshop admins only.
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader?.startsWith("Bearer ")) return unauthorized();
+    const userClient = createClient(
+      env("SUPABASE_URL")!,
+      env("SUPABASE_ANON_KEY")!,
+      { global: { headers: { Authorization: authHeader } } },
+    );
+    const { data: { user } } = await userClient.auth.getUser();
+    if (!user?.email) return unauthorized();
+
     const supabase = createClient(
       env("SUPABASE_URL")!,
       env("SUPABASE_SERVICE_ROLE_KEY")!,
     );
+    const { data: adminRow } = await supabase
+      .from("admin_allowed_emails").select("id").eq("email", user.email).maybeSingle();
+    if (!adminRow) return unauthorized();
 
     const { data: token } = await supabase
       .from("survey_tokens").select("id").eq("kind", KIND).limit(1).maybeSingle();

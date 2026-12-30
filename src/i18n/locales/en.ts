@@ -273,6 +273,7 @@ const en = {
     previewPdf: "Preview PDF",
     printPdf: "Print or Save PDF",
     invalidLink: "We couldn’t find a paid voucher for this link.",
+    lockedLink: "To keep your voucher private, it only opens in the browser you paid with or from the link in your confirmation email. Your code is in that email too.",
     paymentError: "We couldn’t open the payment page. Please try again.",
     previewAriaLabel: "Gift voucher preview",
     badge: "GIFT VOUCHER",

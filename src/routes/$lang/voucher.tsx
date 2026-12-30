@@ -26,9 +26,11 @@ const DRAFT_KEY = "vcw-gift-card-draft";
 
 export const Route = createFileRoute("/$lang/voucher")({
   staticData: { sitemap: false },
-  validateSearch: (search: Record<string, unknown>): { session_id?: string } => {
+  validateSearch: (search: Record<string, unknown>): { session_id?: string; key?: string } => {
     const sessionId = search["session_id"];
-    return typeof sessionId === "string" && /^cs_[a-zA-Z0-9_]+$/.test(sessionId) ? { session_id: sessionId } : {};
+    const key = search["key"];
+    if (typeof sessionId !== "string" || !/^cs_[a-zA-Z0-9_]+$/.test(sessionId)) return {};
+    return typeof key === "string" && /^[a-f0-9]{48}$/.test(key) ? { session_id: sessionId, key } : { session_id: sessionId };
   },
   head: ({ params }) => {
     const locale = params.lang === "de" ? "de" : "en";
@@ -66,11 +68,11 @@ function GiftVoucher() {
   const [sender, setSender] = useState("");
   const [message, setMessage] = useState(defaultMessage);
   const [messageEdited, setMessageEdited] = useState(false);
-  const { session_id: sessionId } = Route.useSearch();
+  const { session_id: sessionId, key: accessKey } = Route.useSearch();
   const buy = useServerFn(buyGiftVoucher);
   const load = useServerFn(getGiftVoucher);
   const [code, setCode] = useState<string | null>(null);
-  const [purchase, setPurchase] = useState<"idle" | "starting" | "confirming" | "delayed" | "invalid">(sessionId ? "confirming" : "idle");
+  const [purchase, setPurchase] = useState<"idle" | "starting" | "confirming" | "delayed" | "invalid" | "locked">(sessionId ? "confirming" : "idle");
   const [buyError, setBuyError] = useState<string | null>(null);
   const [qrDataUrl, setQrDataUrl] = useState("");
   const redemptionUrl = `https://vibecodeworkshop.ch/${lang}/redeem${code ? `?code=${encodeURIComponent(code)}` : ""}`;
@@ -108,7 +110,7 @@ function GiftVoucher() {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const check = async (attempt: number) => {
       try {
-        const result = await load({ data: { sessionId } });
+        const result = await load({ data: accessKey ? { sessionId, key: accessKey } : { sessionId } });
         if (stopped) return;
         if (result.status === "ready") {
           // Opened from the email link: fill in what the buyer wrote, unless this browser already has it.
@@ -124,6 +126,7 @@ function GiftVoucher() {
           return setCode(result.code);
         }
         if (result.status === "invalid") return setPurchase("invalid");
+        if (result.status === "locked") return setPurchase("locked");
       } catch { /* retry below */ }
       if (stopped) return;
       if (attempt >= 15) return setPurchase("delayed");
@@ -131,7 +134,7 @@ function GiftVoucher() {
     };
     void check(0);
     return () => { stopped = true; clearTimeout(timer); };
-  }, [sessionId, load]);
+  }, [sessionId, accessKey, load]);
 
   const startPurchase = async () => {
     setPurchase("starting");
@@ -178,6 +181,7 @@ function GiftVoucher() {
             {!code && purchase !== "confirming" && purchase !== "delayed" && (
               <div className="mt-2 text-center">
                 {purchase === "invalid" && <p role="alert" className="mb-2 text-sm text-destructive">{t("voucher.invalidLink")}</p>}
+                {purchase === "locked" && <p role="alert" className="mb-2 text-sm text-destructive">{t("voucher.lockedLink")}</p>}
                 {buyError && <p role="alert" className="mb-2 text-sm text-destructive">{buyError}</p>}
               </div>
             )}

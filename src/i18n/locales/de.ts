@@ -273,6 +273,7 @@ const de = {
     previewPdf: "PDF-Vorschau",
     printPdf: "Drucken oder als PDF speichern",
     invalidLink: "Für diesen Link konnten wir keinen bezahlten Gutschein finden.",
+    lockedLink: "Zum Schutz deines Gutscheins lässt er sich nur im Browser öffnen, in dem du bezahlt hast, oder über den Link in deiner Bestätigungs-E-Mail. Dort findest du auch deinen Code.",
     paymentError: "Die Zahlungsseite konnte nicht geöffnet werden. Bitte versuche es erneut.",
     previewAriaLabel: "Geschenkgutschein-Vorschau",
     badge: "GUTSCHEIN",

@@ -112,6 +112,30 @@ describe('gift voucher', () => {
     expect([...params.keys()].some((key) => key.includes('adjustable_quantity') || key === 'allow_promotion_codes')).toBe(false)
     expect(voucherCheckoutParams('https://vibecodeworkshop.ch', 'en').get('metadata[kind]')).toBe('gift_voucher')
   })
+  it('sends buyers back only to this site after checkout', async () => {
+    const { safeOrigin } = await import('@/lib/gift-voucher.server')
+    const site = 'https://vibecodeworkshop.ch'
+    expect(safeOrigin('https://www.vibecodeworkshop.ch')).toBe('https://www.vibecodeworkshop.ch')
+    expect(safeOrigin('https://vcw-58rocks.lovable.app')).toBe('https://vcw-58rocks.lovable.app')
+    expect(safeOrigin('https://id-preview--409521c4-d1ea-444d-a669-86945b8f9acc.lovable.app'))
+      .toBe('https://id-preview--409521c4-d1ea-444d-a669-86945b8f9acc.lovable.app')
+    for (const origin of ['http://localhost:3000', 'https://localhost', 'http://127.0.0.1:8080', 'https://someone-else.lovable.app',
+      'https://vibecodeworkshop.ch.evil.example', 'http://vibecodeworkshop.ch', 'https://vibecodeworkshop.ch:8443', 'not a url', null]) {
+      expect(safeOrigin(origin)).toBe(site)
+    }
+  })
+  it('opens a paid voucher only for the paying browser or the emailed link, not for the payment reference alone', async () => {
+    const { mayOpenVoucher, newVoucherAccessKey, isVoucherAccessKey, voucherCheckoutParams } = await import('@/lib/gift-voucher.server')
+    const key = newVoucherAccessKey()
+    expect(isVoucherAccessKey(key)).toBe(true)
+    expect(newVoucherAccessKey()).not.toBe(key)
+    expect(voucherCheckoutParams('https://vibecodeworkshop.ch', 'en', {}, key).get('metadata[access_key]')).toBe(key)
+    const metadata = { access_key: key }
+    expect(mayOpenVoucher(metadata, [])).toBe(false)
+    expect(mayOpenVoucher(metadata, [newVoucherAccessKey()])).toBe(false)
+    expect(mayOpenVoucher(metadata, [newVoucherAccessKey(), key])).toBe(true)
+    expect(mayOpenVoucher({}, [])).toBe(true) // bought before keys existed
+  })
   it('emails the code to the buyer and notifies Reto and Remy once per purchase', async () => {
     const send = vi.fn().mockResolvedValue({ sent: true })
     const data = { sessionId: purchase.sessionId, email: 'buyer@example.com', name: 'Buyer', amount: '299.00', code: 'VCW-AAAA-AAAA-AAAA', redeemUrl: 'r', cardUrl: 'c' }

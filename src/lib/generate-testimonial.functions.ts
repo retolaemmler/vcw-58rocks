@@ -29,7 +29,7 @@ async function handle(req: Request): Promise<Response> {
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
     // Require a valid survey/feedback token before using the AI generator.
-    if (!token || typeof token !== "string") {
+    if (!token || typeof token !== "string" || token.length > 200) {
       return new Response(JSON.stringify({ error: "Missing token" }), {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -37,10 +37,11 @@ async function handle(req: Request): Promise<Response> {
     }
     const { data: tokenRow } = await supabase
       .from("survey_tokens")
-      .select("id")
+      .select("id, kind")
       .eq("token", token)
       .maybeSingle();
-    if (!tokenRow) {
+    // Only feedback links may generate testimonials; prep-survey links cannot.
+    if (!tokenRow || !String(tokenRow.kind ?? "").includes("feedback")) {
       return new Response(JSON.stringify({ error: "Invalid token" }), {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },

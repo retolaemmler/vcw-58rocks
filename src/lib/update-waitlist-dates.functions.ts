@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 import { attachSupabaseAuth, env, runLegacyHandler } from "@/lib/legacy-handler";
+import { isValidEmail } from "@/lib/email-format";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -20,12 +21,12 @@ async function handle(req: Request): Promise<Response> {
 
   try {
     const body = await req.json();
-    const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+    const email = typeof body.email === "string" && body.email.length <= 400 ? body.email.trim().toLowerCase() : "";
     const datesInput = Array.isArray(body.preferred_dates) ? body.preferred_dates : [];
     const name = typeof body.name === "string" ? body.name.trim().slice(0, 200) : "";
     const company = typeof body.company === "string" ? body.company.trim().slice(0, 200) : "";
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) {
+    if (!isValidEmail(email)) {
       return new Response(JSON.stringify({ error: "Valid email is required" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },

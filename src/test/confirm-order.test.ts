@@ -7,10 +7,7 @@ const session = {
   id: 'cs_test_paid', payment_status: 'paid', metadata: { app: 'vibe-code-workshop' },
   customer_details: { email: 'buyer@example.com', name: 'Buyer' }, amount_total: 29900, currency: 'chf',
 }
-const savedOrder = {
-  customer_email: 'buyer@example.com', customer_name: 'Buyer', contact_name: 'Buyer',
-  amount_total: 29900, currency: 'chf',
-}
+const savedOrder = { id: 'order-1' }
 
 async function confirm(options: { existing?: boolean; paid?: boolean } = {}) {
   const send = vi.fn()
@@ -49,7 +46,7 @@ describe('browser confirmation never fulfills an order', () => {
       success: true,
       fulfillment: 'recorded',
       email_delivery: 'pending',
-      order: { customer_email: 'buyer@example.com', amount_total: 29900 },
+      order: { amount_total: 29900, currency: 'chf' },
     })
   })
 
@@ -61,8 +58,17 @@ describe('browser confirmation never fulfills an order', () => {
       success: true,
       fulfillment: 'webhook_pending',
       email_delivery: 'pending',
-      order: { customer_email: 'buyer@example.com', amount_total: 29900 },
+      order: { amount_total: 29900, currency: 'chf' },
     })
+  })
+
+  it('never returns the buyer\'s name or email to whoever holds the payment reference', async () => {
+    for (const existing of [true, false]) {
+      const { body } = await confirm({ existing })
+      expect(JSON.stringify(body)).not.toContain('buyer@example.com')
+      expect(JSON.stringify(body)).not.toContain('Buyer')
+      expect(Object.keys(body.order).sort()).toEqual(['amount_total', 'currency'])
+    }
   })
 
   it('rejects unpaid checkout sessions without saving an order', async () => {

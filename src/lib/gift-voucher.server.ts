@@ -10,30 +10,52 @@ export const VOUCHER_COUPON_ID = "vcw-gift-voucher";
 
 export type Lang = "en" | "de";
 
+const OUR_HOSTS = new Set(["vibecodeworkshop.ch", "www.vibecodeworkshop.ch", "vcw-58rocks.lovable.app"]);
+// This project's own preview addresses; no other lovable.app site and no local address qualifies.
+const OUR_PREVIEW_HOST = /^[a-z0-9-]+--409521c4-d1ea-444d-a669-86945b8f9acc\.lovable\.app$/;
+
 /** Checkout return links only ever point at this site. */
 export function safeOrigin(origin: string | null | undefined) {
   if (!origin) return SITE_URL;
   try {
-    const { protocol, hostname, host } = new URL(origin);
-    const ours = hostname === "vibecodeworkshop.ch" || hostname === "www.vibecodeworkshop.ch" ||
-      hostname.endsWith(".lovable.app") || hostname === "localhost";
-    return ours ? `${protocol}//${host}` : SITE_URL;
+    const { protocol, hostname, port } = new URL(origin);
+    const ours = protocol === "https:" && !port && (OUR_HOSTS.has(hostname) || OUR_PREVIEW_HOST.test(hostname));
+    return ours ? `https://${hostname}` : SITE_URL;
   } catch {
     return SITE_URL;
   }
+}
+
+const ACCESS_KEY_PATTERN = /^[a-f0-9]{48}$/;
+export const isVoucherAccessKey = (value: unknown): value is string => typeof value === "string" && ACCESS_KEY_PATTERN.test(value);
+
+/** A private key per purchase: the payment reference alone does not open the voucher. */
+export function newVoucherAccessKey() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(24)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * Whether the visitor may see this purchase's code and message: they hold its key, from the
+ * paying browser or the emailed link. Purchases made before keys existed open as before.
+ */
+export function mayOpenVoucher(metadata: Record<string, string> | null, presentedKeys: readonly string[]) {
+  const expected = metadata?.["access_key"];
+  if (!expected) return true;
+  return presentedKeys.includes(expected);
 }
 
 /** What the buyer wrote on the gift card; kept with the payment so the card opens filled in anywhere. */
 export interface GiftCardText { recipient: string; sender: string; message: string }
 const CARD_FIELDS = { recipient: ["gift_recipient", 60], sender: ["gift_sender", 60], message: ["gift_message", 240] } as const
 
-export function voucherCheckoutParams(origin: string, lang: Lang, card?: Partial<GiftCardText>) {
+export function voucherCheckoutParams(origin: string, lang: Lang, card?: Partial<GiftCardText>, accessKey?: string) {
   const cardMetadata: Record<string, string> = {};
   for (const field of ["recipient", "sender", "message"] as const) {
     const [key, max] = CARD_FIELDS[field];
     const value = card?.[field]?.trim().slice(0, max);
     if (value) cardMetadata[`metadata[${key}]`] = value;
   }
+  if (accessKey) cardMetadata["metadata[access_key]"] = accessKey;
   return new URLSearchParams({
     ...cardMetadata,
     mode: "payment",
@@ -84,18 +106,21 @@ async function stripe(path: string, body?: URLSearchParams): Promise<StripeSessi
 }
 
 export async function createVoucherCheckout(origin: string, lang: Lang, card?: Partial<GiftCardText>) {
-  const session = await stripe("checkout/sessions", voucherCheckoutParams(origin, lang, card));
+  const accessKey = newVoucherAccessKey();
+  const session = await stripe("checkout/sessions", voucherCheckoutParams(origin, lang, card, accessKey));
   if (!session?.url) throw new Error("Could not start the payment. Please try again.");
-  return { url: session.url };
+  return { url: session.url, accessKey };
 }
 
-export type VoucherStatus = { status: "ready"; code: string; card: GiftCardText } | { status: "pending" } | { status: "invalid" };
+export type VoucherStatus = { status: "ready"; code: string; card: GiftCardText } | { status: "pending" } | { status: "invalid" } | { status: "locked" };
 
 /** Read-only: the code itself is only ever created by the signed payment webhook. */
-export async function readVoucherForSession(sessionId: string): Promise<VoucherStatus> {
+export async function readVoucherForSession(sessionId: string, presentedKeys: readonly string[] = []): Promise<VoucherStatus> {
   const session = await stripe(`checkout/sessions/${sessionId}`);
   if (!session || session.payment_status !== "paid" || session.metadata?.["app"] !== APP_TAG ||
     session.metadata?.["kind"] !== VOUCHER_KIND) return { status: "invalid" };
+  // The payment reference alone is not enough: only the buyer's browser or emailed link opens it.
+  if (!mayOpenVoucher(session.metadata, presentedKeys)) return { status: "locked" };
   const { data, error } = await supabaseAdmin.from("gift_vouchers").select("code, revoked_at")
     .eq("stripe_session_id", session.id).maybeSingle();
   if (error) throw new Error("Could not load the voucher");

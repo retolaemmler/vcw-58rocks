@@ -5,8 +5,6 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
 interface OrderInfo {
-  customer_email: string;
-  customer_name: string | null;
   amount_total: number;
   currency: string;
 }
@@ -73,10 +71,10 @@ const Confirmation = () => {
 
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
               Your spot at the Vibe Code Workshop is reserved.
-              {order?.customer_email && (
+              {order && (
             emailDelivery === "pending" ?
             <> Your payment is confirmed. Your confirmation email will arrive shortly.</> :
-            <> A confirmation email has been sent to <span className="font-medium text-foreground">{order.customer_email}</span>.</>
+            <> A confirmation email has been sent to you.</>
             )}
             </p>
 

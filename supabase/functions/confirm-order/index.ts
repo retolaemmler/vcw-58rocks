@@ -109,9 +109,11 @@ Deno.serve(async (req) => {
     // This browser-called endpoint verifies payment and reads back the webhook's
     // order when available, but never performs fulfillment itself.
     const supabase = createClient(backendUrl, backendKey);
+    // The payment reference does not prove who is asking, so this only checks that the
+    // order exists and never returns the buyer's name or email address.
     const { data: existingOrder, error: orderError } = await supabase
       .from("orders")
-      .select("customer_email, customer_name, contact_name, amount_total, currency")
+      .select("id")
       .eq("stripe_session_id", session.id)
       .maybeSingle();
 
@@ -120,22 +122,12 @@ Deno.serve(async (req) => {
       throw new Error("Failed to read order");
     }
 
-    const customerEmail = session.customer_details?.email ?? session.customer_email;
-    const customerCompanyName = session.customer_details?.business_name ?? session.customer_details?.name ?? null;
-    const contactName = session.customer_details?.individual_name ?? session.customer_details?.name ?? null;
-
     return new Response(
       JSON.stringify({
         success: true,
         email_delivery: "pending",
         fulfillment: existingOrder ? "recorded" : "webhook_pending",
-        order: existingOrder ?? {
-          customer_email: customerEmail,
-          customer_name: customerCompanyName,
-          contact_name: contactName,
-          amount_total: session.amount_total,
-          currency: session.currency,
-        },
+        order: { amount_total: session.amount_total, currency: session.currency },
       }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );

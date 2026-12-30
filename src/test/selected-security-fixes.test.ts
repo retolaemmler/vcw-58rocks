@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { isValidEmail } from '@/lib/email-format'
 
 const slides = readFileSync('src/lib/zugerberg-slides-data.functions.ts', 'utf8')
 const testimonials = readFileSync('src/lib/generate-testimonial.functions.ts', 'utf8')
@@ -27,6 +28,28 @@ describe('selected public endpoint protections', () => {
     expect(waitlist).not.toContain('.select(')
     expect(waitlist).toContain('error: "Lookup unavailable"')
     expect(waitlist).toContain('insertError.code !== "23505"')
+  })
+
+  it('shows workshop survey statistics to signed-in admins only', () => {
+    const adminCheck = slides.indexOf('admin_allowed_emails')
+    expect(adminCheck).toBeGreaterThan(-1)
+    expect(slides).toContain('auth.getUser()')
+    expect(adminCheck).toBeLessThan(slides.indexOf('.from("survey_responses")'))
+  })
+
+  it('checks waitlist emails quickly, however long or oddly shaped the input is', () => {
+    expect(isValidEmail('anna@example.com')).toBe(true)
+    for (const bad of ['', 'anna', 'anna@', '@example.com', 'anna@example', 'a@@b.c', 'an na@example.com', 'anna@example.', `a@${'b'.repeat(400)}.com`]) {
+      expect(isValidEmail(bad)).toBe(false)
+    }
+    const started = performance.now()
+    expect(isValidEmail(`a@${'.'.repeat(200_000)}@`)).toBe(false)
+    expect(performance.now() - started).toBeLessThan(50)
+    expect(waitlist).not.toContain('[^\\s@]+@')
+  })
+
+  it('lets only feedback links generate testimonials', () => {
+    expect(testimonials).toContain('.includes("feedback")')
   })
 
   it('requires a query token for the June survey with no built-in fallback', () => {

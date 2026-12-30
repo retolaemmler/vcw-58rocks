@@ -225,10 +225,12 @@ Deno.serve(async (req) => {
       });
       if (customerEmail) {
         const lang = metadata.lang === "de" ? "de" : "en";
+        // The emailed card link carries the purchase's private key; the payment reference alone opens nothing.
+        const accessKey = /^[a-f0-9]{48}$/.test(metadata.access_key ?? "") ? `&key=${metadata.access_key}` : "";
         await dispatchVoucherEmails({
           sessionId: session.id, email: customerEmail, name: displayName, amount: amountFormatted, code,
           redeemUrl: `${SITE_URL}/${lang}/redeem?code=${code}`,
-          cardUrl: `${SITE_URL}/${lang}/voucher?session_id=${session.id}`,
+          cardUrl: `${SITE_URL}/${lang}/voucher?session_id=${session.id}${accessKey}`,
         }, sendTemplateEmail);
       }
       return new Response(JSON.stringify({ received: true }), {
