@@ -86,7 +86,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
         </p>
 
         <Carousel opts={{ loop: true }} setApi={setCarouselApi} aria-label={german ? "Workshop-Fotos" : "Workshop photos"} className="mt-8">
-          <div className="relative overflow-hidden rounded-2xl border border-border/70">
+          <div className="group/photo relative overflow-hidden rounded-2xl border border-border/70">
             <CarouselContent>
               {photos.map((photo, index) => (
                 <CarouselItem key={photo.url} aria-label={`${index + 1} / ${photos.length}`}>
@@ -94,9 +94,9 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious aria-label={german ? "Vorheriges Foto" : "Previous photo"} onClick={() => { setPlaying(false); carouselApi?.scrollPrev(); }} className="left-3 sm:left-4 h-10 w-10 bg-background/50 border-border/30 text-foreground/80 hover:bg-background/75 hover:text-foreground shadow-sm" />
-            <CarouselNext aria-label={german ? "Nächstes Foto" : "Next photo"} onClick={() => { setPlaying(false); carouselApi?.scrollNext(); }} className="right-3 sm:right-4 h-10 w-10 bg-background/50 border-border/30 text-foreground/80 hover:bg-background/75 hover:text-foreground shadow-sm" />
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1 rounded-full bg-background/50 px-2 shadow-sm">
+            <CarouselPrevious aria-label={german ? "Vorheriges Foto" : "Previous photo"} onClick={() => { setPlaying(false); carouselApi?.scrollPrev(); }} className="left-3 sm:left-4 h-10 w-10 bg-transparent border-background/80 text-background group-hover/photo:bg-background group-hover/photo:border-border group-hover/photo:text-foreground group-focus-within/photo:bg-background group-focus-within/photo:text-foreground hover:bg-background hover:text-foreground transition-colors" />
+            <CarouselNext aria-label={german ? "Nächstes Foto" : "Next photo"} onClick={() => { setPlaying(false); carouselApi?.scrollNext(); }} className="right-3 sm:right-4 h-10 w-10 bg-transparent border-background/80 text-background group-hover/photo:bg-background group-hover/photo:border-border group-hover/photo:text-foreground group-focus-within/photo:bg-background group-focus-within/photo:text-foreground hover:bg-background hover:text-foreground transition-colors" />
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1 rounded-full border border-background/80 bg-transparent px-2 group-hover/photo:bg-background group-hover/photo:border-border group-focus-within/photo:bg-background transition-colors">
               {photos.map((photo, index) => (
                 <button key={photo.url} type="button" aria-label={german ? `Foto ${index + 1} anzeigen` : `Show photo ${index + 1}`} aria-current={selectedPhoto === index ? "true" : undefined} onClick={() => { setPlaying(false); carouselApi?.scrollTo(index); }} className="flex h-10 w-8 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-ring">
                   <span className={`h-2 w-2 rounded-full ${selectedPhoto === index ? "bg-primary" : "bg-muted-foreground/40"}`} />
