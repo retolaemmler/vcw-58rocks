@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Calendar, MapPin, Users, Mail, Check, Download } from "lucide-react";
+import { Sparkles, Calendar, MapPin, Users, Mail, Check, Download, Pause, Play } from "lucide-react";
 import lovableLogo from "@/assets/lovable-logo.png";
 import expertBadge from "@/assets/lovable-expert-2026.png.asset.json";
 import coachesTeamImg from "@/assets/coaches-duo-2.png.asset.json";
@@ -28,6 +28,26 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
   const { t, i18n } = useTranslation();
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [selectedPhoto, setSelectedPhoto] = useState(0);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPlaying(!motion.matches);
+    const onChange = () => { if (motion.matches) setPlaying(false); };
+    motion.addEventListener("change", onChange);
+    return () => motion.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!carouselApi || !playing) return;
+    const timer = window.setInterval(() => carouselApi.scrollNext(), 6000);
+    const onInteraction = () => setPlaying(false);
+    carouselApi.on("pointerDown", onInteraction);
+    return () => {
+      window.clearInterval(timer);
+      carouselApi.off("pointerDown", onInteraction);
+    };
+  }, [carouselApi, playing]);
   const german = i18n.language.startsWith("de");
   const photos = [
     { url: coachesTeamImg.url, alt: "Reto Lämmler and Remy Blaettler at a Vibe Code Workshop", position: "object-[center_30%]" },
@@ -66,7 +86,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
         </p>
 
         <Carousel opts={{ loop: true }} setApi={setCarouselApi} aria-label={german ? "Workshop-Fotos" : "Workshop photos"} className="mt-8">
-          <div className="overflow-hidden rounded-2xl border border-border/70">
+          <div className="relative overflow-hidden rounded-2xl border border-border/70">
             <CarouselContent>
               {photos.map((photo, index) => (
                 <CarouselItem key={photo.url} aria-label={`${index + 1} / ${photos.length}`}>
@@ -74,17 +94,20 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
                 </CarouselItem>
               ))}
             </CarouselContent>
+            <CarouselPrevious aria-label={german ? "Vorheriges Foto" : "Previous photo"} onClick={() => { setPlaying(false); carouselApi?.scrollPrev(); }} className="left-3 sm:left-4 h-10 w-10 bg-background/90 text-foreground shadow-sm" />
+            <CarouselNext aria-label={german ? "Nächstes Foto" : "Next photo"} onClick={() => { setPlaying(false); carouselApi?.scrollNext(); }} className="right-3 sm:right-4 h-10 w-10 bg-background/90 text-foreground shadow-sm" />
           </div>
           <div className="mt-3 flex items-center justify-center gap-4">
-            <CarouselPrevious aria-label={german ? "Vorheriges Foto" : "Previous photo"} className="static translate-y-0 h-10 w-10" />
             <div className="flex items-center gap-1">
               {photos.map((photo, index) => (
-                <button key={photo.url} type="button" aria-label={german ? `Foto ${index + 1} anzeigen` : `Show photo ${index + 1}`} aria-current={selectedPhoto === index ? "true" : undefined} onClick={() => carouselApi?.scrollTo(index)} className="flex h-10 w-8 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-ring">
+                <button key={photo.url} type="button" aria-label={german ? `Foto ${index + 1} anzeigen` : `Show photo ${index + 1}`} aria-current={selectedPhoto === index ? "true" : undefined} onClick={() => { setPlaying(false); carouselApi?.scrollTo(index); }} className="flex h-10 w-8 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-ring">
                   <span className={`h-2 w-2 rounded-full ${selectedPhoto === index ? "bg-primary" : "bg-muted-foreground/40"}`} />
                 </button>
               ))}
             </div>
-            <CarouselNext aria-label={german ? "Nächstes Foto" : "Next photo"} className="static translate-y-0 h-10 w-10" />
+            <Button type="button" variant="outline" size="icon" aria-label={german ? (playing ? "Diashow pausieren" : "Diashow starten") : (playing ? "Pause slideshow" : "Play slideshow")} onClick={() => setPlaying((value) => !value)} className="h-10 w-10 rounded-full">
+              {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+            </Button>
           </div>
         </Carousel>
         </div>
