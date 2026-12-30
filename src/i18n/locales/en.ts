@@ -6,6 +6,7 @@ const en = {
     requirements: "Requirements",
     coaches: "Coaches",
     tickets: "Tickets",
+    voucher: "Gift voucher",
     newsletter: "Newsletter",
     internal: "Internal",
     contact: "Contact",

@@ -114,6 +114,12 @@ const Navbar = ({ activeTab, solid = false }: NavbarProps) => {
             </button>
           ))}
           <button
+            onClick={() => navigate(`/${i18n.language || "en"}/voucher`)}
+            className="text-[13px] font-medium transition-colors text-muted-foreground hover:text-foreground"
+          >
+            {t("nav.voucher")}
+          </button>
+          <button
             onClick={() => navigate(`/${i18n.language || "en"}/contact`)}
             className="text-[13px] font-medium transition-colors text-muted-foreground hover:text-foreground"
           >
@@ -151,6 +157,12 @@ const Navbar = ({ activeTab, solid = false }: NavbarProps) => {
               {link.label}
             </button>
           ))}
+          <button
+            onClick={() => { setMobileOpen(false); navigate(`/${i18n.language || "en"}/voucher`); }}
+            className="block w-full text-left py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+          >
+            {t("nav.voucher")}
+          </button>
           <button
             onClick={() => { setMobileOpen(false); navigate(`/${i18n.language || "en"}/contact`); }}
             className="block w-full text-left py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
