@@ -10,6 +10,7 @@ export const Route = createFileRoute("/$lang/confirmation")({
     { property: "og:description", content: "Your Vibe Code Workshop ticket and payment confirmation." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex, nofollow" },
   ] }),
   component: Confirmation,
 });

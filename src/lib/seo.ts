@@ -95,3 +95,26 @@ export function homeStructuredData(locale: Locale) {
     },
   ];
 }
+
+/** Pages meant for one person or for staff (surveys, admin, receipts): own title, kept out of search. */
+export function privatePageHead(title: string) {
+  const full = `${title} — Vibe Code Workshop`;
+  return {
+    meta: [
+      { title: full },
+      { property: "og:title", content: full },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  };
+}
+
+export const IDEAS_META = {
+  en: {
+    title: "App Idea Generator — Vibe Code Workshop",
+    description: "Describe your interest area and get AI-generated app ideas you can build in the Vibe Code Workshop.",
+  },
+  de: {
+    title: "App-Ideen-Generator — Vibe Code Workshop",
+    description: "Beschreibe dein Interessensgebiet und erhalte KI-generierte App-Ideen, die du im Vibe Code Workshop bauen kannst.",
+  },
+} as const;
