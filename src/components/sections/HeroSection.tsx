@@ -10,6 +10,8 @@ import workshopHandsOn from "@/assets/workshop-hands-on-1200.webp.asset.json";
 import workshopHandsOnSmall from "@/assets/workshop-hands-on-800.webp.asset.json";
 import workshopTimberRoom from "@/assets/workshop-timber-room-1200.webp.asset.json";
 import workshopTimberRoomSmall from "@/assets/workshop-timber-room-800.webp.asset.json";
+import workshopPresentation from "@/assets/workshop-presentation-1200.webp.asset.json";
+import workshopPresentationSmall from "@/assets/workshop-presentation-800.webp.asset.json";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, type CarouselApi } from "@/components/ui/carousel";
 import flyerPdf from "@/assets/Vibe_Coding_Workshop_Flyer.pdf.asset.json";
 import WaitlistSignup from "@/components/NewsletterSignup";
@@ -56,6 +58,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
     { url: coachesTeamImg.url, small: coachesTeamImgSmall.url, alt: "Reto Lämmler and Remy Blaettler at a Vibe Code Workshop", position: "object-[center_30%]" },
     { url: workshopHandsOn.url, small: workshopHandsOnSmall.url, alt: german ? "Teilnehmende bauen Apps im Workshop" : "Participants building apps during the workshop", position: "object-center" },
     { url: workshopTimberRoom.url, small: workshopTimberRoomSmall.url, alt: german ? "Workshop in einem Raum mit Holzbalken" : "Workshop in a timber-beamed room", position: "object-center" },
+    { url: workshopPresentation.url, small: workshopPresentationSmall.url, alt: german ? "Reto Lämmler präsentiert die Organisatoren auf einem grossen Bildschirm" : "Reto Lämmler presenting the workshop organizers on a large screen", position: "object-center" },
   ];
 
   return (
