@@ -75,7 +75,6 @@ function GiftVoucher() {
   const [qrDataUrl, setQrDataUrl] = useState("");
   const redemptionUrl = `https://vibecodeworkshop.ch/${lang}/redeem${code ? `?code=${encodeURIComponent(code)}` : ""}`;
   const includes = t("voucher.includes", { returnObjects: true }) as string[];
-  const occasions = t("voucher.occasions", { returnObjects: true }) as string[];
 
   useEffect(() => {
     if (!messageEdited) setMessage(defaultMessage);
@@ -158,9 +157,6 @@ function GiftVoucher() {
           <p className="mb-3 flex items-center justify-center gap-2 text-sm font-semibold text-primary"><Gift className="size-4" /> {t("voucher.eyebrow")}</p>
           <h1 className="font-display text-4xl font-semibold tracking-[-0.045em] leading-[1.08] text-foreground sm:text-5xl">{t("voucher.headline")}</h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{t("voucher.intro")}</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-2">
-            {occasions.map((occasion) => <span key={occasion} className="rounded-full border border-border/70 bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground">{occasion}</span>)}
-          </div>
         </header>
       </div>
 

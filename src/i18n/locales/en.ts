@@ -266,7 +266,6 @@ const en = {
     eyebrow: "A gift with a future",
     headline: "A gift made for curious minds.",
     intro: "For employees, friends, birthdays and more. Give a Vibe Code Workshop evening and help someone turn an idea into a real app.",
-    occasions: ["Employees", "Friends", "Birthdays & more"],
     personalizeHint: "Click any dashed field on the voucher to personalize.",
     buyButton: "Buy voucher · CHF 299",
     previewPdf: "Preview PDF",
