@@ -1,13 +1,12 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Linkedin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import retoImg from "@/assets/Reto-avatar.webp";
 import remyImg from "@/assets/Remy-avatar.webp";
 
 const coaches = [
-  { name: "Reto Lämmler", roleKey: "reto", initials: "RL", image: retoImg, linkedin: "https://www.linkedin.com/in/rlaemmler/", ambassador: true },
-  { name: "Remy Blaettler", roleKey: "remy", initials: "RB", image: remyImg, linkedin: "https://www.linkedin.com/in/remyblaettler/", ambassador: true },
+  { name: "Reto Lämmler", roleKey: "reto", initials: "RL", image: retoImg, linkedin: "https://www.linkedin.com/in/rlaemmler/" },
+  { name: "Remy Blaettler", roleKey: "remy", initials: "RB", image: remyImg, linkedin: "https://www.linkedin.com/in/remyblaettler/" },
 ];
 
 const HostsSection = () => {
@@ -36,11 +35,6 @@ const HostsSection = () => {
               <p className="text-sm text-muted-foreground mt-1">{t(`coaches.roles.${host.roleKey}`)}</p>
               <p className="text-sm text-muted-foreground leading-relaxed mt-4">{t(`coaches.bios.${host.roleKey}`)}</p>
               <div className="flex flex-col items-center gap-2 mt-2">
-                {host.ambassador && (
-                  <Badge className="px-3 py-1 bg-primary/10 text-primary border-primary/20 hover:bg-primary/15 text-xs">
-                    {t("coaches.ambassador")}
-                  </Badge>
-                )}
                 <a href={host.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary hover:text-primary/80 text-sm transition-colors">
                   <Linkedin className="w-4 h-4" />
                   LinkedIn
