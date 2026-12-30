@@ -3,7 +3,7 @@ import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useTranslation } from "react-i18next";
 import QRCode from "qrcode";
-import { Gift, TreePine, Snowflake, Check, CalendarDays, Ticket, Loader2, PencilLine, Eye, Printer } from "lucide-react";
+import { Gift, Check, CalendarDays, Ticket, Loader2, PencilLine, Eye, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,12 +13,12 @@ import { buyGiftVoucher, getGiftVoucher } from "@/lib/gift-voucher.functions";
 
 const HEAD_META = {
   en: {
-    title: "Christmas Gift Voucher — Vibe Code Workshop",
-    description: "Give an evening of creativity: a CHF 250 Christmas gift voucher for any upcoming Vibe Code Workshop evening, by 58rocks GmbH. Personalize it, print it, and let the recipient choose the date.",
+    title: "Gift Voucher — Vibe Code Workshop",
+    description: "A CHF 299 Vibe Code Workshop gift voucher for employees, friends, birthdays and more. Personalize it, print it, and let the recipient choose any upcoming evening workshop.",
   },
   de: {
-    title: "Weihnachtsgutschein — Vibe Code Workshop",
-    description: "Verschenke einen Abend voller Kreativität: Ein Weihnachtsgutschein für CHF 250 für einen kommenden Vibe Code Workshop Abend von 58rocks GmbH. Personalisieren, ausdrucken und den Termin frei wählen lassen.",
+    title: "Geschenkgutschein — Vibe Code Workshop",
+    description: "Ein Geschenkgutschein für CHF 299 für Mitarbeitende, Freunde, Geburtstage und mehr. Personalisieren, ausdrucken und einen kommenden Vibe Code Workshop Abend frei wählen lassen.",
   },
 } as const;
 
@@ -54,10 +54,10 @@ export const Route = createFileRoute("/$lang/voucher")({
       links: [{ rel: "canonical", href: `https://vibecodeworkshop.ch/${locale}/voucher` }],
     };
   },
-  component: ChristmasVoucher,
+  component: GiftVoucher,
 });
 
-function ChristmasVoucher() {
+function GiftVoucher() {
   const { lang } = Route.useParams();
   const { t } = useTranslation();
   const hydrated = useHydrated();
@@ -75,6 +75,7 @@ function ChristmasVoucher() {
   const [qrDataUrl, setQrDataUrl] = useState("");
   const redemptionUrl = `https://vibecodeworkshop.ch/${lang}/redeem${code ? `?code=${encodeURIComponent(code)}` : ""}`;
   const includes = t("voucher.includes", { returnObjects: true }) as string[];
+  const occasions = t("voucher.occasions", { returnObjects: true }) as string[];
 
   useEffect(() => {
     if (!messageEdited) setMessage(defaultMessage);
@@ -152,50 +153,42 @@ function ChristmasVoucher() {
         <Navbar solid />
       </div>
       <main className="voucher-content min-h-screen px-4 pb-8 pt-24 sm:px-8 sm:pb-12 sm:pt-28">
-      <div className="voucher-screen-only mx-auto max-w-6xl">
-        <header className="mb-10 mt-10 max-w-2xl lg:max-w-none">
-          <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary"><Snowflake className="size-4" /> {t("voucher.eyebrow")}</p>
-          <h1 className="font-display text-4xl font-bold tracking-tight text-festive-brown sm:text-5xl lg:whitespace-nowrap">{t("voucher.headline")}</h1>
-          <p className="mt-4 text-lg text-muted-foreground">{t("voucher.intro")}</p>
+      <div className="voucher-screen-only mx-auto max-w-3xl">
+        <header className="mb-10 mt-10 text-center">
+          <p className="mb-3 flex items-center justify-center gap-2 text-sm font-semibold text-primary"><Gift className="size-4" /> {t("voucher.eyebrow")}</p>
+          <h1 className="font-display text-4xl font-semibold tracking-[-0.045em] leading-[1.08] text-foreground sm:text-5xl">{t("voucher.headline")}</h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{t("voucher.intro")}</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
+            {occasions.map((occasion) => <span key={occasion} className="rounded-full border border-border/70 bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground">{occasion}</span>)}
+          </div>
         </header>
       </div>
 
-      <div className="voucher-layout mx-auto max-w-6xl">
+      <div className="voucher-layout mx-auto max-w-4xl">
         <div className="min-w-0">
           <div className="voucher-screen-only mb-4">
-            <div className="flex flex-wrap items-center justify-start gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 {!code && purchase !== "confirming" && purchase !== "delayed" && (
-                  <Button disabled={!hydrated || purchase === "starting"} onClick={() => void startPurchase()}>
+                  <Button size="lg" className="rounded-xl font-medium" disabled={!hydrated || purchase === "starting"} onClick={() => void startPurchase()}>
                     {purchase === "starting" ? <Loader2 className="animate-spin" /> : <Gift />} {t("voucher.buyButton")}
                   </Button>
                 )}
-                <Button type="button" variant="outline" disabled={!hydrated} onClick={() => window.print()}>
+                <Button type="button" variant="outline" size="lg" className="rounded-xl font-medium" disabled={!hydrated} onClick={() => window.print()}>
                   {code ? <Printer /> : <Eye />} {t(code ? "voucher.printPdf" : "voucher.previewPdf")}
                 </Button>
               </div>
             </div>
             {!code && purchase !== "confirming" && purchase !== "delayed" && (
-              <div className="mt-2 text-right">
+              <div className="mt-2 text-center">
                 {purchase === "invalid" && <p role="alert" className="mb-2 text-sm text-destructive">{t("voucher.invalidLink")}</p>}
                 {buyError && <p role="alert" className="mb-2 text-sm text-destructive">{buyError}</p>}
               </div>
             )}
           </div>
-        <article aria-label={t("voucher.previewAriaLabel")} className="gift-voucher relative isolate overflow-hidden rounded-3xl border border-festive-gold/50 p-7 shadow-lg sm:p-12">
-          <div aria-hidden="true" className="voucher-ribbon absolute inset-x-0 top-0 h-2" />
-          <svg aria-hidden="true" viewBox="0 0 150 150" className="voucher-ornaments pointer-events-none absolute right-5 top-0 -z-10 w-28 sm:right-10 sm:w-36" fill="none">
-            <path d="M35 0v62M105 0v34" stroke="var(--festive-gold)" strokeWidth="1.5" />
-            <rect x="30" y="61" width="10" height="7" rx="2" fill="var(--festive-gold)" />
-            <circle cx="35" cy="89" r="22" fill="var(--festive-berry)" />
-            <path d="M14 89h42M35 68c-13 12-13 30 0 43M35 68c13 12 13 30 0 43" stroke="var(--festive-gold)" strokeWidth="1" />
-            <rect x="100" y="33" width="10" height="7" rx="2" fill="var(--festive-gold)" />
-            <circle cx="105" cy="60" r="21" fill="var(--festive-evergreen)" />
-            <path d="m105 47 3 9 9 4-9 3-3 10-3-10-9-3 9-4Z" fill="var(--festive-gold)" />
-          </svg>
-          <div aria-hidden="true" className="pointer-events-none absolute bottom-16 right-4 -z-10 flex items-end text-festive-evergreen/10"><TreePine className="size-24" strokeWidth={1} /><TreePine className="-ml-10 size-40" strokeWidth={1} /></div>
-          <div className="mb-9 mt-4 inline-flex items-center gap-2 rounded-full border border-festive-gold/40 bg-festive-paper px-4 py-2 text-xs font-semibold uppercase tracking-widest text-festive-berry"><Gift className="size-4 shrink-0" /> {t("voucher.badge")}</div>
-          <h2 className="voucher-title text-4xl font-bold leading-tight sm:text-5xl">{t("voucher.cardTitle")}</h2>
+        <article aria-label={t("voucher.previewAriaLabel")} className="gift-voucher rounded-2xl border border-border/70 bg-card p-7 shadow-xs sm:p-12">
+          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-primary"><Gift className="size-4 shrink-0" /> {t("voucher.badge")}</div>
+          <h2 className="font-display text-4xl font-semibold tracking-[-0.035em] leading-tight text-foreground sm:text-5xl">{t("voucher.cardTitle")}</h2>
           <p className="mt-4 max-w-md text-muted-foreground">{t("voucher.cardSubtitle")}</p>
 
           <div className="my-8 grid grid-cols-2 gap-6 border-y border-border py-6">
@@ -215,9 +208,9 @@ function ChristmasVoucher() {
             <p className="flex items-center gap-3"><CalendarDays className="size-4 shrink-0 text-primary" /> {t("voucher.validity")}</p>
             <p className="text-muted-foreground">{t("voucher.choiceOfDate")}</p>
           </div>
-          <div className="mt-6 grid grid-cols-[minmax(0,1fr)_80px] items-center gap-3 rounded-2xl border border-dashed border-festive-gold bg-festive-paper p-4 sm:grid-cols-[minmax(0,1fr)_112px] sm:gap-4">
+          <div className="mt-6 grid grid-cols-[minmax(0,1fr)_80px] items-center gap-3 rounded-2xl border border-dashed border-primary/30 bg-section-alt p-4 sm:grid-cols-[minmax(0,1fr)_112px] sm:gap-4">
             <div className="min-w-0">
-              <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground"><Ticket className="size-4 shrink-0 text-festive-berry" /> {t("voucher.codeLabel")}</p>
+              <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground"><Ticket className="size-4 shrink-0 text-primary" /> {t("voucher.codeLabel")}</p>
               <p data-testid="voucher-code" className={`mt-2 font-mono text-xl font-semibold tracking-wider ${code ? "break-all" : "break-normal text-balance"}`}>{code ?? t("voucher.codePending")}</p>
               <p className="mt-2 wrap-anywhere text-sm text-muted-foreground">{t("voucher.redeemPrefix")} <span className="font-medium text-foreground">vibecodeworkshop.ch/{lang}/redeem</span> {t("voucher.redeemSuffix")}</p>
             </div>

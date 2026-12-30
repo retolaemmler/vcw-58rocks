@@ -71,11 +71,11 @@ function RedeemVoucher() {
       <Navbar solid />
       <main className="px-4 pb-12 pt-24 sm:px-8 sm:pb-16 sm:pt-28">
       <div className="mx-auto max-w-xl">
-        <section className="gift-voucher mt-10 rounded-3xl border border-festive-gold/50 p-7 shadow-lg sm:p-10">
-          <p className="flex items-center gap-2 text-sm font-semibold text-festive-berry"><Gift className="size-4 shrink-0" /> {t("redeem.eyebrow")}</p>
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">{t("redeem.title")}</h1>
+        <section className="gift-voucher mt-10 rounded-2xl border border-border/70 bg-card p-7 shadow-xs sm:p-10">
+          <p className="flex items-center gap-2 text-sm font-semibold text-primary"><Gift className="size-4 shrink-0" /> {t("redeem.eyebrow")}</p>
+          <h1 className="mt-3 font-display text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">{t("redeem.title")}</h1>
           <p className="mt-3 text-muted-foreground">{t("redeem.description")}</p>
-          <div className="mt-6 space-y-2 rounded-2xl border border-border bg-card p-4 text-sm">
+          <div className="mt-6 space-y-2 rounded-2xl border border-border/70 bg-section-alt p-4 text-sm">
             <p className="flex items-center gap-3"><CalendarDays className="size-4 shrink-0 text-primary" /> {t("hero.masterclass.date")}</p>
             <p className="flex items-center gap-3"><MapPin className="size-4 shrink-0 text-primary" /> {t("hero.masterclass.location")}</p>
           </div>
@@ -85,7 +85,7 @@ function RedeemVoucher() {
               placeholder="VCW-XXXX-XXXX-XXXX" className="font-mono uppercase tracking-wider" value={code}
               onChange={(event) => setCode(event.target.value)} />
             {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
-            <Button type="submit" className="mt-5 w-full" disabled={!hydrated || busy}>
+            <Button type="submit" size="lg" className="mt-5 w-full rounded-xl font-medium" disabled={!hydrated || busy}>
               {busy ? <Loader2 className="animate-spin" /> : <Ticket />} {t("redeem.submit")}
             </Button>
           </form>

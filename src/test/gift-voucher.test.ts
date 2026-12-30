@@ -37,25 +37,25 @@ function memoryStore() {
   }
   return { rows, store }
 }
-const purchase = { sessionId: 'cs_live_voucher_1', email: 'buyer@example.com', name: 'Buyer', amountTotal: 25000, currency: 'chf' }
+const purchase = { sessionId: 'cs_live_voucher_1', email: 'buyer@example.com', name: 'Buyer', amountTotal: 29900, currency: 'chf' }
 
 describe('gift voucher', () => {
-  it('costs CHF 250', () => {
-    expect(VOUCHER_PRICE_CHF).toBe(250)
+  it('costs CHF 299', () => {
+    expect(VOUCHER_PRICE_CHF).toBe(299)
   })
   it('uses the new gift voucher price for a one-time checkout', async () => {
     const { voucherCheckoutParams } = await import('@/lib/gift-voucher.server')
     const params = voucherCheckoutParams('https://vibecodeworkshop.ch', 'en')
-    expect(params.get('line_items[0][price]')).toBe('price_1UpYfgDg2gRnG3ush1OzCnaM')
+    expect(params.get('line_items[0][price]')).toBe('price_1UsMlSDg2gRnG3usFPR77gJQ')
     expect(params.get('mode')).toBe('payment')
     expect(params.get('line_items[0][quantity]')).toBe('1')
     expect(params.has('allow_promotion_codes')).toBe(false)
   })
   it('keeps the names and message with the payment so the emailed card link opens filled in', async () => {
     const { voucherCheckoutParams } = await import('@/lib/gift-voucher.server')
-    const params = voucherCheckoutParams('https://vibecodeworkshop.ch', 'de', { recipient: ' Anna ', sender: '', message: 'Frohe Weihnachten!' })
+    const params = voucherCheckoutParams('https://vibecodeworkshop.ch', 'de', { recipient: ' Anna ', sender: '', message: 'Happy birthday!' })
     expect(params.get('metadata[gift_recipient]')).toBe('Anna')
-    expect(params.get('metadata[gift_message]')).toBe('Frohe Weihnachten!')
+    expect(params.get('metadata[gift_message]')).toBe('Happy birthday!')
     expect(params.has('metadata[gift_sender]')).toBe(false)
   })
   it('creates exactly one code per paid voucher, even when the payment event repeats', async () => {
@@ -114,7 +114,7 @@ describe('gift voucher', () => {
   })
   it('emails the code to the buyer and notifies Reto and Remy once per purchase', async () => {
     const send = vi.fn().mockResolvedValue({ sent: true })
-    const data = { sessionId: purchase.sessionId, email: 'buyer@example.com', name: 'Buyer', amount: '250.00', code: 'VCW-AAAA-AAAA-AAAA', redeemUrl: 'r', cardUrl: 'c' }
+    const data = { sessionId: purchase.sessionId, email: 'buyer@example.com', name: 'Buyer', amount: '299.00', code: 'VCW-AAAA-AAAA-AAAA', redeemUrl: 'r', cardUrl: 'c' }
     await dispatchVoucherEmails(data, send)
     await dispatchVoucherEmails(data, send)
     expect(send.mock.calls.slice(0, 3).map((call) => call[1])).toEqual(['buyer@example.com', 'rlaemmler@gmail.com', 'remy.blaettler@gmail.com'])

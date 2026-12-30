@@ -4,10 +4,10 @@ import type { TemplateEntry } from './registry.ts'
 
 interface Props { name?: string; email?: string; amount?: string; code?: string; redeemUrl?: string; cardUrl?: string }
 const colors = { white: '#ffffff', teal: 'hsl(174, 72%, 40%)', muted: 'hsl(210, 20%, 97%)', ink: 'hsl(220, 20%, 10%)' }
-const preview = { name: 'Reto', email: 'buyer@example.com', amount: '250.00', code: 'VCW-ABCD-EFGH-JKLM',
+const preview = { name: 'Reto', email: 'buyer@example.com', amount: '299.00', code: 'VCW-ABCD-EFGH-JKLM',
   redeemUrl: 'https://vibecodeworkshop.ch/en/redeem?code=VCW-ABCD-EFGH-JKLM', cardUrl: 'https://vibecodeworkshop.ch/en/voucher' }
 
-const BuyerEmail = ({ name = 'there', amount = '250.00', code = '', redeemUrl, cardUrl }: Props) => (
+const BuyerEmail = ({ name = 'there', amount = '299.00', code = '', redeemUrl, cardUrl }: Props) => (
   <Html><Head /><Preview>Your Vibe Code Workshop gift voucher code</Preview>
     <Body style={{ backgroundColor: colors.white, fontFamily: 'Inter, Arial, sans-serif', color: colors.ink }}>
       <Container style={{ maxWidth: '600px', padding: '24px' }}>

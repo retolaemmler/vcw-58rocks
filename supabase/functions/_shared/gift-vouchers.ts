@@ -1,7 +1,7 @@
 // Gift voucher rules shared by the Stripe webhook and the app's server code.
 // No runtime-specific imports: this file runs in both environments and in tests.
 export const VOUCHER_KIND = 'gift_voucher'
-export const VOUCHER_PRICE_CHF = 250
+export const VOUCHER_PRICE_CHF = 299
 
 // 32 unambiguous characters (no I, O, 0, 1), so one random byte maps without bias.
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'

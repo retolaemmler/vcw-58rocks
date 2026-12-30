@@ -3,8 +3,8 @@
 - [x] Verify the payload, endpoint safety, and both language clicks including measurement failure.
 - [ ] Confirm live OpenAI acceptance after publication: validate_only returned HTTP 403, so provider acceptance is unconfirmed.
 
-# Christmas gift voucher
-- [x] Create a personalized Christmas gift card page with separate ticket purchase instructions.
+# Gift voucher
+- [x] Create a personalized gift card page for employees, friends, birthdays and other occasions.
 - [x] Verify personalization, mobile layout, and a single-page printable PDF.
 
 # Workshop licensing
@@ -42,7 +42,9 @@
 - [x] Run focused regression tests and browser checks; update only the nine selected findings.
 
 # Paid gift voucher
-- [x] Create the CHF 250 voucher product in Stripe and take payment from the voucher page.
+- [x] Create the CHF 299 voucher price in Stripe and take payment from the voucher page.
+- [x] Replace seasonal voucher and redemption styling with the main site's light, teal design.
+- [x] Update both share previews and verify an unpaid Stripe checkout totals CHF 299.
 - [x] Issue a one-time voucher code after payment, show it on the printable card and email it.
 - [x] Let recipients redeem the code for one evening workshop seat when booking.
 - [ ] Verify with a real purchase and redemption (needs a live card payment by the owner).
