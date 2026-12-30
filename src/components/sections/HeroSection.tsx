@@ -131,9 +131,6 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             }`}
           >
             {t("hero.tabs.host")}
-            <span className="inline-flex shrink-0 items-center px-1 sm:px-1.5 py-0.5 rounded-sm text-[8px] sm:text-[10px] font-bold bg-destructive text-destructive-foreground leading-none">
-              New
-            </span>
           </button>
         </div>
 
