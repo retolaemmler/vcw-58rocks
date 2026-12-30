@@ -154,7 +154,7 @@ export default function IdeaGenerator() {
                   <button
                     key={chip}
                     onClick={() => handleChipClick(chip)}
-                    className="px-3 py-1.5 text-sm rounded-full border border-border bg-card hover:bg-accent hover:text-accent-foreground transition-colors"
+                    className="px-3 py-1.5 text-sm rounded-full border border-border bg-card hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors"
                   >
                     {chip}
                   </button>
@@ -168,7 +168,7 @@ export default function IdeaGenerator() {
                   <button
                     key={chip}
                     onClick={() => handleChipClick(chip)}
-                    className="px-3 py-1.5 text-sm rounded-full border border-border bg-card hover:bg-accent hover:text-accent-foreground transition-colors"
+                    className="px-3 py-1.5 text-sm rounded-full border border-border bg-card hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors"
                   >
                     {chip}
                   </button>
