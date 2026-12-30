@@ -1,10 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Sparkles, Calendar, MapPin, Users, Mail, Check, Download } from "lucide-react";
 import lovableLogo from "@/assets/lovable-logo.png";
 import expertBadge from "@/assets/lovable-expert-2026.png.asset.json";
 import coachesTeamImg from "@/assets/coaches-duo-2.png.asset.json";
+import workshopHandsOn from "@/assets/workshop-hands-on.jpeg.asset.json";
+import workshopTimberRoom from "@/assets/workshop-timber-room.jpeg.asset.json";
+import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, type CarouselApi } from "@/components/ui/carousel";
 import flyerPdf from "@/assets/Vibe_Coding_Workshop_Flyer.pdf.asset.json";
 import WaitlistSignup from "@/components/NewsletterSignup";
 import {
@@ -22,7 +25,27 @@ interface HeroSectionProps {
 
 const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
   const [open, setOpen] = useState(false);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>();
+  const [selectedPhoto, setSelectedPhoto] = useState(0);
+  const german = i18n.language.startsWith("de");
+  const photos = [
+    { url: coachesTeamImg.url, alt: "Reto Lämmler and Remy Blaettler at a Vibe Code Workshop", position: "object-[center_30%]" },
+    { url: workshopHandsOn.url, alt: german ? "Teilnehmende bauen Apps im Workshop" : "Participants building apps during the workshop", position: "object-center" },
+    { url: workshopTimberRoom.url, alt: german ? "Workshop in einem Raum mit Holzbalken" : "Workshop in a timber-beamed room", position: "object-center" },
+  ];
+
+  useEffect(() => {
+    if (!carouselApi) return;
+    const onSelect = () => setSelectedPhoto(carouselApi.selectedScrollSnap());
+    onSelect();
+    carouselApi.on("select", onSelect);
+    carouselApi.on("reInit", onSelect);
+    return () => {
+      carouselApi.off("select", onSelect);
+      carouselApi.off("reInit", onSelect);
+    };
+  }, [carouselApi]);
 
   return (
     <section className="relative px-4 sm:px-6 pt-28 pb-14 sm:pt-32 sm:pb-20 bg-background border-b border-border/60">
@@ -42,9 +65,28 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
           {t("hero.descriptionAfter")}
         </p>
 
-        <div className="mt-8 overflow-hidden rounded-2xl border border-border/70">
-          <img src={coachesTeamImg.url} alt="Reto Lämmler and Remy Blaettler at a Vibe Code Workshop" width={1200} height={750} fetchPriority="high" className="w-full aspect-[16/9] object-cover object-[center_30%]" />
-        </div>
+        <Carousel opts={{ loop: true }} setApi={setCarouselApi} aria-label={german ? "Workshop-Fotos" : "Workshop photos"} className="mt-8">
+          <div className="overflow-hidden rounded-2xl border border-border/70">
+            <CarouselContent>
+              {photos.map((photo, index) => (
+                <CarouselItem key={photo.url} aria-label={`${index + 1} / ${photos.length}`}>
+                  <img src={photo.url} alt={photo.alt} width={1200} height={675} fetchPriority={index === 0 ? "high" : "low"} className={`w-full aspect-[16/9] object-cover ${photo.position}`} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </div>
+          <div className="mt-3 flex items-center justify-center gap-4">
+            <CarouselPrevious aria-label={german ? "Vorheriges Foto" : "Previous photo"} className="static translate-y-0 h-10 w-10" />
+            <div className="flex items-center gap-1">
+              {photos.map((photo, index) => (
+                <button key={photo.url} type="button" aria-label={german ? `Foto ${index + 1} anzeigen` : `Show photo ${index + 1}`} aria-current={selectedPhoto === index ? "true" : undefined} onClick={() => carouselApi?.scrollTo(index)} className="flex h-10 w-8 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-ring">
+                  <span className={`h-2 w-2 rounded-full ${selectedPhoto === index ? "bg-primary" : "bg-muted-foreground/40"}`} />
+                </button>
+              ))}
+            </div>
+            <CarouselNext aria-label={german ? "Nächstes Foto" : "Next photo"} className="static translate-y-0 h-10 w-10" />
+          </div>
+        </Carousel>
         </div>
         <div className="w-full min-w-0 mt-10">
         {/* Tabs */}
