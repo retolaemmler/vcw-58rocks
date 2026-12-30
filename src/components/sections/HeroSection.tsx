@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Calendar, MapPin, Users, Mail, Check, Download } from "lucide-react";
+import { Sparkles, Calendar, MapPin, Users, Mail, Check, Download, Gift } from "lucide-react";
 import lovableLogo from "@/assets/lovable-logo.png";
 import expertBadge from "@/assets/lovable-expert-2026.png.asset.json";
 import coachesTeamImg from "@/assets/coaches-duo-2-1200.webp.asset.json";
@@ -13,6 +13,7 @@ import workshopTimberRoomSmall from "@/assets/workshop-timber-room-800.webp.asse
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, type CarouselApi } from "@/components/ui/carousel";
 import flyerPdf from "@/assets/Vibe_Coding_Workshop_Flyer.pdf.asset.json";
 import WaitlistSignup from "@/components/NewsletterSignup";
+import { Link } from "@/lib/router-compat";
 import {
   Dialog,
   DialogContent,
@@ -180,6 +181,13 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
                 <Sparkles className="w-5 h-5 mr-2" />
                 {t("hero.masterclass.cta")}
               </Button>
+              <Link
+                to={`/${i18n.language || "en"}/voucher`}
+                className="mt-4 inline-flex items-center justify-center gap-2 self-center text-sm font-medium text-primary hover:text-primary/80 hover:underline underline-offset-4 transition-colors"
+              >
+                <Gift className="w-4 h-4" />
+                {t("hero.masterclass.giftCta")}
+              </Link>
               </div>
             </>
           ) : activeTab === "company" ? (
