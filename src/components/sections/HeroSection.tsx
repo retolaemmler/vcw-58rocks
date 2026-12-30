@@ -102,7 +102,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             onClick={() => setActiveTab("you")}
             className={`min-w-0 whitespace-normal sm:whitespace-nowrap px-1.5 sm:px-3 py-2.5 rounded-lg text-[clamp(11px,3.32vw,13px)] max-[359px]:text-[10px] sm:text-sm font-semibold transition-all text-center ${
               activeTab === "you"
-                ? "bg-card text-foreground border border-b-0 border-l-0 border-border rounded-b-none rounded-tl-none"
+                ? "bg-card text-foreground border border-t-0 border-b-0 border-l-0 border-border rounded-b-none rounded-tl-none"
                 : "text-muted-foreground hover:text-foreground border border-b-0 border-l-0 border-transparent"
             }`}
           >
@@ -114,7 +114,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             onClick={() => setActiveTab("company")}
             className={`min-w-0 whitespace-normal sm:whitespace-nowrap px-1.5 sm:px-3 py-2.5 rounded-lg text-[clamp(11px,3.32vw,13px)] max-[359px]:text-[10px] sm:text-sm font-semibold transition-all text-center ${
               activeTab === "company"
-                ? "bg-card text-foreground border-x border-b-0 border-border rounded-b-none"
+                ? "bg-card text-foreground border-x border-t-0 border-b-0 border-border rounded-b-none"
                 : "text-muted-foreground hover:text-foreground border-x border-transparent"
             }`}
           >
@@ -126,7 +126,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             onClick={() => setActiveTab("host")}
             className={`flex min-w-0 flex-wrap whitespace-normal sm:whitespace-nowrap items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-2.5 rounded-lg text-[clamp(11px,3.32vw,13px)] max-[359px]:text-[10px] sm:text-sm font-semibold transition-all ${
               activeTab === "host"
-                ? "bg-card text-foreground border border-b-0 border-r-0 border-border rounded-b-none rounded-tr-none"
+                ? "bg-card text-foreground border border-t-0 border-b-0 border-r-0 border-border rounded-b-none rounded-tr-none"
                 : "text-muted-foreground hover:text-foreground border border-b-0 border-r-0 border-transparent"
             }`}
           >
