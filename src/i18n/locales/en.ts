@@ -66,7 +66,7 @@ const en = {
       location: "Zürich (TBD)",
       capacity: "6–12 people",
       cta: "Get your Ticket",
-      giftCta: "Give this workshop as a gift",
+      giftCta: "Give a workshop as a gift",
       voucher: "Give a workshop gift voucher",
       voucherSubtitle: "CHF 299 · For employees, friends, birthdays and more",
       voucherCta: "Create gift card",

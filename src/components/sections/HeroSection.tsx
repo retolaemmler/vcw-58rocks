@@ -183,9 +183,9 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
               </Button>
               <Link
                 to={`/${i18n.language || "en"}/voucher`}
-                className="mt-4 inline-flex items-center justify-center gap-2 self-center text-sm font-medium text-primary hover:text-primary/80 hover:underline underline-offset-4 transition-colors"
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-6 py-4 text-base font-medium text-primary transition-colors hover:border-primary/50 hover:bg-primary/10"
               >
-                <Gift className="w-4 h-4" />
+                <Gift className="w-5 h-5" />
                 {t("hero.masterclass.giftCta")}
               </Link>
               </div>

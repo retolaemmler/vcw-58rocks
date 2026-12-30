@@ -66,7 +66,7 @@ const de = {
       location: "Zürich (TBD)",
       capacity: "6–12 Personen",
       cta: "Ticket sichern",
-      giftCta: "Diesen Workshop verschenken",
+      giftCta: "Einen Workshop verschenken",
       voucher: "Workshop-Geschenkgutschein",
       voucherSubtitle: "CHF 299 · Für Mitarbeitende, Freunde, Geburtstage und mehr",
       voucherCta: "Gutschein gestalten",
