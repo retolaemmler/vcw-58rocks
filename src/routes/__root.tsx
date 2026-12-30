@@ -31,6 +31,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "impact-site-verification", value: "5e90f004-6762-4c06-9898-0833fc13207b" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
+      { name: "google-site-verification", content: "GAhbB9NebsH-GMmlyjOtkDsV4PQkbJg2Hwj36F4h19I" },
       { httpEquiv: "Content-Security-Policy", content: CSP },
       { title: TITLE },
       {
