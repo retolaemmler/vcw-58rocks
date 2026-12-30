@@ -24,7 +24,7 @@ const Index = ({ initialTab = "you" }: IndexProps) => {
     <main className="min-h-screen">
       <Navbar activeTab={audienceTab} />
       <HeroSection activeTab={activeTab} setActiveTab={setActiveTab} />
-      <TrustedBySection isVisible={activeTab !== "you"} />
+      <TrustedBySection isVisible />
       <WhySection />
       <AgendaSection activeTab={audienceTab} />
       <HostsSection />
