@@ -95,15 +95,15 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
         </div>
         <div className="w-full min-w-0 mt-10 overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
         {/* Tabs */}
-        <div className="grid w-full grid-cols-3 gap-1 px-1.5 pt-0 pb-0 bg-muted/60">
+        <div className="grid w-full grid-cols-3 gap-1 pr-1.5 pt-0 pb-0 bg-muted/60">
           <button
             type="button"
             aria-pressed={activeTab === "you"}
             onClick={() => setActiveTab("you")}
             className={`min-w-0 whitespace-normal sm:whitespace-nowrap px-1.5 sm:px-3 py-2.5 rounded-lg text-[clamp(11px,3.32vw,13px)] max-[359px]:text-[10px] sm:text-sm font-semibold transition-all text-center ${
               activeTab === "you"
-                ? "bg-card text-foreground border-x border-b-0 border-border rounded-b-none"
-                : "text-muted-foreground hover:text-foreground border-x border-transparent"
+                ? "bg-card text-foreground border border-b-0 border-l-0 border-border rounded-b-none rounded-tl-none"
+                : "text-muted-foreground hover:text-foreground border border-b-0 border-l-0 border-transparent"
             }`}
           >
             {t("hero.tabs.you")}
