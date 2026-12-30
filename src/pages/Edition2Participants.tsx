@@ -2,15 +2,14 @@ import { Linkedin } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import Navbar from "@/components/Navbar";
-import valentinImg from "@/assets/Valentin.jpeg";
-import retoImg from "@/assets/Reto.jpeg";
-import p19 from "@/assets/edition2/p19.png.asset.json";
-import p20 from "@/assets/edition2/p20.png.asset.json";
-import p21 from "@/assets/edition2/p21.png.asset.json";
-import p22 from "@/assets/edition2/p22.png.asset.json";
-import p23 from "@/assets/edition2/p23.png.asset.json";
-import p24 from "@/assets/edition2/p24.png.asset.json";
-import p25 from "@/assets/edition2/p25.png.asset.json";
+import valentinImg from "@/assets/participants/valentin-112.webp";
+import retoImg from "@/assets/participants/reto-112.webp";
+import p19 from "@/assets/edition2/p19-112.webp.asset.json";
+import p21 from "@/assets/edition2/p21-112.webp.asset.json";
+import p22 from "@/assets/edition2/p22-112.webp.asset.json";
+import p23 from "@/assets/edition2/p23-112.webp.asset.json";
+import p24 from "@/assets/edition2/p24-112.webp.asset.json";
+import p25 from "@/assets/edition2/p25-112.webp.asset.json";
 
 const coaches = [
   {

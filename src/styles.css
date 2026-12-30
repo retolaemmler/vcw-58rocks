@@ -1,10 +1,25 @@
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * Web fonts (Inter, Space Grotesk) are loaded with a <link> in src/routes/__root.tsx head().
+ * Web fonts (Inter, Space Grotesk) are self-hosted from public/fonts.
  */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+}
 
 @custom-variant dark (&:is(.dark *));
 

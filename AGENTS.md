@@ -9,3 +9,4 @@
 - Pages keep react-router-style hooks through `src/lib/router-compat.tsx`; this let the migration keep page code unchanged while running on the TanStack router.
 - App-internal backend calls are server functions in `src/lib/*.functions.ts` wrapping the original handler via `runLegacyHandler`; webhooks, auth hooks and the shared ticket-email path stay as backend functions because external services or shared idempotency depend on them.
 - Gift voucher codes live in the app's database and are issued and marked used only by the signed Stripe webhook; redemption goes through a server-created single-seat checkout with a server-applied coupon, so a code can never discount the public ticket link or more than one seat.
+- Inter and Space Grotesk are self-hosted from `public/fonts` with local `@font-face` declarations; this keeps external font CSS off the critical rendering path.

@@ -15,8 +15,9 @@ import { Label } from "@/components/ui/label";
 import { Loader2, CheckCircle2, AlertCircle, Sparkles, X } from "lucide-react";
 
 import { useToast } from "@/hooks/use-toast";
-import logo from "@/assets/vcw-logo.png";
-import workshopPortrait from "@/assets/workshop-portrait.png.asset.json";
+import logo from "@/assets/vcw-logo-nav.webp";
+import workshopPortrait from "@/assets/workshop-portrait-1200.webp.asset.json";
+import workshopPortraitSmall from "@/assets/workshop-portrait-800.webp.asset.json";
 
 const surveySchema = z.object({
   email: z.string().trim().email({ message: "Bitte gib eine gültige E-Mail-Adresse ein" }),
@@ -218,7 +219,7 @@ const MasterclassNov11Survey = () => {
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-3 mb-4">
-            <img src={logo} alt="Vibe Code Workshop" className="h-12 w-12" />
+            <img src={logo} alt="Vibe Code Workshop" width={48} height={48} className="h-12 w-12" />
             <h1 className="font-display text-3xl sm:text-4xl font-bold">Vibe Code Workshop</h1>
           </div>
           <h2 className="font-display text-xl font-semibold">Bereit machen für den Workshop! 🚀</h2>
@@ -231,6 +232,11 @@ const MasterclassNov11Survey = () => {
           <div className="w-full max-w-md overflow-hidden rounded-xl border border-border shadow-xs">
             <img
               src={workshopPortrait.url}
+              srcSet={`${workshopPortraitSmall.url} 800w, ${workshopPortrait.url} 1200w`}
+              sizes="(min-width: 480px) 448px, calc(100vw - 32px)"
+              width={1200}
+              height={1200}
+              fetchPriority="high"
               alt="Die Workshop-Hosts Reto und Remy vor dem Workshop-Screen"
               className="w-full scale-[1.2] object-cover"
             />

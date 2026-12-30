@@ -16,7 +16,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Loader2, CheckCircle2, AlertCircle, Sparkles, X, Wand2, RefreshCw } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import logo from "@/assets/vcw-logo.png";
+import logo from "@/assets/vcw-logo-nav.webp";
 
 const feedbackSchema = z.object({
   email: z.string().trim().email({ message: "Bitte gib eine gültige E-Mail-Adresse ein" }),
@@ -248,7 +248,7 @@ const MasterclassAug28Feedback = () => {
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-3 mb-4">
-            <img src={logo} alt="Vibe Code Workshop" className="h-12 w-12" />
+            <img src={logo} alt="Vibe Code Workshop" width={48} height={48} className="h-12 w-12" />
             <h1 className="font-display text-3xl sm:text-4xl font-bold">Vibe Code Workshop</h1>
           </div>
           <h2 className="font-display text-xl font-semibold">Wie war dein Tag? 💬</h2>

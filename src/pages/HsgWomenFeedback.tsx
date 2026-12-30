@@ -11,7 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import logo from "@/assets/vcw-logo.png";
+import logo from "@/assets/vcw-logo-nav.webp";
 
 const schema = z.object({
   email: z.string().trim().email({ message: "Bitte gib eine gültige E-Mail-Adresse ein" }),
@@ -106,7 +106,7 @@ const HsgWomenFeedback = () => {
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-3 mb-4">
-            <img src={logo} alt="Vibe Code Workshop" className="h-12 w-12" />
+            <img src={logo} alt="Vibe Code Workshop" width={48} height={48} className="h-12 w-12" />
             <h1 className="font-display text-3xl sm:text-4xl font-bold">Vibe Code Workshop</h1>
           </div>
           <h2 className="font-display text-xl font-semibold">HSG Alumni Women’s Club — Feedback</h2>

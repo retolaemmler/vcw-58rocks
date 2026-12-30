@@ -2,18 +2,18 @@ import { Linkedin } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import Navbar from "@/components/Navbar";
-import valentinImg from "@/assets/Valentin.jpeg";
-import retoImg from "@/assets/Reto.jpeg";
-import marcoLImg from "@/assets/MarcoLustenberger.png";
-import lukasKImg from "@/assets/LukasKarrer.png";
-import claudiaDImg from "@/assets/ClaudiaDietschi.png";
-import marioFImg from "@/assets/MarioFaeh.png";
-import daveLImg from "@/assets/DaveLieber.png";
-import janineTImg from "@/assets/JanineTotz.png";
-import marcMImg from "@/assets/MarcMaurer.png";
-import mattiaPImg from "@/assets/MattiaPiccoli.png";
-import ahmetSImg from "@/assets/AhmetSakali.png";
-import silvioHImg from "@/assets/SilvioHoldener.png";
+import valentinImg from "@/assets/participants/valentin-112.webp";
+import retoImg from "@/assets/participants/reto-112.webp";
+import marcoLImg from "@/assets/participants/marco-lustenberger-112.webp";
+import lukasKImg from "@/assets/participants/lukas-karrer-112.webp";
+import claudiaDImg from "@/assets/participants/claudia-dietschi-112.webp";
+import marioFImg from "@/assets/participants/mario-faeh-112.webp";
+import daveLImg from "@/assets/participants/dave-lieber-112.webp";
+import janineTImg from "@/assets/participants/janine-totz-112.webp";
+import marcMImg from "@/assets/participants/marc-maurer-112.webp";
+import mattiaPImg from "@/assets/participants/mattia-piccoli-112.webp";
+import ahmetSImg from "@/assets/participants/ahmet-sakali-112.webp";
+import silvioHImg from "@/assets/participants/silvio-holdener-112.webp";
 
 const coaches = [
   {

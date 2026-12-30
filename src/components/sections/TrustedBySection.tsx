@@ -11,12 +11,12 @@ interface TrustedBySectionProps {
 }
 
 const logos = [
-  { src: raiffeisenLogo.url, alt: "Raiffeisen", className: "scale-[0.9]" },
-  { src: trekksoftLogo.url, alt: "TrekkSoft" },
-  { src: humaticaLogo.url, alt: "Humatica", className: "scale-[2.1]" },
-  { src: startupsLogo.url, alt: "Startups.ch" },
-  { src: zugerbergLogo.url, alt: "Zugerberg Finanz", className: "scale-[1.3]" },
-  { src: bischoffLogo, alt: "Bischoff AG", className: "scale-[0.85]" },
+  { src: raiffeisenLogo.url, alt: "Raiffeisen", width: 1280, height: 188, className: "scale-[0.9]" },
+  { src: trekksoftLogo.url, alt: "TrekkSoft", width: 1600, height: 338 },
+  { src: humaticaLogo.url, alt: "Humatica", width: 546, height: 312, className: "scale-[2.1]" },
+  { src: startupsLogo.url, alt: "Startups.ch", width: 300, height: 50 },
+  { src: zugerbergLogo.url, alt: "Zugerberg Finanz", width: 300, height: 26, className: "scale-[1.3]" },
+  { src: bischoffLogo, alt: "Bischoff AG", width: 119, height: 41, className: "scale-[0.85]" },
 ];
 
 const TrustedBySection = ({ isVisible }: TrustedBySectionProps) => {
@@ -39,8 +39,10 @@ const TrustedBySection = ({ isVisible }: TrustedBySectionProps) => {
               <img
                 src={logo.src}
                 alt={logo.alt}
+                width={logo.width}
+                height={logo.height}
                 loading="lazy"
-                className={`max-h-full max-w-full object-contain grayscale opacity-70 hover:opacity-100 hover:grayscale-0 transition ${logo.className ?? ""}`}
+                className={`h-auto w-auto max-h-full max-w-full object-contain grayscale opacity-70 hover:opacity-100 hover:grayscale-0 transition ${logo.className ?? ""}`}
               />
             </div>
           ))}

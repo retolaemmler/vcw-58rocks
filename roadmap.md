@@ -50,3 +50,9 @@
 # Modern Slim Refresh draft
 - [x] Refresh homepage and shared header/footer without changing payment or survey logic.
 - [x] Verify English/German offers and desktop/mobile layout.
+
+# Mobile performance follow-up
+- [x] Serve small portraits on both participant directories and the November prep survey.
+- [x] Use the small logo on survey, feedback, and admin pages with reserved dimensions.
+- [x] Self-host Inter and Space Grotesk and reserve partner logo dimensions.
+- [x] Verify homepage, directories, surveys, fonts, and partner logos in the browser.
