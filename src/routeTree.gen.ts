@@ -17,6 +17,7 @@ import { Route as LangIndexRouteImport } from './routes/$lang/index'
 import { Route as LangSplatRouteImport } from './routes/$lang/$'
 import { Route as LangAdminRouteImport } from './routes/$lang/admin'
 import { Route as LangConfirmationRouteImport } from './routes/$lang/confirmation'
+import { Route as LangContactRouteImport } from './routes/$lang/contact'
 import { Route as LangDatesRouteImport } from './routes/$lang/dates'
 import { Route as LangFeedbackRouteImport } from './routes/$lang/feedback'
 import { Route as LangHsgWomenFeedbackRouteImport } from './routes/$lang/hsg-women-feedback'
@@ -84,6 +85,11 @@ const LangAdminRoute = LangAdminRouteImport.update({
 const LangConfirmationRoute = LangConfirmationRouteImport.update({
   id: '/confirmation',
   path: '/confirmation',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangContactRoute = LangContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => LangRoute,
 } as any)
 const LangDatesRoute = LangDatesRouteImport.update({
@@ -238,6 +244,7 @@ export interface FileRoutesByFullPath {
   '/$lang/$': typeof LangSplatRoute
   '/$lang/admin': typeof LangAdminRoute
   '/$lang/confirmation': typeof LangConfirmationRoute
+  '/$lang/contact': typeof LangContactRoute
   '/$lang/dates': typeof LangDatesRoute
   '/$lang/feedback': typeof LangFeedbackRoute
   '/$lang/hsg-women-feedback': typeof LangHsgWomenFeedbackRoute
@@ -275,6 +282,7 @@ export interface FileRoutesByTo {
   '/$lang/$': typeof LangSplatRoute
   '/$lang/admin': typeof LangAdminRoute
   '/$lang/confirmation': typeof LangConfirmationRoute
+  '/$lang/contact': typeof LangContactRoute
   '/$lang/dates': typeof LangDatesRoute
   '/$lang/feedback': typeof LangFeedbackRoute
   '/$lang/hsg-women-feedback': typeof LangHsgWomenFeedbackRoute
@@ -314,6 +322,7 @@ export interface FileRoutesById {
   '/$lang/$': typeof LangSplatRoute
   '/$lang/admin': typeof LangAdminRoute
   '/$lang/confirmation': typeof LangConfirmationRoute
+  '/$lang/contact': typeof LangContactRoute
   '/$lang/dates': typeof LangDatesRoute
   '/$lang/feedback': typeof LangFeedbackRoute
   '/$lang/hsg-women-feedback': typeof LangHsgWomenFeedbackRoute
@@ -354,6 +363,7 @@ export interface FileRouteTypes {
     | '/$lang/$'
     | '/$lang/admin'
     | '/$lang/confirmation'
+    | '/$lang/contact'
     | '/$lang/dates'
     | '/$lang/feedback'
     | '/$lang/hsg-women-feedback'
@@ -391,6 +401,7 @@ export interface FileRouteTypes {
     | '/$lang/$'
     | '/$lang/admin'
     | '/$lang/confirmation'
+    | '/$lang/contact'
     | '/$lang/dates'
     | '/$lang/feedback'
     | '/$lang/hsg-women-feedback'
@@ -429,6 +440,7 @@ export interface FileRouteTypes {
     | '/$lang/$'
     | '/$lang/admin'
     | '/$lang/confirmation'
+    | '/$lang/contact'
     | '/$lang/dates'
     | '/$lang/feedback'
     | '/$lang/hsg-women-feedback'
@@ -524,6 +536,13 @@ declare module '@tanstack/react-router' {
       path: '/confirmation'
       fullPath: '/$lang/confirmation'
       preLoaderRoute: typeof LangConfirmationRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/contact': {
+      id: '/$lang/contact'
+      path: '/contact'
+      fullPath: '/$lang/contact'
+      preLoaderRoute: typeof LangContactRouteImport
       parentRoute: typeof LangRoute
     }
     '/$lang/dates': {
@@ -729,6 +748,7 @@ interface LangRouteChildren {
   LangSplatRoute: typeof LangSplatRoute
   LangAdminRoute: typeof LangAdminRoute
   LangConfirmationRoute: typeof LangConfirmationRoute
+  LangContactRoute: typeof LangContactRoute
   LangDatesRoute: typeof LangDatesRoute
   LangFeedbackRoute: typeof LangFeedbackRoute
   LangHsgWomenFeedbackRoute: typeof LangHsgWomenFeedbackRoute
@@ -763,6 +783,7 @@ const LangRouteChildren: LangRouteChildren = {
   LangSplatRoute: LangSplatRoute,
   LangAdminRoute: LangAdminRoute,
   LangConfirmationRoute: LangConfirmationRoute,
+  LangContactRoute: LangContactRoute,
   LangDatesRoute: LangDatesRoute,
   LangFeedbackRoute: LangFeedbackRoute,
   LangHsgWomenFeedbackRoute: LangHsgWomenFeedbackRoute,

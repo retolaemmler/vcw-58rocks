@@ -15,6 +15,7 @@ const LANGS = ["en", "de"] as const;
 const LANG_ROUTES = [
   { id: "/$lang/", to: "/$lang" },
   { id: "/$lang/team", to: "/$lang/team" },
+  { id: "/$lang/contact", to: "/$lang/contact" },
 ] as const;
 
 export const Route = createFileRoute("/sitemap.xml")({

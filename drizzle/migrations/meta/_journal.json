@@ -29,6 +29,13 @@
       "when": 1798564051091,
       "tag": "0003_gift_vouchers_revoked",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798632513450,
+      "tag": "0004_create_contact_submissions",
+      "breakpoints": true
     }
   ]
 }

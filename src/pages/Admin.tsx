@@ -25,6 +25,7 @@ import SurveyAdmin from "@/components/admin/SurveyAdmin";
 import FeedbackAdmin from "@/components/admin/FeedbackAdmin";
 import FeedbackDeAdmin from "@/components/admin/FeedbackDeAdmin";
 import NewsletterAdmin from "@/components/admin/NewsletterAdmin";
+import ContactAdmin from "@/components/admin/ContactAdmin";
 import RaiffeisenSurveyAdmin from "@/components/admin/RaiffeisenSurveyAdmin";
 import RaiffeisenFeedbackAdmin from "@/components/admin/RaiffeisenFeedbackAdmin";
 import RaiffeisenDashboard from "@/components/admin/RaiffeisenDashboard";
@@ -245,6 +246,7 @@ const Admin = () => {
             <TabsTrigger value="orders">Masterclass Ticket Orders</TabsTrigger>
             <TabsTrigger value="survey">Surveys</TabsTrigger>
             <TabsTrigger value="newsletter">Waitlist</TabsTrigger>
+            <TabsTrigger value="contact">Contact</TabsTrigger>
           </TabsList>
 
           <TabsContent value="orders">
@@ -389,6 +391,10 @@ const Admin = () => {
 
           <TabsContent value="newsletter">
             <NewsletterAdmin />
+          </TabsContent>
+
+          <TabsContent value="contact">
+            <ContactAdmin />
           </TabsContent>
         </Tabs>
       </div>
