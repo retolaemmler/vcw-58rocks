@@ -168,7 +168,11 @@ const en = {
     roles: {
       valentin: "Entrepreneur",
       reto: "Entrepreneur & UX Expert",
-      remy: "CTO Supertext",
+      remy: "Co-founder of Supertext",
+    },
+    bios: {
+      reto: "Reto founded TestingTime, the user research recruitment platform acquired by Norstat, and previously led Product at Doodle. Today, he is an angel investor and board member, bringing hands-on experience in UX, product development and entrepreneurship.",
+      remy: "Remy co-founded Supertext and shaped its technology as CTO, helping grow it into an AI-powered translation and copywriting business. With a background in computer engineering and a passion for lean startup principles, he brings practical expertise in software development and workflow automation.",
     },
     ambassador: "Official Lovable Expert",
   },
