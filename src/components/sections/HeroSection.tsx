@@ -95,7 +95,7 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
         </div>
         <div className="w-full min-w-0 mt-10 overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
         {/* Tabs */}
-        <div className="grid w-full grid-cols-3 gap-1 pr-1.5 pt-0 pb-0 bg-muted/60">
+        <div className="grid w-full grid-cols-3 gap-1 pt-0 pb-0 bg-muted/60">
           <button
             type="button"
             aria-pressed={activeTab === "you"}
@@ -126,8 +126,8 @@ const HeroSection = ({ activeTab, setActiveTab }: HeroSectionProps) => {
             onClick={() => setActiveTab("host")}
             className={`flex min-w-0 flex-wrap whitespace-normal sm:whitespace-nowrap items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-2.5 rounded-lg text-[clamp(11px,3.32vw,13px)] max-[359px]:text-[10px] sm:text-sm font-semibold transition-all ${
               activeTab === "host"
-                ? "bg-card text-foreground border-x border-b-0 border-border rounded-b-none"
-                : "text-muted-foreground hover:text-foreground border-x border-transparent"
+                ? "bg-card text-foreground border border-b-0 border-r-0 border-border rounded-b-none rounded-tr-none"
+                : "text-muted-foreground hover:text-foreground border border-b-0 border-r-0 border-transparent"
             }`}
           >
             {t("hero.tabs.host")}
